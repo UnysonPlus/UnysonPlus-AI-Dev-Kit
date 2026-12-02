@@ -24,7 +24,7 @@ The start screen's **A paper cut-out explainer** sets the `paper` style and a st
    anything a voice reads.
 2. **Pictures:** a screencast (`studio-cli record`), the source's own photos or footage, or both. Real product footage
    reads as genuine; generated text and shapes alone read as "AI-made".
-3. **Voice** (Voicebox / Piper), then **check every line** by transcribing it, then **music** (ACE-Step).
+3. **Voice** (VoiceStudio `voicestudio:<name>`, Voicebox or Piper; see [add-ons setup](./addons-setup.md#voicestudio-voices)), then **check every line** by transcribing it, then **music** (ACE-Step).
 4. **Assemble** (`studio-cli screencast`, or a scene script), **check** (`studio-cli check`), **stills** at key moments,
    then a short test render, then the full render.
 5. **Look at the finished video frame by frame before sending it.** Every problem below was found this way, not by
@@ -60,12 +60,38 @@ The start screen's **A paper cut-out explainer** sets the `paper` style and a st
   way. (Before capture service 1.13.12 this exemption never fired, because a `\b` in the check had been saved as a raw
   backspace: well-said wh-questions were flagged.) `intonation.change` in its result gives the rise. Check one line at
   a time. If it fails, rephrase rather than retry: the same words come out the same.
+  **Since capture service 1.13.30 every question in a line is checked, wherever it sits**, not only a line that ends
+  in "?": "Built your site with an AI tool? The Site Converter turns it into…" slipped through before and was heard as
+  a statement. The result's `questions` lists each one (`kind`: yes/no, wh or other; `change`; `rises`).
+- **A yes/no question followed by more words in the same take usually falls; record the question ON ITS OWN.**
+  Measured on VoiceStudio's cloned voice: "Have you built your site with an AI tool? The Site Converter…" fell 19%
+  however it was worded (four wordings, -24% to +4%). The question alone, with a delivery note
+  (`instruct: "Ask this as a genuine question, with the voice rising at the end."`) and a few seeds, rose in 4 of 8
+  takes (best +27%); joined to the statement with a 0.35 s breath, the line passed. VoiceStudio takes `seed` (a different
+  take of the same words), `instruct` (a delivery note) and `denoise` (its noise clean-up) through the kit's
+  `voicestudioSpeak(ref, text, { seed, instruct, denoise })`. A list of one-word questions ("Layouts? SEO?") is too short
+  to measure reliably: fold it into one wh-question ("What about custom fields, settings pages, layouts and SEO?").
 - **With the Kokoro voices (the local default and Voicebox's prebuilt ones), don't open with a yes/no question.** They
   read nearly every yes/no wording as a statement: Sarah (af_sarah) fell 18-38% on 12 wordings; Heart, Isabella and Lily
   never passed; the default voice fell 48% on "Are your WordPress links too long?", which rose 23% in an earlier test;
   bending the last two words up with a pitch shift (rubberband, 1.4x) only reached -1%. Use a wh-question, which falls
   naturally ("When was your last real coffee break?"), or a statement ("Coffee on the run, every morning."). The caption
   can still show a question.
+- **A question buried in a long sentence is read as a statement, whatever voice you use.** A cloned VoxCPM2
+  voice read "Which brings us to what everyone's asking now: does schema help with AI search?" flat enough
+  that the transcript punctuated it with a comma, and the person watching said it "sounds like a statement,
+  not a question". The engine intones the SENTENCE it is given; a question that arrives as the trailing
+  clause of a 60-character lead-in has already committed to a falling line. Give a question its own short
+  sentence ("...the question everyone is asking now. What does schema actually do for AI search?"), and
+  prefer a wh-question, as below. This is not a Kokoro-only problem: the cloned voices do it too.
+- **Transcription cannot tell you a take was CUT OFF. Check the waveform's tail as well.** The engine
+  truncated the last chunk of one line mid-word and `voice-check` still reported the full sentence,
+  because the recogniser rebuilds a word from its first part; the person watching heard it at once and
+  gave the timecode. The signature is unmistakable: a finished sentence decays, so its last 50 ms are
+  much quieter than the line's average, while a truncated one stops dead at speaking volume. Measure
+  `rms(last 50 ms) / rms(whole line)`: the bad take scored **1.45**, and all 45 good ones scored 0.22 or
+  less. Anything above about 0.45 should be listened to and re-spoken. Worked example:
+  `Build/schema/check-tails.py` in the Kinetic Scenes folder.
 - **A measured rise is evidence, not proof.** One take passed at +18% (Bella, af_bella, "Still drinking your coffee on
   the run?") and still sounded like a statement to a listener: the check reads only the last quarter second of voice, so a
   small lift on the final word can pass while the line as a whole is flat. When a yes/no question hook matters, have a
@@ -198,7 +224,11 @@ captions layer):
 
 - **One scene is at most 3,600 s** (the format's limit, raised from 600 s in Studio 0.1.77: it was a guard written when
   the Studio was for heroes and short reels, and it made a long-form explainer impossible to hold in one scene). What
-  actually costs a long scene is its layer count, not its length. The renderer covers the whole scene at any frame rate
+  actually costs a long scene is its layer count, not its length. **The limit lives in TWO places and they have to
+  agree**: `MAX_SCENE_SECONDS` in the player's `types.ts` and `MAX_SECONDS` in the kit's `studio-render.mjs`. When only
+  the player was raised, the Studio accepted a 13-minute scene and then refused to render it ("one scene can be at most
+  600"), and a second hardcoded 600 in the same file would have cut the rendered AUDIO off at ten minutes with no
+  warning. The renderer covers the whole scene at any frame rate
   (it used to stop at 10,800 frames, which cut a 10-minute scene at 30 fps to 6 minutes without a word); a longer scene
   is refused with a message, never trimmed.
 - **Build long videos as chapters:** one scene per part (intro, chapters, outro), same size and fps, rendered one by one
