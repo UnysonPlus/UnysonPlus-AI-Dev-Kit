@@ -9,7 +9,7 @@ Embeds a Lottie / Bodymovin `.json` animation (from a URL or the media library) 
 | `source` | select | `'url'` | `url` `upload` | Where the JSON comes from. |
 | `lottie_url` | text | `''` | URL to a `.json` file | Direct link to a Lottie/Bodymovin JSON (used when `source` = `url`). |
 | `lottie_file` | upload | `''` | attachment object (`.json`) | Uploaded animation (used when `source` = `upload`). |
-| `trigger` | select | `'autoplay'` | `autoplay` `viewport` `hover` `click` | When the animation plays. |
+| `trigger` | select | `'autoplay'` | `autoplay` `viewport` `hover` `click` `manual` | When the animation plays. `manual` = waits on frame 0 for an Interactions step (Do → Control its Lottie) or a script. |
 | `loop` | switch | `'yes'` | `yes` \| `no` | Loop the animation. |
 | `reverse_hover` | switch | `'no'` | `yes` \| `no` | Hover trigger — rewind on hover-out. |
 | `speed` | slider | `1` | 0.25–2.5 (step 0.25) | Playback speed multiplier. |
@@ -37,3 +37,9 @@ Embeds a Lottie / Bodymovin `.json` animation (from a URL or the media library) 
 - The source must be a `.json` Lottie/Bodymovin file — not a `.lottie` bundle or GIF.
 - `reverse_hover` only applies to the `hover` trigger (play forward on enter, rewind on leave).
 - `max_width` is a bare pixel number; leave empty to fill the container width.
+
+## Control API (`el.fwLottie`)
+`static/js/scripts.js` puts a handle on the `[data-lottie]` node: `play()` (restarts when a non-looping one has
+finished), `reverse()`, `pause()`, `stop()`, `goTo(frame, andPlay)`, `segment(from, to)`, `frame()`, `last()`,
+`anim` (the lottie-web instance). Fires a bubbling `fwLottieReady` (`detail.api`) on DOMLoaded. The Animation
+Engine's Interactions runtime drives it (`doLottie()` in `upw-interactions.js`).

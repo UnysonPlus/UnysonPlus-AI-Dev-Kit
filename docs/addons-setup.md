@@ -57,6 +57,25 @@ Saved locations live in `assembled/addons.json` (`voicebox.url`, `voicebox.app`,
   take seconds, so batch a script's lines into one voice-over rather than many separate calls.
 - Use only a voice the person has the right to use.
 
+## VoiceStudio (voices)
+
+[VoiceStudio](https://voicestudio.sh/) is a voice app the person installs and runs themselves (a cloned voice from a
+clean recording, VoxCPM2 and other engines). While it is open it serves a local API on `http://127.0.0.1:3900`
+(`VOICESTUDIO_URL` or `voicestudio.url` in `addons.json` for another local address), and the kit uses it:
+
+- **The voice id is `voicestudio:<name>`** (the profile's name, e.g. `voicestudio:Jon`; its id works too). Use it in
+  `voice_over`, `screencast_voice`, `scene_translate` (keeps the person's voice) and the CLI's `--voice`.
+- The kit asks `POST /v1/audio/speech` for each line (`response_format: "wav"`, 48 kHz), brings it to the kit's 24 kHz
+  mono, joins the lines with pauses and times every word with speech recognition, like any other voice.
+- **The kit does not open or close VoiceStudio** (unlike Voicebox): when it is closed, a voice-over with a
+  `voicestudio:` voice stops with "VoiceStudio is not running: open the VoiceStudio app first". It is listed in the
+  Add-ons panel with its voices, engine and device (`GET /studio/addons`).
+- **About a minute a line** on a mid-range card (measured: a 5 s line in 61 s on a GTX 1660 Ti with VoxCPM2; the first
+  after it starts, about 2.5 minutes). A one-minute script is about 12 minutes: make the voice-over once and keep the
+  file; changed lines only are remade (each line is cached by its words).
+- Check every take with `audio_transcribe` against the script, as for any cloned voice.
+- Use only a voice the person has the right to use.
+
 ## The graphics card: one AI app at a time
 
 Voicebox and ACE-Step each fill most of a 6 GB card. Before either works, `claimGpu()` closes the other **if the kit

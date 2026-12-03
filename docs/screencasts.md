@@ -36,10 +36,12 @@ Admin notices and the footer are hidden.
   ] }
 ```
 
+- **Cursor:** `"cursor": { "style": "hand", "size": 3 }` in the spec draws an open hand that closes into a fist while the
+  button is down (a drag reads as grabbing); `size` scales it (or the default arrow) for a phone-sized video.
 - **Plain steps:** `click`, `dblclick`, `hover` (`target`), `type` (`text`, optional `target`, `clear`), `select` (`target`
   plus `option`, the visible text, or `value`: the cursor goes to the dropdown and the choice is made; a native list does
   not show in a recording), `press` (`key`),
-  `drag` (`from`, `to`), `scroll` (`by`), `wait` (`ms`), `goto` (`path`, loading cut), `mark` (a labelled moment),
+  `drag` (`from`, then `to` a target or `by: [dx, dy]` pixels from the middle of `from`: a 3D ring, a slider, a map), `scroll` (`by` pixels, or `to` a target that ends `offset` px from the top of the screen, default 80, re-measured until it lands: stop on a section heading this way, since fixed jumps drift; `step`: pixels per wheel tick, default 6 = a slow read; 30-40 = a quick flick that drives a scroll-scrubbed section at a natural pace without speeding the footage up), `wait` (`ms`), `goto` (`path`, loading cut), `mark` (a labelled moment),
   `waitFor` (`target`, `state` visible|hidden|attached|detached, `keep` s kept on screen (default 2), `timeout` ms
   (default 600000): something slow, such as the AI panel building a page (`.upw-aip__undo` appears when it is done),
   shown for `keep` seconds and the rest cut), `upload` (`target` file input, default `input[type=file]`, `file` a path

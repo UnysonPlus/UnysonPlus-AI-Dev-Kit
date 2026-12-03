@@ -3,7 +3,7 @@
 
 A no-code creator for **custom post types** and **taxonomies** from the WordPress admin (Unyson+ → Post Types). Each row is registered with plain WordPress `register_post_type()` / `register_taxonomy()` on `init`. **Active by default:** no — the extension is not in the core-only plugin zip; download + activate it under Unyson+ → Extensions.
 
-The screen has three tabs: **Post Types** (the two definition lists + a live overview), **Blueprints** (one-click content-type packs), and **Tools** (JSON export/import, PHP code export, key rename).
+The screen has four tabs: **Post Types** (the two definition lists + a live overview), **Blueprints** (one-click content-type packs), **Ordering** (drag-and-drop order per post type, any type), and **Tools** (JSON export/import, PHP code export, key rename).
 
 ## Choosing an approach (AI: ask / recommend)
 
@@ -160,6 +160,18 @@ add_action( 'init', function () {
 Notes:
 - Flush rewrite rules once after adding/changing (e.g. visit **Settings → Permalinks**, or `flush_rewrite_rules()` on theme activation) so archives/permalinks resolve.
 - A hardcoded type is a normal WP post type/taxonomy, so it too can be targeted by the **Custom Fields** extension and displayed with the **`[posts]`** element.
+
+## Drag-and-drop ordering (1.0.22)
+
+For any list that needs a hand-picked order (toplists, team, testimonials). Works on **every post type with an admin screen**, including types a theme or plugin registers in code (e.g. the Base Casino `review` type) — they do not need to be redefined in this extension.
+
+- **Switch on:** Unyson+ → Post Types → **Ordering** tab → tick the type → Save. Stored as the WP option `fw_ext_post_types_ordering` (array of post type keys). First switch-on numbers the items `menu_order` 1..n in their current **date order (newest first)**, so nothing visibly moves.
+- **Reorder:** the type's All Items screen gets a handle column (`fw_pt_order`) and sorts by `menu_order`; drop saves over AJAX (`wp_ajax_fw_pt_reorder`, nonce `fw_pt_reorder`, cap `edit_others_posts` of the type). A dragged page's ids take the slots that page already held in the full order, so other pages never move. Dragging pauses while the list is sorted / searched / filtered.
+- **Which queries follow it:** `pre_get_posts` (priority 20) sets `orderby menu_order ASC, date DESC` for a query of ONE ordered type that set **no** `orderby` and no `post__in` (front end), or the admin main list with no `?orderby`. Queries that name an order keep it. `get_posts()` defaults to `orderby=date`, so code must pass `'orderby' => 'menu_order', 'order' => 'ASC'`. A CPT's own *Archive → Order by* setting still wins on its archive.
+- **Elements:** the Base Casino Reviews Table already defaults to `orderby menu_order` ("Manual (page order)"); a theme's own table needs a menu-order sort to follow the drag order.
+- **Export / import:** the Tools JSON carries `"ordering": [keys]`; import switches them on (merge, or replace in Replace mode). An ordering-only file is accepted.
+- **API:** `FW_Post_Types_Ordering::enabled()`, `::is_ordered( $type )`, `::save( $types )`, `::renumber( $type )`. Filter `fw_ext_post_types_apply_order` ( `$apply, $query, $type` ). Action `fw_ext_post_types_reordered` ( `$type, $ids` ).
+- **AI:** there is no ability for it yet — tell the person to switch it on in the Ordering tab, or set `menu_order` per item with `content_upsert` (`menu_order`).
 
 ## Downloads on the front end (1.0.21)
 

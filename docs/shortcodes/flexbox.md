@@ -177,3 +177,5 @@ the decision log *"Why the live editor wraps Flexbox/Grid/Block in a Section"*.)
 { "type":"flexbox", "atts":{ "html_tag":"section", "display":"free", "free_height":{"value":"520","unit":"px"}, "free_stack":"md" },
   "_items":[ { "type":"simple", "shortcode":"special_heading", "atts":{ "title":"Freeform sections", "free_box":"{\"x\":8,\"y\":60,\"w\":50,\"z\":2}" } } ] }
 ```
+
+- **`color_mode`** (Styling tab, select; 8d): `""` = same as the page, or a Colour Mode slug from Theme Settings `color_modes` → class `fw-mode-{slug}`; the element and everything inside take that mode's palette, text and background. See `theme-settings/colors.md` → Colour Modes.

@@ -67,3 +67,15 @@ $custom )` (`framework/includes/css-tokens.php`) keeps the colour's OKLCH lightn
 gamut edge (`vivid`) or half way (`subtle`); chroma < 0.02 (greys) returns ''. Emitted as a second `--color-{slug}` in
 `@media (color-gamut:p3){@supports (color:color(display-p3 1 1 1)){:root{…}}}`, so every `var(--color-*)` consumer
 follows and sRGB screens keep the hex. Public docs: `/theme/components/color-presets#wide-gamut`.
+
+## Colour Modes — `color_modes` + `color_mode_site` (roadmap 8d)
+
+More than one set of values for the palette: a Dark mode, a second brand, a high-contrast set. Same tab (Components → Color Presets), after `theme_colors`.
+
+- **`color_modes`** — addable-box, one box per mode. Each box: `name` (text; slug = name lowercased, non-alnum → `-`), `colors` (multi: one color-picker per Color Preset slug, `''` = unchanged), the surfaces `bg`, `text`, `muted`, `border`, `surface` (menus/panels/drawer), `header_bg`, `footer_bg`, `footer_text` (rgba-color-picker each; the `grp_surfaces` group flattens them onto the box), `vars` (textarea, one `--name: value` a line, for sizes), `dark` (switch yes/no: the visitor's Dark Mode toggle uses this mode), `auto_dark` (switch yes/no: with `dark` and no toggle, follow `prefers-color-scheme`).
+- **`color_mode_site`** — select: `''` (the palette) or a mode slug; printed as `data-fw-mode` on `<html>`.
+- **Page:** post option `color_mode` (page settings, theme `posts/page.php`); wins over the site's. **Section / Div / Container:** att `color_mode` (Styling tab) → class `fw-mode-{slug}` (added in `sc_build_wrapper_attr`).
+- Output (`presets/color-modes.php` → appended to the generated preset CSS): `:root[data-fw-mode="{slug}"], .fw-mode-{slug} { --color-{preset}…; --color-bg; --site-bg-color; --bs-body-bg; --color-text; … }`, plus `.fw-mode-{slug}{color;background-color}` when the mode sets text/bg; the dark mode also under `:root:root[data-bs-theme="dark"]` and (auto_dark) `@media (prefers-color-scheme:dark){:root:root:not([data-bs-theme])}`. Precedence: section > visitor dark > page > site.
+- Preset CSS (buttons, boxes, tables, section styles) writes palette colours as `var(--color-{slug}, #hex)` (`unysonplus_resolve_preset_color_css()`), so presets follow a mode. A custom (non-palette) colour stays literal.
+- **AI tools:** `save_preset` type `color_modes` (name + the fields above); `update_theme_settings` `{ color_mode_site: "dark" }`; an element's `color_mode` att. Check text contrast on a re-coloured button: a mode changes the fill, not the button's text colour.
+- Public doc: `/theme/components/colour-modes`.

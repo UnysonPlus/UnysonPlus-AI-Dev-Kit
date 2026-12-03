@@ -28,7 +28,7 @@ Use this instead of adding one-off "animate another element" options to other mo
 ## Devices and reuse (roadmap I5) — on every trigger's options
 | key | values | compiled |
 |---|---|---|
-| `devices` | checkboxes `{desktop, tablet, phone}` (all `true` by default) | `dev: ['d','t','p']` subset, only when not all three; none ticked = the interaction is dropped |
+| `devices` | checkboxes `{desktop, tablet, phone}` (all `true` by default); with More Screen Sizes on also `wide` (1400px+, Desktop then = 992–1399) | `dev` codes, only when not everywhere: `d` = 992px+ (desktop AND wide), `D` = 992–1399 (desktop, not wide), `w` = 1400px+ (wide, not desktop), `t`, `p`. A value with no `wide` key, or the switch off, lets Wide follow Desktop. None ticked = the interaction is dropped |
 | `amount_tablet`, `amount_phone` | slider % (0–200, default 100) | `amt: { t: 0.6, p: 0.4 }`, only the ones ≠ 100. `valuesOf(s, a)` scales x / y / rotate / blur by `a`, scale as `1 + (sc − 1)·a`, and opacity as `1 − (1 − op)·a`. `wire()` rebuilds the group when the device's amount changes (`g.k`) |
 | `scope` | `self` · `matches` | with `matches` + `scope_selector` (`.card`) → `on: '.card'` |
 | `scope_selector` | CSS selector | |

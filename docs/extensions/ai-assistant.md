@@ -256,6 +256,15 @@ A path may also be `id:<unique_id>`.
   `WWW-Authenticate: Bearer resource_metadata=…` to the MCP 401. Settings: "Apps signed in with your account" +
   action `revoke_app`. Gotcha: Playwright's `page.route` does not see a redirect target, so an E2E needs a real listener
   on the redirect port (`pw-screens/oauth-e2e.mjs`).
+- **Preview link (1.0.70)** — ability `unysonplus/preview-link` (`FW_AI_Visual::preview_link`; edit_posts to call,
+  `edit_post` on that post checked inside) → `{post_id, status, url, expires_in, note}`. Reuses `view_url()`: a one-post
+  token (transient `upw_ai_pv_<sha256>`, 15 min, `?page_id=N&upw_ai_view=…`); published posts return their permalink.
+  Use it to LOOK at a draft: open the url signed out in Playwright, screenshot desktop + phone, fix layout before
+  reporting (the MCP instructions say so). Preview responses: `posts_results` flips the post to publish; headers go out
+  at `template_redirect` (send_headers fires before the query, so the old `send_headers` hook never ran):
+  `nocache_headers()` + `X-Robots-Tag: noindex, nofollow`; `wp_robots` + the SEO extension's `fw_seo_robots` (priority
+  99) swapped to noindex, nofollow. Verified on a local site: draft shown with the token; 404 without it, with a wrong
+  token, or with the token on another page; refused for a user who cannot edit it.
 - **Visual check (1.0.21)** — `includes/class-fw-ai-visual.php` (`FW_AI_Visual`), ability `unysonplus/visual-check` (read,
   edit_posts; in `BROWSER_SITE_TOOLS`). Calls the capture service `POST /verify` with `lens: 'both'` (service 1.11.78+:
   `bands` = verifyUrls, `sections` = verifySections, `both` = `{ok, lens, bands, sections}`) at
@@ -484,3 +493,5 @@ badge remains.
 - **responsive**: the model returns `changes:[{id: unique_id, atts:{opt:{base,md,lg}}}]` limited to the item types' `responsive` options + `responsive_hide`; each value is merged over the current one and checked with `FW_AI_Schema::check_deep`. **Desktop guard:** if the merged value's effective `lg` differs from the original's, `lg` is pinned to the original effective value; if the original desktop value was blank (theme default) the change is refused (no `lg` can restore a default). An existing `xl` is kept. A proposal with no accepted change is dropped.
 - **variations**: the model returns whole `node`s; `unique_id`s are stripped and re-issued by `FW_AI_Schema::validate_node` (any error drops the proposal); `lost_text()` drops a proposal missing any element's visible text (first 24 chars of each wordy string att).
 - Brief sizes seen on a 17 KB two-column hero: responsive ~14 K chars, variations ~37 K chars (compact per-tag schema capped at 24 K). Claude Code answered variations in ~2 min; all 3 passed the checks.
+
+- **translate_page + Languages (8h):** with the Languages extension active, `lang_code` (a site language code) links the new draft into the source's translation set (`fw_languages_link()`), so it lives under that language's /prefix/ when published.

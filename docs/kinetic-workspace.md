@@ -119,3 +119,11 @@ routes). Its certificate is made once for 127.0.0.1 and localhost only (`assembl
 and is never added to the system's trusted certificates: Safari users trust it once by opening
 `https://127.0.0.1:8789/health` and choosing to visit it. `HTTPS_PORT` changes the port; `KIT_HTTPS=0` turns it off.
 
+## When the kit is not running
+
+A project's media are served to the Studio by the kit (`/studio/workspace/<project>/file/…`), so a project link opened
+without the kit shows a notice over the stage (Studio 0.1.92+): why nothing but the words can show, how to start the kit,
+or the browser's reason (local-network permission blocked, Safari's first-time trust step, a kit too old for projects).
+The page reloads by itself when the kit answers; the Studio checks every 8 seconds while a project is open and shows
+"The AI Dev Kit stopped" after two missed checks. When you hand a user a project link, say that the kit has to be
+running to play it, and offer a rendered video or a web export when they want to show it to someone without the kit.

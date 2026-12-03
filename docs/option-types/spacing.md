@@ -31,3 +31,5 @@ Default: every slot `''` (all five slots, both sections, all three device layers
 - To render: flatten every non-empty leaf (base + `advanced.md` + `advanced.lg` + `advanced.xl`) onto the element's `class` attr. The shortcodes extension's `sc_flatten_spacing_value()` does this.
 - Choices come from the spacing scale (Bootstrap 5 `$spacers` by default); swap it site-wide via the `fw_option_type_spacing_scale` filter.
 - Slots are sanitized to `[A-Za-z0-9_-]` on save. Legacy values saved before the per-device feature (empty `advanced`) still render — base utilities are width-agnostic.
+
+- **More screen sizes (8e):** with Theme Settings `layout_more_breakpoints` on, `advanced` may also hold `sm` (576), `xxl` (1400), `xxxl` (1920) layers (class infix `-sm-` / `-xxl-` / `-xxxl-`, e.g. `pt-xxl-5`). They are stored only when set and kept (hidden) when the switch is off. See `option-types/responsive.md`.

@@ -267,3 +267,66 @@ Selector prefix: **`upa-`** (classes) / **`--upa-`** (tokens). `body.upa` is pre
   `rgb(238,240,247)`, a ~9/255 step nobody can see — and, being only as tall as the content, it ended
   in a slab edge partway down a short screen. With a canvas it has real work (keeping headings and bare
   text off the gradient or photograph) and takes a `min-height` so it reaches the bottom of the viewport.
+
+- **Menu rows keep core's 382px width, and `.item-title` is given `cursor: move`.** The skin used to
+  stretch `#menu-to-edit .menu-item-handle` across the editor column (`max-width: none`), because a
+  382px row leaves the right half of a wide column empty. What that actually stretched was
+  `.item-title` — a `<label>` for the row's bulk-select checkbox — to over 1000px, and a label resets
+  to the default arrow. Sampling the cursor at ten points across the bar: stretched, **8 of 10**
+  reported `cursor: default`, so the drag affordance was absent from ~78% of the row and the rows read
+  as undraggable. The row was draggable the whole time (jQuery UI's handle is the entire
+  `.menu-item-handle`); only the cursor lied.
+  **Narrowing alone does not fix it** — at 382px the label still covers ~51% — so the two are separate
+  changes: the width went back to stock, and `.item-title` now carries `cursor: move`, reverting to
+  `pointer` under `#menu-to-edit.bulk-selection` where the label really is the checkbox's click target.
+  After both: 9 of 10 points report `move` (the tenth is the edit arrow, correctly `pointer`).
+- **Don't move the 9px between menu rows into the `<li>`.** Core puts it on `.menu-item-bar`'s
+  `margin-top`, which collapses out through the `<li>`, so the gap belongs to no element and is dead to
+  the pointer. Giving the `<li>` `padding-top: 9px` to reclaim it looks right and measurably breaks the
+  drag: jQuery UI copies the padding onto `li.sortable-placeholder` too, so the placeholder grows
+  42 → 60px and the list swaps one position where it used to swap two. Tried and reverted — leave the
+  gap alone.
+
+- **`auto-fold` is a different class from `folded`, and it is on the body at EVERY width.** Below 960px
+  WordPress collapses the menu itself and marks it `auto-fold`; `folded` means the person collapsed it.
+  So none of the folded-rail design reaches the narrow-screen rail, and the `@media (max-width: 960px)`
+  block carried its own copy of the geometry — which had drifted. Measured at 948px against the
+  hand-folded rail: items **18px** tall instead of 40px, **1px** apart instead of 2px, the icon **10px
+  off** the rail's centre axis, and the rail 64px instead of 48px. Each item was forced to the full
+  64px while `#adminmenu` around it had 10px of side padding, so the item was 20px wider than its
+  column; and `padding: 9px 0` with no height made the padding the whole 18px row, which is why the
+  icons touched. Fixed by taking the numbers from `--upa-rail-w` and matching the folded rail
+  (`min-height: 40px`, `display: flex`, `margin: 2px 0`, `padding: 6px 2px 12px`).
+  **These two cannot be merged into one selector list** — because `auto-fold` is present at wide widths
+  too, the media query is the only thing scoping them — so a change to the folded rail has to be made
+  in both places. Verify with the rail/item/gap/icon-centre numbers, not by eye.
+
+## Instant navigation (`instant_nav`, since 1.1.73)
+
+Opt-in speed feature, independent of the skin (gated on its own setting, not `is_enabled()`).
+`_action_enqueue_instant_nav()` (admin_enqueue_scripts, priority 20) enqueues
+`static/js/instant-nav.js` with `fwInstantNav = { top, user, site }` and, when `instant_nav_fade`,
+an inline `@view-transition{navigation:auto}` (inside `prefers-reduced-motion: no-preference`)
+with `#adminmenuwrap` pinned via `view-transition-name`.
+
+- **Settings:** `instant_nav` (bool, default false), `instant_nav_top` ('0'-'5', default '3'),
+  `instant_nav_fade` (bool, default true). Box `speed_box` in `settings-options.php`.
+- **Ranking:** localStorage key `fwAdminNavUsage:<blog>:<user>`, score per admin-relative URL (query
+  sorted), decay 0.97 per visit, capped at 60 entries. A prerendered page records its visit only on
+  `prerenderingchange`, never while `document.prerendering`.
+- **Rules injected:** `prerender` list of the top N (eagerness `immediate`) plus a document rule
+  `selector_matches: a.fw-inav-ok` (eagerness `moderate` = hover). Only `#adminmenu` links that pass
+  `isSafe()` get the class.
+- **Never prerendered:** `post.php`, `post-new.php`, `revision.php`, `customize.php`,
+  `site-editor.php`, `update-core.php`, `update.php`, `plugin-install.php`, `theme-install.php`,
+  `admin-ajax.php`, `admin-post.php`, `wp-login.php`, and any URL with `action`, `action2`,
+  `_wpnonce`, `_ajax_nonce`, `nonce`, `activate`, `deactivate`, `delete`, `trash`, `untrash`,
+  `doaction`, `upgrade` or `install` arguments. Add a screen with side effects on load to
+  `BLOCK_PATH` in the JS.
+- **Skips:** no `HTMLScriptElement.supports('speculationrules')`, `navigator.connection.saveData`,
+  hidden tab (waits for visible), and the Customizer / Site Editor screens server-side.
+- **Testing gotcha:** Chrome disables prerendering whenever a DevTools client is attached
+  (`PrerenderingDisabledByDevTools`), so Playwright and Puppeteer never see it happen even with
+  `Page.setPrerenderingAllowed`. Measure by scheduling the click inside the page, disconnecting
+  DevTools, then reconnecting and reading `performance.getEntriesByType('navigation')[0].activationStart`
+  (> 0 means it was prerendered). Measured on a local install: 1,293-1,343 ms off, 3-5 ms on.

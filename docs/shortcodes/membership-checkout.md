@@ -11,6 +11,7 @@ All atts are **flat leaves** — the tabs and groups in the modal (Content / Mem
 |---|---|---|---|---|
 | `button_text` | text | `'Continue to payment'` | string | The submit button when there is something to pay. |
 | `free_text` | text | `'Join for free'` | string | The submit button for a free plan (or when a code took the whole price). |
+| `help_text` | textarea | `''` | text; `<a href target rel>`, `<strong>`, `<em>`, `<br>` allowed (anything else is stripped) | **Note under the pay button**, for buyers who hesitate, e.g. `<strong>Questions first?</strong> <a href="https://wa.me/…">Message us on WhatsApp</a>. We usually reply within the hour.` Empty = no note. |
 | `thanks_text` | textarea | `'Thank you! Your membership is active.'` | plain text | Shown after a successful payment (escaped — no HTML). |
 | `no_plan_text` | text | `'Choose a plan to get started.'` | string | Shown when the page is opened without a valid plan in the URL. |
 | `plans_link` | text | `''` | URL of the plans page | Adds a "See the plans" link after `no_plan_text`. Empty = no link. |
@@ -22,6 +23,7 @@ Empty text atts fall back to their defaults.
 {
   "button_text": "Continue to payment",
   "free_text": "Join for free",
+  "help_text": "<strong>Questions first?</strong> <a href=\"https://wa.me/15551234567\">Message us on WhatsApp</a>.",
   "thanks_text": "Thank you! Your membership is active.",
   "no_plan_text": "Choose a plan to get started.",
   "plans_link": "https://example.com/join/"
@@ -36,11 +38,12 @@ Empty text atts fall back to their defaults.
   - no / unknown plan → `no_plan_text` (+ "See the plans" when `plans_link` is set);
   - a logged-in member who already holds the plan → "You already have *Plan*." with a link to their account (not for gifts);
   - otherwise the summary (plan name, length, price, trial), a totals table when there is a setup fee, discount, tax or trial ("Due today", "Then each renewal"), the code box, then the form:
-    - **logged out**: "Already have an account? Log in first" (to the Login page, returning here), first / last name, **email** and **password** (min 8) — the account is created at checkout;
+    - **logged out**: "Already have an account? Log in first" (to the Login page, returning here), first / last name, **email** and an **optional password** (min 8 when given) — the account is created at checkout, and when the password is left empty WordPress emails a link to set one (the hint under the field says so: "…see your receipt later" for a one-off price, "…manage or cancel your plan later" for a repeating one). Every price, monthly ones included; a site that wants it required returns `false` from the filter `unysonplus_membership_checkout_password_optional( $optional, $price )`;
     - **logged in**: "Joining as *email*" (or "Switching from *Plan*…" for a plan change);
     - the payment methods ("How would you like to pay?") — only for a paid price;
     - a required terms checkbox when Payment settings has a terms URL;
     - the button: `free_text` for free, else `button_text`.
+    - `help_text` under the button, when set.
 - **Free plans still join** with no payment method set up (no gateways are asked for). A paid price with no usable payment method shows "Online payment is not available for this plan yet. Please contact us to join."
 - **Payment methods** are the enabled, configured gateways that fit the price. **Bank transfer (the offline method) is offered for one-off prices only** (`once` / `lifetime`, and gifts, which are paid once) — never for a repeating day / week / month / year price; the membership waits as pending until an admin marks the payment paid.
 - **After paying** the page shows: `thanks_text` + "Go to your account" (or "Download it now" / "Open it now" for a pay-per-item purchase); for bank transfer, "Almost done…", the amount and the payment instructions with the reference; for a gift, "Your gift is on its way to …"; a still-confirming card payment, "We are confirming your payment…". A cancelled payment returns to the form with a notice.

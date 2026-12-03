@@ -15,6 +15,7 @@ what no option covers (and that goes in **Misc → Custom CSS**, see `misc.md`).
 | Tab | What it defines | Class/var it emits |
 |---|---|---|
 | [colors.md](colors.md) | Color presets (the palette) | `--color-{slug}`, `.text-{slug}`, `.bg-{slug}` |
+| [classes.md](classes.md) | Classes: named styles given to elements (8f) | `.c-{slug}`, combos `.c-{base}.c-{slug}` |
 | [typography.md](typography.md) | Body/heading fonts, font-size presets | `.font-{slug}`, `--font-size-{slug}` |
 | [buttons.md](buttons.md) | Button color presets, sizes, hover animations | `.btn-{id}`, `.btn-{slug}`, `.btnfx-c-{slug}` |
 | [form-styles.md](form-styles.md) | Form field looks (Forms extension) | `.formp-{slug}` |

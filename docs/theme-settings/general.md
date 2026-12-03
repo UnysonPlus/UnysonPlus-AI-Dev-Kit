@@ -94,9 +94,13 @@ Stored under the `general_layout` multi key. Groups are editor-only wrappers; le
 ### Container Width — `layout_container_width`
 - **Type**: responsive (inner: unit-input, units px, rem, em, %)
 - **Default**: `{ base:{value:'100',unit:'%'}, md:{value:'720',unit:'px'}, lg:{value:'1170',unit:'px'} }`
-- **Saved value shape**: `{ base:{value,unit}, md?:{value,unit}, lg?:{value,unit} }` (mobile-first; blank device inherits smaller). Device tabs: Phone(base)/Tablet(md)/Desktop(lg).
+- **Saved value shape**: `{ base:{value,unit}, md?:{value,unit}, lg?:{value,unit}, xl?:{value,unit} }` (mobile-first; blank device inherits smaller). Device tabs: Phone(base)/Tablet(md)/Desktop(lg)/Large desktop(xl, ≥1200px). `xl` (theme 8e) emits `--container-max-large`, applied from 1200px; blank = the Desktop width. Use it for a source whose container widens on large screens (e.g. 1170 at 992–1199, 1320 from 1200).
 - **Notes**: 100% = full width. Full-Width containers ignore it.
 - **When cloning a reference, set `lg` to the source's content-container max-width BEFORE building sections.** The default `lg` is 1170px; common Tailwind mockups use `max-w-7xl` = 1280px, `max-w-6xl` = 1152px, `max-w-5xl` = 1024px. If this is left at the default, every section is horizontally off by the difference and per-section CSS can't fix it — it's the most common "why doesn't the layout match" cause.
+
+### More Screen Sizes — `layout_more_breakpoints`
+- **Type**: switch · **Default**: `no` (`yes` / `no`)
+- Adds Phone landscape (`sm`, ≥576), Wide (`xxl`, ≥1400) and Full HD (`xxxl`, ≥1920) tabs to every per-device option, and their CSS. Off hides and ignores values set for them without deleting them. Container Width then also takes `xxl` / `xxxl`. See `docs/option-types/responsive.md`.
 
 ### Border Roundness — `layout_roundness`
 - **Type**: radio · **Default**: `subtle`

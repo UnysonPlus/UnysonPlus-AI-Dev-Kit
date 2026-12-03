@@ -36,8 +36,11 @@ props (unprefixed inside its tab; identity defaults, so an unset prop simply doe
 | `blur` | `0` | 0…40, step 1 | blur (px) |
 
 The **Middle** tab adds `enable` (`no` — add a third state), `at` (`50`, 5…95 — where it sits, % of range)
-and `ease`; the **End** tab adds `ease`. Ease choices: `linear`, `out` (default), `in`, `inout`, `back`
-(Overshoot), `sine`. `run_on_mobile` (`yes`) sits outside the tabs. **Default preset = a fade-up** (Start:
+and `ease`; the **End** tab adds `ease`. `ease` is the shared `easing-picker` (default `classic_out`): any key of
+`shortcodes/includes/easing-defs.php` (Motion design, springs, the families, Classic) or a custom
+`cubic-bezier(…)`. The runtime's own names `linear` `out` `in` `inout` `back` `sine` (older saves) still compile
+as names; any other key is compiled to its CSS timing function and eased by `window.upwEase()` (shared
+`static/js/upw-raf.js`: `linear()`, `cubic-bezier()`, `steps()`, keywords → a 0..1 function). `run_on_mobile` (`yes`) sits outside the tabs. **Default preset = a fade-up** (Start:
 `y 40`, `opacity 0` → End: natural), so enabling it does something useful immediately.
 
 ### Pin · Hold · Exit (`mode: pin_choreo`)

@@ -977,6 +977,24 @@ after `FW_SEO_Entities`).
 - Public docs: `/seo/custom-schema`. Tests: `tests/custom-schema-test.php` (set `FW_SEO_CS_FIXTURES` to a
   folder with a real hand-over pair to also check those parse).
 
+### Headline and author per content type (2.0.69, opt-in)
+
+Beside `schema_type__<post_type>` in `schema_types_box`, two per-type selects (`FW_SEO_Schema::headline_id()` /
+`author_mode_id()`), read with `headline_for()` / `author_mode_for()` (unknown values fall back to the default):
+
+| Key | Default | Opt-in | Effect on the page node (Article / BlogPosting / NewsArticle only) |
+| --- | --- | --- | --- |
+| `schema_headline__<pt>` | `seo_title` | `post_title` | `headline` = the post title (the H1, tags stripped, entities decoded) instead of the resolved SEO title |
+| `schema_author__<pt>` | `writer` | `site` | `author` = `{"@id": publisher_id()}`; `FW_SEO_Schema::author()` returns null, so no `Person` node for the writer |
+
+- Defaults reproduce the earlier output exactly; `WebPage` / `none` ignore both.
+- With Custom schema's identity switch on, `repoint()` moves the author reference to the pasted identity
+  too, so author = publisher = the pasted business `@id`.
+- Keys are known-keys based: settings export/import and `seo-update-settings` take them with no extra code.
+- Recipe (a site's guides written "By the … team"): `schema_type__guide` = `Article`,
+  `schema_headline__guide` = `post_title`, `schema_author__guide` = `site`.
+- Public docs: `/seo/structured-data#headline-and-author`. Tests: `tests/schema-test.php` ("Headline and author").
+
 ### Video and news sitemaps (2.0.49)
 
 `FW_SEO_Media_Sitemaps` (`includes/class-fw-seo-media-sitemaps.php`) registers providers `video` and
@@ -1114,3 +1132,5 @@ The technical-SEO checklist gaps. Public docs: `seo/filtered-pages.md`, `seo/rep
   `fake`. JSON export `{format: unysonplus-seo-crawl-log, analysis}` imports back unchanged (`from_json()`).
 - Tests: `tests/checklist-gaps-test.php` (70 checks; the uptime check fetches the real home page, crawler ranges
   come from a fake transport).
+
+- **Languages extension (8h):** while it has two or more languages, `FW_SEO_Hreflang::plugin_handles_it()` returns true and the SEO box's hand-entered hreflang set is not printed: Languages prints one set per translation group (see `extensions/languages.md`).

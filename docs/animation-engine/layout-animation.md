@@ -37,3 +37,5 @@ items glide from their old places to their new ones; optionally the node's own h
 - Inline-style-only changes are caught only through the size changes they cause (RO); a move with no resize and no
   class change is invisible to it.
 - Demo: `/animation-engine/interactions/` → *Layout Animation* (`build-engine-demos.mjs` → `layoutDemo`).
+
+- **Flow effect (what some design tools call it):** to make the sections BELOW an element glide when it grows or shrinks (an FAQ opening), set Layout Animation on that element with `what: height` (or `both`). The animated height moves the real layout, so everything below follows smoothly; nothing is needed on the other sections. Do not also set it on a parent: the motion then happens twice (checked 2026-12-02; a page-level variant was tried and dropped for this reason).

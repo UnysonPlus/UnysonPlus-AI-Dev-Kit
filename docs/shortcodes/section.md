@@ -66,3 +66,5 @@ them.
   Custom CSS (Misc → Custom CSS), scoped by `css_class`.
 - `custom_css` with the `selector` keyword targets the section's `.u{hash}` wrapper (e.g. the
   bg-video overlay tint: `selector .fs-background-container::after{…}`).
+
+- **`color_mode`** (Styling tab, select; 8d): `""` = same as the page, or a Colour Mode slug from Theme Settings `color_modes` → class `fw-mode-{slug}`; the element and everything inside take that mode's palette, text and background. See `theme-settings/colors.md` → Colour Modes.

@@ -60,7 +60,8 @@ change to the project or a site move.
 
 - Pictures and footage load when the scene comes within about one screen of the window (player 0.0.65+; the element's
   `media_loading` option or `data-upw-load="page"` loads them with the page). A scene near the top of a page still loads
-  them as the page opens. CSS background pictures, Lottie files and 3D models load at mount. Loading footage near the
-  playhead (only the next seconds of a long scene) is planned.
+  them as the page opens. CSS background pictures, Lottie files and 3D models load at mount. Within the scene they come part
+  by part (player 0.0.83+): the top-level parts playing in the next ten seconds first, then each later part as the
+  playhead gets within ten seconds of it. Renders and stills (`whenReady()`) load everything.
 - Footage is muted in the live player, so its sound track is always dropped; sound that matters belongs on an audio clip.
 - One run measures at full HD; a scene shown far bigger than 1920 px wide gets soft pictures (raise `--dpr`).

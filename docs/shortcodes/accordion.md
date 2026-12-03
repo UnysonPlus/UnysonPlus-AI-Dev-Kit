@@ -20,7 +20,7 @@ A stack of collapsible title+panel items — the standard FAQ / expandable-list 
 | `initially_open` | select | `'first'` | `first` `none` `all` | Which panels are expanded on load. |
 | `collapsible` | switch | `'no'` | `'yes'` \| `'no'` | Allow all panels to be closed at once. |
 | `multiple_open` | switch | `'no'` | `'yes'` \| `'no'` | Allow more than one panel open at a time. |
-| `hash_linking` | switch | `'yes'` | `'yes'` \| `'no'` | Auto-open item matching URL hash; update hash on toggle. |
+| `hash_linking` | switch | `'no'` | `'yes'` \| `'no'` | Auto-open the item matching the URL hash + write the hash on toggle. Off by default (keeps the page URL clean); opt in for shareable deep links. |
 | `show_expand_collapse_all` | switch | `'no'` | `'yes'` \| `'no'` | Render Expand All / Collapse All buttons above. |
 | `faq_schema` | switch | `'no'` | `'yes'` \| `'no'` | Output FAQPage JSON-LD structured data. |
 | `accordion_style` | image-picker | `'bordered'` | `bordered` `separated` `flush` `filled` `ghost` | Overall visual language. |
@@ -52,7 +52,7 @@ A stack of collapsible title+panel items — the standard FAQ / expandable-list 
   "initially_open": "first",
   "collapsible": "no",
   "multiple_open": "no",
-  "hash_linking": "yes",
+  "hash_linking": "no",
   "show_expand_collapse_all": "no",
   "faq_schema": "yes",
   "accordion_style": "bordered",

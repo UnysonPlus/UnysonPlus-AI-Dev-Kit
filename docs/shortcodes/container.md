@@ -42,3 +42,5 @@ A lighter, nested band you drop inside a section (the items-corrector lifts it o
 - `min_height` follows the canonical inline multi-picker shape (label on the picker, default in the top-level `value`, non-empty choice keys). Pair a tall min-height with `column_valign` = center to vertically center content.
 - `background` is a **background-pro** object; consult `../option-types/` for its shape. Video background relies on the parent section's background scripts (always present).
 - Gap / padding values are **spacing-scale slugs**, not px.
+
+- **`color_mode`** (Styling tab, select; 8d): `""` = same as the page, or a Colour Mode slug from Theme Settings `color_modes` → class `fw-mode-{slug}`; the element and everything inside take that mode's palette, text and background. See `theme-settings/colors.md` → Colour Modes.
