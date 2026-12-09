@@ -330,3 +330,19 @@ with `#adminmenuwrap` pinned via `view-transition-name`.
   `Page.setPrerenderingAllowed`. Measure by scheduling the click inside the page, disconnecting
   DevTools, then reconnecting and reading `performance.getEntriesByType('navigation')[0].activationStart`
   (> 0 means it was prerendered). Measured on a local install: 1,293-1,343 ms off, 3-5 ms on.
+
+- **WordPress 7.2 draws the core menu icons as a 24px inline `<svg>`, and the skin's 18px slot clipped them.**
+  7.2 gives the icon slot a new `svg-icon` class and puts an `<svg width="24" height="24"
+  viewBox="0 0 24 24">` inside it, replacing the dashicon glyph; it also adds
+  `#adminmenu div.wp-menu-image.svg-icon { overflow: hidden }`. Core's own slot is 36x34 so the mark fits,
+  but the skin sizes the slot to **18px** for its icon rhythm — so every core icon lost **6px off its right
+  edge and 6px off its bottom** (measured `overflowRight: 6`, `overflowBottom: 6` on Dashboard, Posts,
+  Media, Pages, Comments, SEO, Tools, Appearance). Plugin items still using a glyph were untouched, which
+  is why only *some* icons looked cut. The skin had sized an `<img>` child since forever but had no rule
+  for an `<svg>` child — there was no such thing before 7.2.
+  Fixed by sizing the SVG to the slot (`width: 100%; height: 100%`) rather than widening the slot: the mark
+  carries `viewBox="0 0 24 24"`, so scaling draws the whole icon smaller instead of cropping it.
+  **Use percentages, not 18px** — the folded rail's slot is 20px, and a hard 18px would leave it 2px short
+  (verified: expanded slot 18/svg 18, folded slot 20/svg 20, auto-fold 18/18, dark 0 clipped).
+  Check it by comparing each `svg` rect against its `.wp-menu-image` rect, not by eye — on 7.1.5 there are
+  no SVG children at all, so the rule is inert there and the bug is invisible on an un-updated install.
