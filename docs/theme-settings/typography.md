@@ -164,16 +164,17 @@ Location: `unysonplus/framework/extensions/shortcodes/includes/theme-settings/co
 
 | name | size | class |
 |---|---|---|
-| Display 1 | 96px | `display-1` |
-| Display 2 | 88px | `display-2` |
-| Display 3 | 72px | `display-3` |
-| Display 4 | 56px | `display-4` |
-| Display 5 | 48px | `display-5` |
-| Lead | 22px | `lead` |
+| Display 1 | 96px | `.font-display-1` |
+| Display 2 | 88px | `.font-display-2` |
+| Display 3 | 72px | `.font-display-3` |
+| Display 4 | 56px | `.font-display-4` |
+| Display 5 | 48px | `.font-display-5` |
+| Lead | 22px | `.font-lead` |
 
-(Default `size` values ship as unit-input `{ value, unit }`, e.g. `{ "value": "96", "unit": "px" }`.)
+(Default `size` values ship as unit-input `{ value, unit }`, e.g. `{ "value": "96", "unit": "px" }`. The
+class is always `.font-{slug}` derived from the name — the class chip beside the Name field shows it.)
 
-- **Saved value shape**: array of rows — `[ { "name": "<str>", "size": "<{value,unit}|legacy-bare-number|''>", "weight": "<''|300..900>", "line_height": "<''|number|len>", "letter_spacing": "<{value,unit}|legacy-bare-number|''>", "transform": "<''|none|uppercase|lowercase|capitalize>", "color": "<compact-preset {predefined,custom}|''>", "class": "<literal-class|''>", "custom_css": "<str|''>" }, … ]`. **Back-compat:** the consumer (core `css-tokens.php`) still reads a legacy bare-number `size` (→ px) and a legacy bare-number `letter_spacing` (→ em); the `unit-input` control also coerces a legacy scalar for display so promoted rows never show blank.
+- **Saved value shape**: array of rows — `[ { "name": "<str>", "size": "<{value,unit}|legacy-bare-number|''>", "weight": "<''|300..900>", "line_height": "<''|number|len>", "letter_spacing": "<{value,unit}|legacy-bare-number|''>", "transform": "<''|none|uppercase|lowercase|capitalize>", "color": "<compact-preset {predefined,custom}|''>", "custom_css": "<str|''>" }, … ]`. **Back-compat:** the consumer (core `css-tokens.php`) still reads a legacy bare-number `size` (→ px) and a legacy bare-number `letter_spacing` (→ em); the `unit-input` control also coerces a legacy scalar for display so promoted rows never show blank. A legacy `class` key from before the literal-class override was removed (core 3.0.81 / CSS schema 30) is ignored — the class is always `.font-{slug}`.
 
 Per-row sub-fields (`box-options`):
 
@@ -219,13 +220,10 @@ Blank keeps the heading/tag weight.
 ### Color — `color`
 - **Type**: compact color field (`sc_color_field_compact`; a Color Preset or a custom value) · **Default**: `''` · Optional text colour for this style. Blank inherits. Stored as `{ predefined, custom }`; emitted as `color: … !important` (resolved via `unysonplus_preset_color_to_css`). The Site Converter fills this on the Text Styles it derives when the source part is a distinctive mid-tone (a muted subtitle → its muted colour); near-white / near-black parts stay blank (they're the body ink).
 
-### Class — `class`
-- **Type**: text · **Default**: `''` · Optional literal CSS class (e.g. `display-1` to override Bootstrap's `.display-1`). If blank, auto-derived as a safe `.font-<NAME>` class.
-
 ### Custom CSS — `custom_css`
-- **Type**: `textarea` · **Default**: `''` · Optional freeform CSS for anything the fields above don't cover (text-shadow, gradient text, pseudo-states). Use `selector` (or the button-style `{{SELECTOR}}`) to target the style — e.g. `selector{ text-shadow:0 1px 2px rgba(0,0,0,.3) }`. A bare declaration block (no braces) is wrapped in the style's own rule; a block with braces is emitted verbatim with `selector` replaced by the style's `:root .font-{slug}` (or literal class) selector, into the raw CSS sink so full rules / pseudo-states work.
+- **Type**: `textarea` · **Default**: `''` · Optional freeform CSS for anything the fields above don't cover (text-shadow, gradient text, pseudo-states). Use `selector` (or the button-style `{{SELECTOR}}`) to target the style — e.g. `selector{ text-shadow:0 1px 2px rgba(0,0,0,.3) }`. A bare declaration block (no braces) is wrapped in the style's own rule; a block with braces is emitted verbatim with `selector` replaced by the style's `:root .font-{slug}` selector, into the raw CSS sink so full rules / pseudo-states work.
 
-- **Notes**: Each style becomes a `.font-{slug}` utility (or the literal `class` you set). Only filled properties are emitted, scoped to that class; blank properties inherit from the element's tag token. Mobile sizes are auto-reduced by `unysonplus_mobile_font_size_scale()` (tiered: ≥60px → ×0.60, ≥32px → ×0.75, ≥20px → ×0.85, else ×1.00; floor 14px; body-size text stays desktop-size). Live presets are read via `unysonplus_get_font_size_presets()` (saved rows override the defaults).
+- **Notes**: Each style becomes a `.font-{slug}` utility, named after the style (the class chip beside the Name field shows it; there is no separate "Class" field — removed in core 3.0.81 / CSS schema 30, and a legacy `class` key in saved data is ignored). Only filled properties are emitted, scoped to that class; blank properties inherit from the element's tag token. Mobile sizes are auto-reduced by `unysonplus_mobile_font_size_scale()` (tiered: ≥60px → ×0.60, ≥32px → ×0.75, ≥20px → ×0.85, else ×1.00; floor 14px; body-size text stays desktop-size). Live presets are read via `unysonplus_get_font_size_presets()` (saved rows override the defaults).
 
 ### Text Style typography controls (roadmap 7b)
 

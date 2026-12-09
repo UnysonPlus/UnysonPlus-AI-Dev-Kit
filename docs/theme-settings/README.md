@@ -10,12 +10,18 @@ what no option covers (and that goes in **Misc → Custom CSS**, see `misc.md`).
 > **Every option lists ALL of its choices** — the stored value keys an importer/agent must use. Never
 > guess a value; look it up here.
 
+> **Preset class chip.** Beside every preset's Name field, Theme Settings shows the exact class that
+> preset emits (the `Class/var it emits` column below), live and click-to-copy. It's a pure admin
+> affordance — data-attributes (`data-upw-pcc-prefixes`, `-namekey`, `-boxsel`) on the preset option
+> wrapper drive one shared script (`static/js/preset-class-chip.js`); it stores nothing, so a preset's
+> saved value shape is untouched. For the custom preset types (buttons/boxes/icon-badges/tables) the
+> chip appears when the preset's panel is expanded.
+
 ## Preset tabs (define reusable presets that elements CONSUME) — read these first
 
 | Tab | What it defines | Class/var it emits |
 |---|---|---|
 | [colors.md](colors.md) | Color presets (the palette) | `--color-{slug}`, `.text-{slug}`, `.bg-{slug}` |
-| [classes.md](classes.md) | Classes: named styles given to elements (8f) | `.c-{slug}`, combos `.c-{base}.c-{slug}` |
 | [typography.md](typography.md) | Body/heading fonts, font-size presets | `.font-{slug}`, `--font-size-{slug}` |
 | [buttons.md](buttons.md) | Button color presets, sizes, hover animations | `.btn-{id}`, `.btn-{slug}`, `.btnfx-c-{slug}` |
 | [form-styles.md](form-styles.md) | Form field looks (Forms extension) | `.formp-{slug}` |
