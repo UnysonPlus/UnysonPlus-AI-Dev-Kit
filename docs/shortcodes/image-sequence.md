@@ -7,11 +7,14 @@ A scroll-scrubbed image sequence (frame-by-frame "video from stills") — pins f
 | key | type | default | value shape / choices | what it does |
 |---|---|---|---|---|
 | `frames_source` | multi-picker | `{source:'upload'}` | see Notes | Where the frames come from (uploaded set or numbered URL pattern). |
-| `mode` | select | `'pin'` | `pin` `inview` | `pin` holds full-screen while scrubbing; `inview` scrubs as the element passes the viewport. |
+| `mode` | select | `'pin'` | `pin` `inview` `auto` `drag` | `pin` holds full-screen while scrubbing; `inview` scrubs as the element passes the viewport; `auto` plays on its own in a loop; `drag` lets visitors drag / swipe / arrow-key through the frames (360° viewer). |
+| `fps` | slider | `24` | 4–60 | `auto` only: playback speed. |
+| `loop` | select | `'loop'` | `loop` `pingpong` | `auto` only: restart at frame 1, or play back and forth. |
+| `wrap` | switch | `'yes'` | `yes` `no` | `drag` only: `yes` joins the last frame to the first (full turn); `no` stops at both ends. |
 | `pin_length` | slider | `2` | 1–6 (screens) | How much scrolling the sequence spans while pinned (higher = slower scrub). |
 | `direction` | select | `'forward'` | `forward` `reverse` | Playback direction. |
 | `fit` | select | `'cover'` | `cover` `contain` | Cover (fill, crop) vs contain (letterbox). |
-| `height` | number | `520` | px (min 160) | Element height in `inview` mode (pinned mode is always full-screen). |
+| `height` | number | `520` | px (min 160) | Element height in every mode except `pin` (always full-screen). |
 | `bg` | color-preset | `{predefined:'',custom:'#0b0f1a'}` | compact color object | Background color (`kind: bg`). |
 
 ## Ready-to-use example (the atts object)
@@ -38,6 +41,7 @@ A scroll-scrubbed image sequence (frame-by-frame "video from stills") — pins f
 ```
 
 ## Notes
+- `auto` pauses off screen / on a hidden tab and shows a still frame under reduced motion. `drag`: one full-width drag = one pass through the frames, with a momentum glide; keys ← → (Shift = 10 frames), Home, End; it is focusable (`tabindex=0`, `role=img`). For a 360° product spin render frames around a full circle and keep `wrap: yes`.
 - `frames_source` is a **multi-picker**: `{ "source": "upload"|"pattern", "upload": {…}, "pattern": {…} }`. The safe generator emits both branches (defaulted) plus the active `source`.
   - `upload` branch → `frames` (multi-upload array of `{ attachment_id, url }`, in order — use evenly-sized images).
   - `pattern` branch → `url_pattern` (use `%d` where the frame number goes, e.g. `https://site.com/seq/frame_%d.jpg`), `count` (default `60`), `start` (first frame number, default `1`), `pad` (zero-pad digits, `0` = none; `4` → `frame_0007.jpg`). A URL pattern is best for long (100+) sequences.
