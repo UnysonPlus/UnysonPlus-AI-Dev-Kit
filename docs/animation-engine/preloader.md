@@ -47,8 +47,13 @@ Theme Settings options (enable lives in the `animation_preloader` multi; the res
 | `preloader_logo` | `[]` | Optional logo (upload); centred for the `logo` style |
 | `preloader_min` | `0.4` | Minimum display seconds so it never just flashes (0–4) |
 | `preloader_fade` | `0.5` | Fade-out seconds (0.2–1.5) |
+| `preloader_handoff` | `no` | `yes` = the logo flies to the header logo and lands on it as the screen fades (not with `custom`; skipped under reduced motion or when no visible header logo is found) |
+| `preloader_handoff_dur` | `0.9` | Flight seconds (0.3–2); the overlay stays until it lands |
+| `preloader_handoff_target` | `''` | CSS selector of the header logo; empty = auto (`header img.site-logo`, `.custom-logo`, `.site-logo__mark`, `.site-title-text`, `.navbar-brand`) |
 
 ## Notes
+
+- **Logo flight (`preloader_handoff`).** With no `preloader_logo`, the runtime puts a styled copy of the header logo (image or text) on the loading screen so there is something to fly. The flying copy is built at the header logo's own box and animated from the loader logo's box back to identity, so it lands pixel-true; uniform scale by height. Public docs: Animation Engine › Preloader › Logo flight into the header.
 
 - Ships disabled by default; front end only. `logo` style requires `preloader_logo` to be set.
 - All colours use the compact color-preset shape, staying live-linked to Theme Settings → Colors.
