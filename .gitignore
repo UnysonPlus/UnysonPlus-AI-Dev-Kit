@@ -12,9 +12,11 @@ Thumbs.db
 *.tmp
 /tools/measure/parity/
 
-# Conversion outputs (screenshots/bundles/state) — kit-local, regenerable
-/capture-out/
-/capture-out-v2/
+# Conversion outputs (screenshots/bundles/state) — kit-local, regenerable.
+# Globbed on purpose: a capture run gets a per-job suffix (-v2, -mp, ...), and
+# each new one had to be added here by hand AFTER it had already turned up as
+# an untracked folder waiting for the next `git add -A`.
+/capture-out*/
 /capture-fresh/
 /logs/
 
