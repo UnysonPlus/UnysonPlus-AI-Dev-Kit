@@ -6,7 +6,7 @@ A scroll-scrubbed image sequence (frame-by-frame "video from stills") — pins f
 ## atts
 | key | type | default | value shape / choices | what it does |
 |---|---|---|---|---|
-| `frames_source` | multi-picker | `{source:'upload'}` | see Notes | Where the frames come from (uploaded set or numbered URL pattern). |
+| `frames_source` | multi-picker | `{source:'upload'}` | see Notes | Where the frames come from (uploaded set, one zip, or numbered URL pattern). |
 | `mode` | select | `'pin'` | `pin` `inview` `auto` `drag` | `pin` holds full-screen while scrubbing; `inview` scrubs as the element passes the viewport; `auto` plays on its own in a loop; `drag` lets visitors drag / swipe / arrow-key through the frames (360° viewer). |
 | `fps` | slider | `24` | 4–60 | `auto` only: playback speed. |
 | `loop` | select | `'loop'` | `loop` `pingpong` | `auto` only: restart at frame 1, or play back and forth. |
@@ -42,7 +42,8 @@ A scroll-scrubbed image sequence (frame-by-frame "video from stills") — pins f
 
 ## Notes
 - `auto` pauses off screen / on a hidden tab and shows a still frame under reduced motion. `drag`: one full-width drag = one pass through the frames, with a momentum glide; keys ← → (Shift = 10 frames), Home, End; it is focusable (`tabindex=0`, `role=img`). For a 360° product spin render frames around a full circle and keep `wrap: yes`.
-- `frames_source` is a **multi-picker**: `{ "source": "upload"|"pattern", "upload": {…}, "pattern": {…} }`. The safe generator emits both branches (defaulted) plus the active `source`.
+- `frames_source` is a **multi-picker**: `{ "source": "upload"|"zip"|"pattern", "upload": {…}, "zip": {…}, "pattern": {…} }`. The safe generator emits both branches (defaulted) plus the active `source`.
   - `upload` branch → `frames` (multi-upload array of `{ attachment_id, url }`, in order — use evenly-sized images).
+  - `zip` branch → `file` = `{ attachment_id, url }` of one `.zip` in the Media Library (the `attachment_id` is required). Its WebP / JPG / PNG / AVIF pictures play in natural order of their names; up to 600 frames, 8 MB each, 250 MB unpacked (filter `upw_frame_zip_limits`). Unpacked once into `uploads/unysonplus/sequences/<id>/`, again when the zip is replaced, and removed with the attachment. Make one from a model with the kit's `blender frames` / `blender_frames` (see `docs/blender.md`).
   - `pattern` branch → `url_pattern` (use `%d` where the frame number goes, e.g. `https://site.com/seq/frame_%d.jpg`), `count` (default `60`), `start` (first frame number, default `1`), `pad` (zero-pad digits, `0` = none; `4` → `frame_0007.jpg`). A URL pattern is best for long (100+) sequences.
 - `bg` uses the **compact color-preset** shape `{ predefined, custom }`, NOT a raw hex string. See `README.md`.

@@ -10,6 +10,19 @@ this is the pipeline into Kinetic Scenes.)
 | `blender render <script.py> [--seconds 4 --fps 30 --width 1080 --height 1080] [--out x.webm] [--project p]` | `blender_render` (same plus `seconds`, `fps`, `width`, `height`) | transparent WebM (VP9, alpha), a `video` layer, a preview of 4 frames |
 | `blender import <file> [--objects "A,B"] [--out x.glb] [--project p] [--name]` | `blender_import` (`file`, `objects`, `out`, `project`, `name`) | the same as `blender_model`, from a `.blend` or a GLB, glTF, FBX, OBJ, STL, PLY or USD file |
 | `blender still <scene.json> --layer <id> [--project p] [--samples 96]` | `blender_still` (`scene_path`, `layer_id`, `project`, `samples`) | a path-traced still of a 3D layer at the scene's still frame (transparent WebP), saved on the layer as `still` / `stillAt` |
+| `blender frames <script.py or model file> [--frames 48 --width 1000 --height 1000 --turn 360 --elevation 14 --margin 1.08 --quality 82 --animation] [--out x.zip]` | `blender_frames` (`script` / `script_path` or `file`, `frames`, `width`, `height`, `turn`, `elevation`, `animation`, `quality`, `out`) | a `.zip` of numbered transparent WebP pictures for the WordPress **Image Sequence** element, and a preview of 4 frames |
+
+## Frames for the Image Sequence element
+
+`blender frames` turns a model full circle (or plays its own animation with `--animation`) and zips the pictures. On the
+site: Image Sequence, **Frames from: A zip of frames**, **Mode: Drag to turn** (or Autoplay, or a scroll mode).
+
+- The model turns about its middle under a still camera and lights, sized so it never leaves the picture. A bpy script
+  adds no camera (it is ignored) and can add its own lights (then the kit's are left out).
+- It turns clockwise seen from above, so on the page the front follows a drag to the right. A full turn has no repeated frame at the join.
+- 36-72 frames suit a turn; 60 frames at 1000 x 900 of a simple product came to 1 MB and took about 4 minutes (Eevee,
+  GTX 1660 Ti). Try `--frames 8` first and look at the preview.
+- Pictures are see-through: the element's Background colour shows behind them.
 
 ## Finding Blender
 
