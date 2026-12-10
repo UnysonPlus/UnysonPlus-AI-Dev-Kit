@@ -7,11 +7,13 @@ extension to be **ACTIVE**.
 
 ## Effects / styles
 
-27 effects, grouped in the picker: **Drag** — `draggable` · `slingshot`. **Pointer** (skipped on
+29 effects, grouped in the picker: **Drag** — `draggable` · `slingshot`. **Pointer** (skipped on
 touch) — `attract` · `tilt_inertia` · `orbit_cursor` · `repel` · `rubber_band` · `spring`.
 **Ambient** (continuous) — `breathing` · `drift` · `float` · `levitate` · `orbit` · `pendulum` ·
 `sway` · `wobble`. **Entrance** (one-shot on scroll-in) — `gravity` · `rise` · `pop` · `ragdoll` ·
 `sag`. **Reaction** (hover/click) — `bounded` · `jelly` · `spin` · `recoil` · `shake` · `squash`.
+**Groups** (many items inside ONE element; put it on the section / column / flexbox that holds them) — `pile` (Gravity
+Pile) · `repel_field`.
 
 ## Value shape
 
@@ -47,6 +49,21 @@ touch) — `attract` · `tilt_inertia` · `orbit_cursor` · `repel` · `rubber_b
 | `jelly` / `squash` / `shake` | `intensity` 0.5, `trigger` hover `[hover/click]` |
 | `recoil` | `distance` 14, `trigger` click `[hover/click]` |
 | `spin` | `speed` 1, `trigger` hover `[hover/click]` |
+| `repel_field` | `items` auto `[auto/images/buttons/words/letters/selector]`, `selector` (CSS, only for `items:selector`), `direction` push `[push/pull]`, `radius` 160, `distance` 60, `stiffness` 0.12, `turn` 8 (°) |
+| `pile` | `items` + `selector` as above, `mode` fall `[fall/float/center]`, `pointer` drag `[drag/push/none]`, `kick` `yes` (click throws items up), `gravity` 1, `bounce` 0.3, `height` 0 (px, minimum height: give a fall 400+) |
+
+## Group effects
+
+- `items: auto` = the first level inside the element with two or more things (columns of a section, elements of a column,
+  tags of a flex row). Put `pile` on the column that holds the tags / logos, NOT on the section that also holds the heading,
+  or the heading falls too. Limits: 60 items (`pile`), 200 (`repel_field`).
+- Best items for `pile`: buttons, tags, badges, logos. Pills and circles roll (the corner radius is read). Full-width
+  blocks just drop flat.
+- Links inside stay clickable (a drag never counts as a click). Works on touch. Reduced motion = the normal layout.
+
+```json
+"physics": { "effect": "pile", "pile": { "items": "auto", "mode": "fall", "pointer": "drag", "kick": "yes", "gravity": 1, "bounce": 0.3, "height": 480 } }
+```
 
 ## Notes
 

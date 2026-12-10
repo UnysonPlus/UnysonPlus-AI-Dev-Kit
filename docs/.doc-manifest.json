@@ -152,8 +152,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/physics/includes/physics-settings.php"
       ],
-      "hash": "16e64462b9be3a417d580c20ef2bfba3",
-      "synced": "2026-12-09"
+      "hash": "2e0b059dbaf21a103af688d60535e434",
+      "synced": "2026-12-10"
     },
     "animation-engine/preloader.md": {
       "kind": "ae-module",
