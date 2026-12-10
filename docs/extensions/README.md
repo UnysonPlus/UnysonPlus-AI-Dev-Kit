@@ -60,3 +60,18 @@ templates, `animation-engine`, `forms`, `portfolio`, `megamenu` for their elemen
 from Unyson+ → Extensions first. The rest are backend/functional — an agent generating page JSON rarely
 sets them. "theme-recommended" = listed in the parent theme's `supported_extensions` (offered for one-click install,
 and activated on theme switch once installed); confirm in **Unyson+ → Extensions** on the actual site.
+
+> **Shipping a new extension means TWO lists, and they are easy to confuse.**
+>
+> 1. **The catalogue** — `framework/core/components/extensions/manager/available-extensions.php` in the
+>    PLUGIN. Gives the extension its name, description, thumbnail and GitHub download source. This is what
+>    lets someone find and install it **by hand** from Unyson+ → Extensions.
+> 2. **The theme's `supported_extensions`** — `unysonplus-theme/framework-customizations/theme/manifest.php`.
+>    This is what drives the **"Install Compatible Extensions"** screen a new site sees
+>    (`_FW_Extensions_Manager::get_supported_extensions_for_install()` reads it), and what gets activated
+>    on a theme switch.
+>
+> Adding an extension to the catalogue alone leaves it **out of first-run setup** — it exists, but no new
+> site is ever offered it. That is exactly how the Admin Skin ended up missing from the install screen
+> after being registered in the catalogue. If an extension should greet a new site, it needs BOTH.
+> They also live in different repos (plugin vs theme), so the two edits ship on different versions.
