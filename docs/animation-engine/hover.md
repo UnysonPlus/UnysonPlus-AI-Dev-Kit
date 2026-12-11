@@ -61,6 +61,16 @@ Stack a second effect in `interaction__2`, e.g. `{ "effect": "lift", "lift": { "
 | `goo` | `speed` 4 |
 | `webgl_displace` | `style` `both` `[both/refract/liquid]`, `strength` 0.35, `chroma` 0.4, `speed` 0.6, `trigger` `hover` `[hover/always]` |
 
+## Easing / springs (`interaction_scope`)
+One setting per element, shared by all its hover effects:
+```json
+"interaction_scope": { "scope": "each", "easing": "spring_bouncy", "duration": 0 }
+```
+- `scope` `each` `[each/whole]`: on a gallery / grid, hover each item or the whole block.
+- `easing` `default`: a key of the shared easing set (`spring_default`, `spring_snappy`, `spring_bouncy`, `spring_strong`, `out_elastic`, `out_back`, ...). `default` = the effect's own curve.
+- `duration` 0 (0-2 s): 0 = automatic (the effect's own; 0.8 for a spring / elastic / bounce).
+- Emitted inline as `--hover-ease` / `--hover-dur`. Applies to `lift scale push rotate skew text_swap fill_sweep underline_grow image_reveal arrow_slide corner_brackets border_draw outline letter_spacing peel`; `tilt magnetic magnetic_letters depth_layers` use it only when the pointer leaves. Others ignore it.
+
 ## Notes
 - Use distinct effects across the four slots to stack (e.g. spotlight + lift + shine).
 - COLOR params: blank falls back to a computed default (often the element's text color); preset slug live-links to `var(--color-<slug>)`.
