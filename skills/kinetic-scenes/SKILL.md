@@ -8,7 +8,7 @@ description: Make motion-graphics scenes for Unyson+ Kinetic Scenes (animated we
 Kinetic Scenes (https://kinetic-scenes.unysonplus.com/) plays **scene files**: JSON data with a stage, layers and
 clips (presets placed on a timeline). You write data, never code, so whatever you make lands in the Studio as
 ordinary layers and clips the person can keep editing. This skill is generated from the Studio's own code
-(version 0.1.97), so the presets, settings and rules here are exactly what the player understands.
+(version 0.2.2), so the presets, settings and rules here are exactly what the player understands.
 
 ## Read first
 
@@ -53,7 +53,10 @@ which connects Claude Code, Codex (ChatGPT's coding agent) or Cursor to the tool
    `kinetic-scenes check scene.json`), then render the frames (`kinetic-scenes stills scene.json`): one frame of
    every part at the moment it has fully landed (everything in, nothing leaving yet), each measured for layout.
    Fix every layout problem it reports (words on words, a tick far from its words, uneven or off-centre lists, words
-   crossing or touching a panel's edge, words off the stage). Then look at each frame yourself and write one line
+   crossing or touching a panel's edge, words off the stage), and everything it saw in the picture: words too faint
+   against what is behind them, words hidden behind something, one word left alone on a headline's last line, layers that
+   vanish abruptly. Give the layers the message depends on an `expect` promise (see the scene format), so a later edit
+   that breaks them is reported. Then look at each frame yourself and write one line
    about it against the review list below; fix what fails and render again. Repeat at most a few times. With the
    kit's MCP server connected (`studio-mcp.mjs`), the same steps are the tools `scene_check` and `scene_stills`
    (which returns the frames as images), `scene_timeline` (one picture of a stretch: frames, the sound wave, every

@@ -91,6 +91,9 @@ end), `delay`, `volume`, `pitch` }. Presets that enter and leave take `"directio
 
 ## Audio, markers, camera, steps
 
+- `expect`: promises Check scene keeps, in seconds of the whole scene: { `inBy`? (fully on screen by), `hold`? (stays at
+  least), `goneBy`? (off screen by), `inFrame`?: true (never cut off by the edge) }. It animates nothing; put it on the
+  headline, the price and the call to action, so a later edit that breaks them is reported.
 - `audio`: [{ `id`, `src` (a file, or `sfx:<name>`), `start`, `offset`, `duration`, `volume`, `fadeIn`, `fadeOut`,
   `role` (voice, music, sfx), `words` (transcribed: { `w`, `t`, `d`, `s` }), `beats`, `envelope`, `group` (parts cut
   from one recording share it: captions that follow one part follow them all), `script` (the words a voice was spoken

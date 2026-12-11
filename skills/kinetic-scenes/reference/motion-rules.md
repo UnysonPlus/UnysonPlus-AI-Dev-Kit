@@ -1,6 +1,6 @@
 # Motion rules
 
-The rules the Studio's own AI follows (Studio 0.1.97).
+The rules the Studio's own AI follows (Studio 0.2.2).
 
 ```text
 TIMING
@@ -20,6 +20,9 @@ READING AND HOLDS
 - Once a text layer has fully landed it stays readable (no exit started) for at least 0.3 s per word, and never less than 0.8 s.
 - A held frame should not sit completely still for more than about 1.5 s: a slow "float" (height 2-4, one cycle) keeps it alive.
 - In a looping scene, the end is a calm resolved frame or a clean exit of everything, so the loop restarts without a jump.
+
+PROMISES (what must stay true when the scene is edited later)
+- On the two or three layers the message depends on (the headline, the price, the offer, the call to action), add "expect": { "inBy"?: fully on screen by this second, "hold"?: stays at least this many seconds, "goneBy"?: off screen by this second, "inFrame"?: true = never cut off by the edge }. Seconds of the whole scene. It animates nothing: Check scene warns when an edit breaks it.
 
 TYPE
 - Hierarchy by size, not by many weights: one family, the headline 2-4 times the size of the supporting text.

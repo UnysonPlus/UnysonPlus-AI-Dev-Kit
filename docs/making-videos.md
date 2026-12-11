@@ -150,6 +150,12 @@ The start screen's **A paper cut-out explainer** sets the `paper` style and a st
 
 - **Vertical reels:** keep words inside the clear area (about 11-78 % down; nothing under Reels' right-hand buttons:
   centred text ≤ 70 % wide). `studio-cli check` reports both.
+- **`studio-cli check` / `scene_check` look at the picture too** (`--quick` or `quick: true` skips it): words too faint
+  over what is behind them, words hidden behind a layer, one word left alone on a headline's last line. Fix each
+  warning (a dark wash, a shadow, another colour, the front of the stack), then look at the still.
+- **Promises (`expect`):** give the two or three layers the message depends on an `expect`: `inBy` (fully on screen by),
+  `hold` (stays at least), `goneBy` (off screen by), all in seconds of the scene, and `inFrame: true` (never cut off).
+  It animates nothing; `check` fails it when a later edit breaks it. Example: `"expect": { "inBy": 3, "hold": 2 }`.
 - **Photos:** match each line to a photo by *looking* at a labelled contact sheet of the exact files you chose; a sheet
   with labels under the images led to a bathroom sink on "the Pacific on the horizon".
 - **Photos only (most small businesses): cut the subject out, or it reads as a slideshow.** Run
@@ -268,7 +274,7 @@ look"); a client's video uses the client's brand and is never named in Unyson+ m
 - [ ] **The voice is in the finished video:** transcribe the rendered MP4's own audio (not the separate line files) and
       compare with the script. A wrong voice-file path once dropped every line silently and only the music shipped.
 - [ ] Music covers the whole video, no silent holes, ends after the video (fade out).
-- [ ] `studio-cli check`: no errors, no words outside the clear area.
+- [ ] `studio-cli check`: no errors, no words outside the clear area, none faint or hidden, every `expect` promise kept.
 - [ ] Frames looked at across the whole video (not one): framing, words readable on a phone, nothing hidden that matters.
 - [ ] Loudness about −14 LUFS; length as asked.
 - [ ] Anything uncertain told to the person in plain words.
