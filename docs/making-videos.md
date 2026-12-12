@@ -26,7 +26,8 @@ The start screen's **A paper cut-out explainer** sets the `paper` style and a st
    reads as genuine; generated text and shapes alone read as "AI-made".
 3. **Voice** (VoiceStudio `voicestudio:<name>`, Voicebox or Piper; see [add-ons setup](./addons-setup.md#voicestudio-voices)), then **check every line** by transcribing it, then **music** (ACE-Step).
 4. **Assemble** (`studio-cli screencast`, or a scene script), **check** (`studio-cli check`), **stills** at key moments,
-   then a short test render, then the full render.
+   then **`review --brief "…"`** with the request's must-haves (the storyboard, the fastest moves up close, a frame for
+   each point, and the points the scene leaves out), then a short test render, then the full render.
 5. **Look at the finished video frame by frame before sending it.** Every problem below was found this way, not by
    reading data.
 
@@ -284,6 +285,7 @@ look"); a client's video uses the client's brand and is never named in Unyson+ m
 ## Before sending: checklist
 
 - [ ] Every claim in the narration is what the footage shows (published, not a draft; prices confirmed).
+- [ ] `review` with the brief's points: none missing, the storyboard and every fast-move close-up looked at.
 - [ ] `timeline` over every voiced stretch: no red pauses, subtitles on screen while their words are said.
 - [ ] If the person wants a second opinion on the voice, offer `video_listen` before the render. Ask first: it uploads the sound to Google (`docs/video-tools.md`)
 - [ ] The cut check after the render is OK (`render` runs it on every MP4; `studio-cli cut-check <video> --scene <scene>`):
