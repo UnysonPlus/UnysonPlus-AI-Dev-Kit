@@ -8,7 +8,7 @@ description: Make motion-graphics scenes for Unyson+ Kinetic Scenes (animated we
 Kinetic Scenes (https://kinetic-scenes.unysonplus.com/) plays **scene files**: JSON data with a stage, layers and
 clips (presets placed on a timeline). You write data, never code, so whatever you make lands in the Studio as
 ordinary layers and clips the person can keep editing. This skill is generated from the Studio's own code
-(version 0.2.8), so the presets, settings and rules here are exactly what the player understands.
+(version 0.2.9), so the presets, settings and rules here are exactly what the player understands.
 
 ## Read first
 
@@ -102,7 +102,11 @@ which connects Claude Code, Codex (ChatGPT's coding agent) or Cursor to the tool
 - Entrances under about 0.8 s; a held frame long enough to read (about 0.3 s per word, at least 0.8 s).
 - No two acts in a row with the same entrance and layout; two or three transition styles per scene.
 - A pause of 0.3 to 0.75 s before the biggest payoff; the biggest idea gets the biggest moment.
-- Sound sparse and tied to what is seen (3 to 6 sounds per 10 s); landing sounds at "end".
+- Sound sparse and tied to what is seen (3 to 6 sounds per 10 s); landing sounds at "end". Attach a sound to its
+  clip (`clip.sound`) so it follows the clip when timing changes. A sound placed on the audio track by itself must start
+  on a move (a hit by its loudest moment); a whoosh, swish or riser on a move's start. Check scene notes one that is off
+  by up to 1.2 s (fix: move it onto the move), one with no move near it (fix: remove it), an exit whoosh on an entrance
+  and a landing hit on an exit. Physics landings, layered hits and quick runs of soft pops are left alone.
 - Real content only: never invent statistics, claims, names or addresses the request did not give.
 - `posterTime` on a settled moment with every word in place.
 - The film's shape: something happens in the first half-second, one hero moment about two-thirds through, and a composed

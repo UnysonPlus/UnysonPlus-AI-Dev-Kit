@@ -124,6 +124,13 @@ The start screen's **A paper cut-out explainer** sets the `paper` style and a st
   silence after it), each cut faded, and writes an edit list beside the cleaned clip. Look at the result before using it.
 - **Clicks at cuts are prevented, not hunted:** the renderer fades every sound clip in and out by at least 12 ms. Measuring
   clicks in the finished sound mistook hi-hats and "s" sounds for clicks, so the cut check does not try.
+- **Sound effects sit on the move they go with.** Attach each to its clip (`clip.sound`, landing hits `at: "end"`) so it
+  follows the clip when the timing changes. A sound placed on the audio track by itself is checked by `check`: one up to
+  1.2 s off its move is noted with a fix that moves it there (a hit is lined up by its loudest moment; a whoosh, swish or
+  riser only with a move's start), one with nothing moving near it gets a fix that removes it, and so do an exit whoosh
+  on an entrance and a landing hit on an exit (fix: the preset's own sound). Physics landings follow the simulation and
+  are left alone, as are layered hits (two sounds at once) and runs of soft pops: on the 188 workspace scenes with sound
+  it reported nothing.
 - **Transcribe every line and compare with the script.** A voice can blur a phrase the same way every take ("nowhere"
   heard as "no way" twice): reword the line rather than retrying. A misheard *name* in the transcript is often only the
   recogniser; listen or retry once before rewording.

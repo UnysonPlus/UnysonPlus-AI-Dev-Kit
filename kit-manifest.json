@@ -1,6 +1,6 @@
 {
   "name": "UnysonPlus-AI-Dev-Kit",
-  "kit_version": "1.13.54",
+  "kit_version": "1.13.55",
   "updated": "2026-12-12",
   "description": "Version marker for the AI Dev Kit. Bump kit_version (+0.0.1, cap/cascade at 99) whenever one of the tracked components below is updated, and set its recorded version, so the kit recognizes it carries an update. Only the conversion tooling triggers a kit bump.",
   "bump_triggers": {
