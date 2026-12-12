@@ -155,7 +155,9 @@ The start screen's **A paper cut-out explainer** sets the `paper` style and a st
   (8 s to 3 min) the pace of the picture with the words hidden: a still stretch of 6 s or more (a moving shot: 9 s), and
   three or more beats that look the same over most of the video (text on one wall). It reports letters cut off by a
   clip (a Rise word mask with a line height under ~0.9 on players before 0.0.93, which lift the mask once the words
-  land; a box that hides its overflow: more line height or the Rise's `mask: false`), and checks every text's font:
+  land; a box that hides its overflow: more line height or the Rise's `mask: false`), layers that silently draw
+  nothing (a shader in custom code that does not compile or link, quoting the compiler's error; custom code that
+  throws; a 3D layer that could not be built; WebGL refused or lost), and checks every text's font:
   not loaded (fallback), only on this computer, a weight or italic the `stage.fonts` link lacks (a faked bold is a
   warning), and letters the font has no glyph for (after a translation: pick a font that covers the language). Fix each
   warning (a dark wash, a shadow, another colour, the front of the stack; a photo, cut-out or footage for the beat; the

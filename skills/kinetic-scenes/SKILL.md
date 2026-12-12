@@ -8,7 +8,7 @@ description: Make motion-graphics scenes for Unyson+ Kinetic Scenes (animated we
 Kinetic Scenes (https://kinetic-scenes.unysonplus.com/) plays **scene files**: JSON data with a stage, layers and
 clips (presets placed on a timeline). You write data, never code, so whatever you make lands in the Studio as
 ordinary layers and clips the person can keep editing. This skill is generated from the Studio's own code
-(version 0.2.6), so the presets, settings and rules here are exactly what the player understands.
+(version 0.2.7), so the presets, settings and rules here are exactly what the player understands.
 
 ## Read first
 
@@ -58,7 +58,8 @@ which connects Claude Code, Codex (ChatGPT's coding agent) or Cursor to the tool
    vanish abruptly, and in a video a picture that stands still too long or beats that all look the same behind the words
    (give those beats their own photo, cut-out or footage), letters cut off by a clip round them (accents on capitals,
    the tails of g and y under a Rise word mask or inside a box that hides its overflow: give the text more line height
-   or set the Rise's `mask: false`), and fonts: a font that did not load, a weight its link lacks
+   or set the Rise's `mask: false`), layers that silently draw nothing (a shader in custom code that does not compile
+   or link, custom code that throws, a 3D layer that could not be built, WebGL refused or lost), and fonts: a font that did not load, a weight its link lacks
    (fix the link in `stage.fonts`), and letters it has no glyph for, as after a translation (pick a font that covers the
    language). Give the layers the message depends on an `expect` promise (see the scene format), so a later edit
    that breaks them is reported. Then look at each frame yourself and write one line
