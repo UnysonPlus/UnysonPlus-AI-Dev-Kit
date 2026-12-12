@@ -153,7 +153,9 @@ The start screen's **A paper cut-out explainer** sets the `paper` style and a st
 - **`studio-cli check` / `scene_check` look at the picture too** (`--quick` or `quick: true` skips it): words too faint
   over what is behind them, words hidden behind a layer, one word left alone on a headline's last line, and in a video
   (8 s to 3 min) the pace of the picture with the words hidden: a still stretch of 6 s or more (a moving shot: 9 s), and
-  three or more beats that look the same over most of the video (text on one wall). It also checks every text's font:
+  three or more beats that look the same over most of the video (text on one wall). It reports letters cut off by a
+  clip (a Rise word mask with a line height under ~0.9, a box that hides its overflow: more line height or the Rise's
+  `mask: false`), and checks every text's font:
   not loaded (fallback), only on this computer, a weight or italic the `stage.fonts` link lacks (a faked bold is a
   warning), and letters the font has no glyph for (after a translation: pick a font that covers the language). Fix each
   warning (a dark wash, a shadow, another colour, the front of the stack; a photo, cut-out or footage for the beat; the

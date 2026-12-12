@@ -1,6 +1,6 @@
 # Presets
 
-Generated from the Studio 0.2.4. A clip names one of these in `preset` and may set the listed `params`; a preset
+Generated from the Studio 0.2.5. A clip names one of these in `preset` and may set the listed `params`; a preset
 only works on the layer types it applies to. Presets marked *not for AI* are left out of what an AI should use.
 
 ## Text
