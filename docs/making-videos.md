@@ -157,7 +157,9 @@ The start screen's **A paper cut-out explainer** sets the `paper` style and a st
   clip (a Rise word mask with a line height under ~0.9 on players before 0.0.93, which lift the mask once the words
   land; a box that hides its overflow: more line height or the Rise's `mask: false`), layers that silently draw
   nothing (a shader in custom code that does not compile or link, quoting the compiler's error; custom code that
-  throws; a 3D layer that could not be built; WebGL refused or lost), and checks every text's font:
+  throws; a 3D layer that could not be built; WebGL refused or lost), stretches too heavy to play at 60 frames a
+  second (played live and timed; it names the layer to lighten: a warning on a web scene, a note on a video, whose
+  file is rendered frame by frame), and checks every text's font:
   not loaded (fallback), only on this computer, a weight or italic the `stage.fonts` link lacks (a faked bold is a
   warning), and letters the font has no glyph for (after a translation: pick a font that covers the language). Fix each
   warning (a dark wash, a shadow, another colour, the front of the stack; a photo, cut-out or footage for the beat; the
