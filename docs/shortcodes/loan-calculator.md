@@ -5,9 +5,10 @@ Sliders for the amount and the term (and optionally a deposit and a rate), with 
 out as the visitor moves them, and a button that can carry the figures into an application form.
 Leaf node: `{ type:'simple', shortcode:'loan_calculator', _items:[], atts:{…} }`.
 
-Not bundled in core. Installed from **Unyson+ → Shortcodes → Shortcodes Library**, which puts it in the
-active theme at `framework-customizations/extensions/shortcodes/shortcodes/loan-calculator/`, where it
-can be edited.
+Not bundled in core. Installed from **Unyson+ → Shortcodes → Shortcodes Library**, which puts it in the plugin's
+`framework/extensions/shortcodes/shortcodes/loan-calculator/` (backed up and put back after updates; see
+`docs/extensions/shortcodes.md` → Installed shortcodes). A child theme can override a single file at
+`framework-customizations/extensions/shortcodes/shortcodes/loan-calculator/views/view.php`.
 
 ## Files
 
@@ -88,5 +89,7 @@ A car-finance hero calculator where NO rate was supplied, so the visitor sets it
 }
 ```
 
-Install it first: the element is not in core. Programmatically, copy the Library folder into the
-active theme's `framework-customizations/extensions/shortcodes/shortcodes/loan-calculator/`.
+Install it first: the element is not in core. Programmatically, call `upw_sc_lib_install( 'loan-calculator' )`
+(admin context; it downloads, verifies, records and backs it up). Never copy the folder in by hand without its
+`.upw-version` marker and `FW_Shortcodes_Addons::register( 'loan-calculator' )`: an unrecorded copy is lost on the next
+update.

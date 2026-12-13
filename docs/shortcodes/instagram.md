@@ -5,7 +5,8 @@ An Instagram profile header (picture, name, @handle, Follow button) above the pr
 **grid** or a **paged slider** with arrows. Leaf node: `{ type:'simple', shortcode:'instagram', _items:[], atts:{…} }`.
 Builder tab: **Media Elements**. **Shortcodes Library element, not bundled in core** (v2.0.0, source
 `UnysonPlus-Library/shortcodes/instagram/`): installed from Unyson+ → Shortcodes → Shortcodes Library →
-*Install* (into the active theme's `framework-customizations/extensions/shortcodes/shortcodes/instagram/`), or
+*Install* (into the plugin's `framework/extensions/shortcodes/shortcodes/instagram/`, backed up and put back after
+updates; see `docs/extensions/shortcodes.md` → Installed shortcodes), or
 the `instagram.zip` via *Upload a .zip*. A site without it rejects `instagram` items. **v1 pages keep
 working:** with no `source` and a flat `access_token`/`username`, the view maps the v1 atts (`count`,
 `columns`, `gap` as a Gap Scale slug, `aspect.ratio`, `rounding`, `max_width`, `align`, `hover_zoom`,

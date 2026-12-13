@@ -15,7 +15,9 @@ The default page-builder container is now the **`flexbox` shortcode** — the **
 picker its palette tab is **"Structure"**, and it renders three tiles under **"Layout Elements"**:
 **Section** (`html_tag:section`, `display:block`), **Flexbox** (`div`, `display:flex`) and **Grid**
 (`div`, `display:grid`) — the primitives you reach for to START a layout. The classic Bootstrap
-`section`/`row`/`column`/`container`/`bleed-section` tiles are **demoted to a "Classic" palette tab**.
+`section`/`row`/`column`/`container`/`bleed-section` tiles are in the **"Classic Layout" palette tab**, which
+is hidden unless the site already uses them or the **Classic Layout** card is activated in the Shortcodes
+Library. Hidden tiles stay registered, so JSON using them still renders.
 
 ### Modern: Div-first (the default)
 
