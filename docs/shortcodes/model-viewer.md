@@ -42,6 +42,18 @@ An interactive 3D model element (glTF / GLB) built on Google's `<model-viewer>` 
 | `hotspot_hide_backside` | switch | `'yes'` | `'yes'` \| `'no'` | Fade hotspots that rotate to the far side (needs a Normal). |
 | `background` | select | `'transparent'` | `transparent` `solid` | Viewer background. |
 | `bg_color` | color-preset | `{predefined:'',custom:'#f4f5f7'}` | compact color object | Solid background color (`kind: bg`), used when `background: solid`. |
+| `explode_mode` | select | `'off'` | `'off'` \| `'scroll'` \| `'button'` \| `'open'` | **Parts tab — exploded view.** Moves the model's named parts apart: as it scrolls up the screen, with a toggle button in the corner, or always. Needs a GLB made of separate named objects. |
+| `explode_scroll` | select | `'apart'` | `'apart'` \| `'peak'` | `apart`: fully apart once the model's centre reaches mid-screen and stays apart; `peak`: apart around mid-screen, back together as it leaves. |
+| `explode_style` | select | `'stack'` | `'stack'` \| `'spread'` | `stack`: parts lift along `explode_axis` by layer; `spread`: each part moves away from the model centre in proportion to its distance from it. |
+| `explode_axis` | select | `'up'` | `'up'` \| `'side'` \| `'front'` | Stack direction (glTF Y / X / Z). |
+| `explode_distance` | slider | `80` | 10 … 400 (%) | Stack: gap per layer as % of the model's size on the axis. Spread: travel scale. |
+| `explode_parts` | addable-popup | `[]` | rows `{ names, level }` | Which layer each part goes to. `names` comma-separated, matched loosely (case, spaces, `_ . -` ignored; Blender `.001` ok; trailing `*` = prefix). `level` −10 … 10 (step 0.5); 0 stays. No rows → one layer per part in height order; with rows → unlisted parts stay. Spread: `level` multiplies travel. |
+| `explode_label` | text | `'Take it apart\|Put it back together'` | `before\|after` | Button labels. |
+| `explode_fit` | switch | `'yes'` | `'yes'` \| `'no'` | Frame the camera on the fully-apart model (`updateFraming()`), so nothing leaves the view; the assembled model looks smaller. |
+| `parts_debug` | switch | `'no'` | `'yes'` \| `'no'` | Signed-in only: logs the model's part and material names to the console. |
+| `glass_parts` | text | `''` | comma-separated names | **Glass parts.** Parts or materials (same matching) made see-through with reflections. |
+| `glass_tint` | color (compact) | `#eef6ff` | colour | Glass colour. |
+| `glass_frost` | slider | `5` | 0 … 100 | 0 clear → 100 frosted (roughness and opacity). |
 | `choreo_enable` | switch | `'no'` | `'yes'` \| `'no'` | **Scroll Choreography.** Pin the model in a fixed, transparent, z-indexed layer and drive its position / rotation / scale / opacity from scroll via `choreo_keys`. When on, auto-rotate and drag-to-orbit are disabled (scroll owns the motion) and `interpolation-decay` is lowered so the camera tracks tightly. |
 | `choreo_layer` | slider | `2` | −5 … 50 | z-index of the fixed 3D layer. A section with a higher z-index sits in front of the model; lower/negative puts the model behind normal content. |
 | `choreo_size` | slider | `60` | 15 … 100 (%) | Base model-box size, as a % of the smaller screen side (`vmin`). Each keyframe's `scale` multiplies this. |
@@ -107,3 +119,11 @@ An interactive 3D model element (glTF / GLB) built on Google's `<model-viewer>` 
 - Switch atts store the string `'yes'`/`'no'`, not booleans.
 - `bg_color` uses the **compact color-preset** shape `{ predefined, custom }`, NOT a raw hex string. See `README.md`.
 - **Scroll Choreography (`choreo_keys`)** is an **addable-popup** repeater; each keyframe: `{ at, x, y, scale, yaw, pitch, opacity, ease }`. `at` = scroll % (0–100). `x`/`y` = screen offset from center in `vw`/`vh` (negative = left/up). `scale` = % of `choreo_size`. `yaw` spins the turntable (camera orbit θ, can exceed ±360 across keys for multiple turns); `pitch` tilts (mapped to orbit φ = `90 − pitch`). `opacity` 0–100. `ease` (`linear`/`inout`/`out`/`in`) is the easing **into** that pose. The runtime interpolates between keys, damps toward the scroll target (`choreo_smooth`), and pins the model in a fixed, `pointer-events:none` layer so page sections scroll over/under it (`choreo_layer` z-index). Reduced-motion rests at the final pose without scrubbing. Place the element where the choreography should begin, then build the sections it travels across below it; roughly match `choreo_travel` to how many screens those sections occupy. This is the no-code path to the "pinned hero product that moves/rotates through every section."
+- **Parts (`explode_*`, `glass_*`, 1.5.85).** A part is a top-level object of the glTF (direct child of the root after
+  single wrapper nodes), so ask for / export a GLB with one named object per piece (Blender: separate objects, sensible
+  names). Turn on `parts_debug` to read the names. A watch example: `explode_style:"stack"`, `explode_axis:"up"`,
+  `explode_distance:45`, rows `caseback −3 · movement −2 · gear* −1 · dial, indices 1 · hour_hand 1.5 · minute_hand 2 ·
+  second_hand 2.5 · bezel 3.5 · crystal 4.5`, `glass_parts:"crystal"`. Glass is see-through + reflections, not
+  refraction (the bundled renderer draws glTF transmission as opaque white, so a listed part's transmission is turned
+  off). Reduced motion: parts jump between states. A quick way to make a named-part demo model is the free Sculta
+  modeller (`npx -y sculta-3d eval --strict --scene --out model.glb script.sculta`).

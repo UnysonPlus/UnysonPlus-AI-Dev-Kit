@@ -92,31 +92,21 @@ A clip wipe takes `"play": "scroll"` too (not `blinds` / `bars`): `{ "mode": "ir
   **Not** an `IntersectionObserver`: the element starts clipped to zero area and Chromium folds
   the target's own `clip-path` into the intersection ratio, so a clipped element reports ratio 0
   and never fires. `getBoundingClientRect()` ignores `clip-path`, hence the scroll check.
-- **The reveal starts well before the fold, and the runway scales with the wipe's own duration** (`LEAD` in `scroll-reveal.js`,
-  overridable with `upwScrollRevealCfg.lead`). This matters more than it looks, and the old value
-  of 0.88 was a real defect: the wipe only began once the element was nearly fully on screen, so a
-  reader arrived at a section, found a blank box where the picture goes, and watched it open. It
-  reads as an image that failed to load — the one thing a reveal must never look like. A real
-  report of "blank images when I scroll" turned out to be exactly this, with the images already
-  fully loaded.
-  Measured by sweeping the lead on a real page (durations 1.2-1.3s), counting how open each image
-  was when a reader's eye would land on it: **0.88 → 9 of 46 samples under a quarter open; 1.25 → 3;
-  1.6 → none**, with 17 of 46 still caught mid-wipe so the effect stays visible. Past that it only
-  costs the animation: at 2.5 nearly everything is already fully open before it is seen.
-
-  **A fixed lead is not enough, which is the part that took two passes to get right.** A fixed lead
-  buys a fixed amount of TIME, but the time needed is the duration itself, so a page that had
-  raised its durations still showed half-open images. `leadFor( el )` therefore derives the lead
-  per element from its own computed `transitionDuration`:
-  `1 + min( duration, 2 ) * VH_PER_SEC` (1.1 viewport-heights per second, `cfg.scrollRate`), with
-  `cfg.lead` still overriding everything. Re-measured on the same page with real wheel scrolling
-  rather than instant jumps — which is what exposed the gap, so **test this with `mouse.wheel`, not
-  `scrollTo`**: at a normal ~2,500 px/s, fixed-1.6 left 1 blank and 5 half-open against **0 and 0**
-  for duration-aware; at a ~10,000 px/s fling, 10 blanks became 2. Nothing can fully outrun a 1.3s
-  wipe at fling speed; the answer there is a shorter duration.
-- **Duration is per element** (`--cr-dur`, default **0.7s**). A long value re-creates the problem
-  no matter what `LEAD` is, since the blank period scales with it — a page setting 1.3s was what
-  surfaced the bug. When diagnosing "the image is late", check `--cr-dur` and the computed
+- **The reveal starts as the element enters the screen** (`START = 1` in `scroll-reveal.js`: the
+  top edge crossing the bottom of the viewport; `upwScrollRevealCfg.lead` overrides it, as a
+  fraction of the viewport height; the mask reveals share it through `window.upwScrollRevealStart`).
+  History, so it is not re-broken: it was 0.88 (only once nearly fully on screen: readers met a
+  blank box, read as a broken image), then a runway BELOW the fold (1.6 viewports, then
+  `1 + duration x 1.1`). The runway made every reveal finish off-screen when scrolling DOWN; the
+  effect was only seen scrolling back UP, where Replay re-hid a card above the fold and it played
+  coming down into view (user report 2026-12-13: "doesn't work on scroll down"). Starting at the
+  screen edge is the balance: never a blank box waiting for a trigger, and always seen opening.
+  Measured on the demo page at ~1.2 viewports/s: every card is still 80-90% through its wipe when
+  its top reaches 70% of the screen (with the runway: all 100% open).
+- **Replay re-arms only when the element is wholly off-screen** (`top >= vh || bottom <= 0`), so a
+  card is never hidden again while any of it can be seen.
+- **Duration is per element** (`--cr-dur`, default **0.7s**). A long value means a fast scroller sees the
+  element still opening near mid-screen; 0.6-0.9s keeps up with brisk scrolling. When diagnosing "the image is late", check `--cr-dur` and the computed
   `clip-path` BEFORE assuming it is image loading; `img.complete` on the element settles it in one
   step.
 - Honours "reduce motion" (shows instantly) and loads only on pages that use it.
