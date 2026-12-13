@@ -411,7 +411,7 @@
         "{plugin}/framework/extensions/asset-optimizer/manifest.php",
         "{plugin}/framework/extensions/asset-optimizer/settings-options.php"
       ],
-      "hash": "6705da8149a5ff103a5be064a17d774e",
+      "hash": "fd8234818cdb2e4e5d9b5f64903a702c",
       "synced": "2026-12-13"
     },
     "extensions/blog.md": {
@@ -623,7 +623,7 @@
         "{plugin}/framework/extensions/shortcodes/manifest.php",
         "{plugin}/framework/extensions/shortcodes/settings-options.php"
       ],
-      "hash": "9d2431b21201932efbe9129bba8737c0",
+      "hash": "85b9fb965fec4088aba6c51e2dd5d755",
       "synced": "2026-12-13"
     },
     "extensions/sidebars.md": {

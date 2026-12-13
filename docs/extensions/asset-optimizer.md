@@ -621,6 +621,22 @@ Two traps that cost a test cycle each: the early-exit needle must be `keyframes`
 or `@-webkit-keyframes` is silently skipped; and the name-usage scan runs against the sheet with all
 keyframes blocks blanked, so a name is not counted as "used" by its own prelude.
 
+## Drop the emoji script (`drop_emoji`, opt-in; 1.2.4)
+
+CSS tab switch, default `false`. On the `wp` hook (front end only) it unhooks WordPress's emoji
+detection script (`print_emoji_detection_script`), the emoji stylesheet (`wp_enqueue_emoji_styles`,
+`print_emoji_styles`), the feed and email conversions (`wp_staticize_emoji`,
+`wp_staticize_emoji_for_email`), and drops the emoji `dns-prefetch` hint. Emoji in content still
+show, drawn by the device. Check: no `wpemoji` in a signed-out page's source.
+
+## AVIF inside an authored `<picture>` (1.2.4)
+
+`FW_AO_Avif::filter_buffer()` used to skip any existing `<picture>`. Now `picture_sources()` keeps
+the author's sources and order, and puts `<source type="image/avif">` (same `media` / `sizes`) in
+front of each `<source>` that names no `type`, and in front of the `<img>`, when every candidate in
+that srcset has an AVIF twin. A `<picture>` that already mentions `image/avif` is left alone. This
+is what serves a phone-only hero picture as AVIF.
+
 ## Delay scripts (`delay_js`, opt-in; 1.2.3)
 
 Holds chosen scripts out of the first load and starts them on the visitor's first scroll, wheel,
