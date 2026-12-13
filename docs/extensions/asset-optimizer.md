@@ -12,7 +12,7 @@ so moving an option between tabs or boxes never changes where it is saved or rea
 - **CSS:** Delivery (`css_scope`, `css_delivery`, `critical_css`, `inline_small_css`, `hoist_late_styles`, `async_font_css`, `font_display_swap`, `lazy_render`, `drop_admin_assets`) · Unused CSS (`purge_css`, `purge_safelist`) · CSS Files (`css_handles`)
 - **JavaScript:** Combined script (`js_defer`, `js_minify`, `js_source_map`) · JavaScript Files (`js_handles`)
 - **Images:** Modern formats (`webp_images`, `webp_quality`, `avif_images`, `avif_quality`) · Sizes and quality (`image_quality`, `generate_image_sizes`) · Loading (`preload_lcp_image`, `warm_images`)
-- **Caching:** Browser cache (`static_cache_headers`) · Cloudflare page cache (`edge_cache`, `edge_cache_ttl`, `edge_cache_token`, `edge_cache_zone`)
+- **Caching:** Browser cache (`static_cache_headers`) · Cloudflare page cache (`edge_cache`, `edge_cache_ttl`, `edge_cache_token`, `edge_cache_zone`, `edge_cache_warm`, `edge_cache_warm_urls`)
 - **Navigation:** Instant navigation (`speculative_mode`, `speculative_eagerness`, `page_transitions`, `speculative_skip_sensitive`, `speculative_exclude`)
 
 A new option goes in the box for its kind of work, not on General.
@@ -620,6 +620,36 @@ declaration references it, if it is in `$tokens` (classes/ids/tags — `fa-beat`
 Two traps that cost a test cycle each: the early-exit needle must be `keyframes`, not `@keyframes`,
 or `@-webkit-keyframes` is silently skipped; and the name-usage scan runs against the sheet with all
 keyframes blocks blanked, so a name is not counted as "used" by its own prelude.
+
+## Warm pages after a clear (`edge_cache_warm`, opt-in; 1.2.5)
+
+`includes/class-fw-ao-warm.php` (`FW_AO_Warm`). After each successful CDN clear the site fetches its own main
+pages in the background, so the first visitor does not pay for the rebuild. Needs `edge_cache` on; initialised
+only when both switches are on (`FW_AO_Warm::init( $extra )`), otherwise `deactivate()` (admin) drops the cron
+event and the queue.
+
+- **Settings (Caching tab, Cloudflare page cache box, under the zone ID):** `edge_cache_warm` (switch, off),
+  `edge_cache_warm_urls` (textarea "Also warm": one path or same-site address per line).
+- **Trigger:** `FW_AO_Edge_Cache::purge()` fires the new action `fw_ao_edge_cache_purged( $status )` when a clear
+  succeeded (also on the `fw_ao_edge_cache_pre_purge` path). `FW_AO_Warm::schedule()` writes the queue (option
+  `fw_ao_warm_queue`, not autoloaded), clears any pending event and schedules `fw_ao_warm_pages` at +30 s, so a
+  burst of clears warms once.
+- **List (`FW_AO_Warm::urls()`):** `home_url('/')`, then every item URL of each menu assigned to a location
+  (`get_nav_menu_locations()`), then the extra lines. Kept only when the host is this site's and there is no
+  query string; fragments stripped; de-duplicated ignoring case and a trailing slash; cut to 30.
+- **Run (`run()`, WP-Cron):** `wp_remote_get` per page (timeout 15 s, no cookies, user agent
+  `Mozilla/5.0 (compatible; UnysonPlus-Cache-Warmer)`). A 2xx answer without `s-maxage` in `Cache-Control` is
+  the learning copy (`FW_AO_Edge_Cache::skip()`), so the page is fetched once more. The queue is saved after
+  every page; a run spends at most 20 s (`BUDGET`) and reschedules the rest at +1 s.
+- **Status:** option `fw_ao_warm_status` (`time`, `total`, `ok`, `failed`, `left`, `error`), shown as the
+  "Page warm-up" line under the Cloudflare status line; `FW_AO_Warm::queued()` gives the count still waiting.
+- **Hooks:** action `fw_ao_edge_cache_purged`; filters `fw_ao_warm_urls` (string[]), `fw_ao_warm_max` (int, 30),
+  `fw_ao_warm_request_args` (`$args`, `$url`).
+- **Limits to tell a user:** the request reaches the CDN location nearest the web server, so the stored copy is
+  filled there (everywhere when the CDN's tiered caching is on); the origin-side work (combined files, per-page
+  purged stylesheet) is done for all. WP-Cron must run (it starts on a visit) and the host must allow a request
+  to its own public address; failures show in the status line.
+- Public guide: `docs.unysonplus.com/extensions/asset-optimizer/cdn-page-cache#warm-pages-after-a-clear`.
 
 ## Drop the emoji script (`drop_emoji`, opt-in; 1.2.4)
 
