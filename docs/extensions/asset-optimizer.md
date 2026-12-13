@@ -3,6 +3,20 @@
 
 Combines enqueued frontend CSS and JavaScript into single minified, cached files to cut HTTP requests and payload. **How you get it:** not in the core-only plugin zip; it is in the parent theme's recommended set (offered on the *Install Compatible Extensions* screen when the plugin is activated with `unysonplus-theme` active), otherwise download it from **Unyson+ → Extensions**.
 
+## Settings screen layout (1.1.87)
+
+Six tabs, each with titled boxes (all open; the page script un-collapses them). Values are stored flat by option id,
+so moving an option between tabs or boxes never changes where it is saved or read (`general_setting( $key )`).
+
+- **General:** Combining (`combine_css`, `combine_js`) · Where it runs (`logged_out_only`, `exclude_urls`)
+- **CSS:** Delivery (`css_scope`, `css_delivery`, `critical_css`, `inline_small_css`, `hoist_late_styles`, `async_font_css`, `font_display_swap`, `lazy_render`, `drop_admin_assets`) · Unused CSS (`purge_css`, `purge_safelist`) · CSS Files (`css_handles`)
+- **JavaScript:** Combined script (`js_defer`, `js_minify`, `js_source_map`) · JavaScript Files (`js_handles`)
+- **Images:** Modern formats (`webp_images`, `webp_quality`, `avif_images`, `avif_quality`) · Sizes and quality (`image_quality`, `generate_image_sizes`) · Loading (`preload_lcp_image`, `warm_images`)
+- **Caching:** Browser cache (`static_cache_headers`) · Cloudflare page cache (`edge_cache`, `edge_cache_ttl`, `edge_cache_token`, `edge_cache_zone`)
+- **Navigation:** Instant navigation (`speculative_mode`, `speculative_eagerness`, `page_transitions`, `speculative_skip_sensitive`, `speculative_exclude`)
+
+A new option goes in the box for its kind of work, not on General.
+
 ## Provides
 
 - **Shortcodes:** none.
@@ -40,13 +54,19 @@ Combines enqueued frontend CSS and JavaScript into single minified, cached files
 
 `FW_AO_Purger` (`includes/class-fw-ao-purger.php`) strips rules nothing on the page can match. Measured like-for-like on a real homepage: **256,591 → 85,422 raw, 39.3 → 16.3 KiB gzipped (59%)**, with **0** computed-style differences across six interaction states.
 
-**Where it runs, and why there.** The combined file is built at `wp_enqueue_scripts:99999`, long before the body renders, so there is no DOM to scan at that point. Purging therefore happens on the FINISHED page: `start_purge_buffer()` (on `template_redirect`) buffers the response, `purge_buffer()` scans the HTML for its classes/ids, writes `purged-<key>.css` keyed by (bundle basename + token fingerprint + safelist + bundle mtime), and rewrites the `<link>` href. First view of a page shape generates; later views are cache hits.
+**Where it runs, and why there.** The combined file is built at `wp_enqueue_scripts:99999`, long before the body renders, so there is no DOM to scan at that point. Purging therefore happens on the FINISHED page: `start_purge_buffer()` (on `template_redirect`) buffers the response, `purge_buffer()` scans the HTML for its classes/ids, writes `purged-<key>.css` keyed by (bundle basename + token fingerprint + safelist), and rewrites the `<link>` href. First view of a page shape generates; later views are cache hits.
+
+**The key must never include the bundle's mtime (fixed in 1.1.84).** A combined file is named after a hash of its content, and every page view `touch()`es it so the age-based GC sees it in use. With the mtime in the key every view was a miss: the whole bundle was purged again on each request (8 s per page on a site with a 1.8 MB bundle) and each view got a new `purged-*.css` name, which no browser or CDN could reuse. `file_key()` uses the name alone for `combined-*` files (name + mtime for anything else), `tokens_key()` sorts the tokens so their order cannot change the key, and `collect_tokens()` skips ten-character hex strings that contain a digit (WordPress nonces, which change twice a day). The same applies to the critical-CSS key. A purged file in use is `touch()`ed at most once a day so the GC keeps it. The purger's scanners (`find_top_level()`, `match_brace()`) jump between significant characters with `strcspn()`: the same bytes out, about ten times faster (14.5 s to 1.4 s for that bundle). To check a change to the purger, compare the md5 of its output for a real bundle and page before and after.
 
 **Gates.** `purge_enabled()` requires `purge_css` on, `combine_css` on, and `css_delivery: file` — with `inline` the bundle is already in the head before the buffer is seen. Admin/AJAX/REST are excluded, as is the discovery crawl (it must see the UNPURGED page or it would learn a handle list derived from an already-purged bundle).
 
 **Matching is token-based**, not a selector engine: a rule is dropped only when a class or id it names is absent from the document. It over-keeps by design (`.a .b` survives when both exist but never nest). A browser-accurate engine measured ~51-55%; this trades a few points for not needing a selector→XPath layer that could disagree with the browser on `:has()` / `:where()`.
 
-**Always kept:** selectors with no class and no id (`body`, `:root`, `a:hover`), any attribute selector (JS toggles those), every `@font-face`, every `@keyframes` (an animation can be started from JS or an inline style), and any at-rule not fully understood. Every failure path in `purge_buffer()` returns the HTML unchanged, and a purge that removed >98% of the bundle is discarded as a failed scan.
+**Always kept:** selectors with no class and no id (`body`, `:root`, `a:hover`), every `@font-face` that loads a file, every `@keyframes` still in use (see below; attribute selectors and embedded fonts are judged since 1.1.97) (an animation can be started from JS or an inline style), and any at-rule not fully understood. Every failure path in `purge_buffer()` returns the HTML unchanged, and a purge that removed >98% of the bundle is discarded as a failed scan.
+
+**What decides a selector (1.1.97).** `selector_survives()` no longer keeps a selector because one safelist pattern matches it. The BUILT-IN patterns (`default_safelist()`) are applied per class: a class they match is "assumed present" (`assumed()`), and the selector is kept only if its other classes and ids are on the page, so `.card.is-open` needs a `card` and `.wp-editor .active` is dropped on a page with no `wp-editor`. Entries the user added (`purge_safelist`, `protected_classes`) still keep the whole selector. Attribute selectors are no longer kept outright: a test on the class attribute (`[class^=…]`, `*=`, `|=`, `$=`, `~=`) is judged by `class_test_can_match()` against the page's classes, a selector containing `[data-icon` is dropped when the page has no `data-icon`, and other `[...]` parts are stripped and the remaining classes judged. `collect_tokens()` also returns `fonts` (the values of `font` / `font-family` declarations found in the HTML) and `attrs`; `tokens_key()` hashes all four buckets. `prune_font_faces()` drops an `@font-face` block only when it embeds its font (`url(data:`) and its family is named neither in the rest of the purged sheet nor in `tokens['fonts']`; font-faces that load a file are always kept. `purge_buffer()` returns the page untouched on WooCommerce cart, checkout and account pages (their fragments are redrawn after load) and when the `fw_ao_skip_purge` filter returns true. Measured on a real home page: 755,409 to 219,141 bytes (150 to about 40 KB gzipped), which also brought it under the inline cap, so the purged CSS is inlined and no critical-CSS split is needed. Checked with Playwright CSS coverage on 8 pages x desktop/mobile (every rule the browser used is still present) and full-page screenshot diffs.
+
+**A handle's live address wins over the remembered one (1.1.98).** `enqueue_combined_css()` builds from a handle => src map (site-wide: `get_known_css_handles()`; per-page: the live queue plus `late_page_css_handles()`). The site-wide map keeps ONE address per handle, but `unysonplus-dynamic` (the per-page stylesheet, `page-<id>-<hash>.css`) points at a different file on every page, so the map held whichever page rendered last: the bundle was built with another page's file, this page's own tag was suppressed as absorbed, and the page lost its section rules until its next view (and a CDN could store that copy). Now any handle registered on the current request uses its current `src`, and the per-page remembered list stores handle => src (lists saved by older versions are ignored and relearned). To reproduce the old fault: request page A, then page B, uncached, and compare B's first and second responses.
 
 **Safelist — `FW_AO_Purger::default_safelist()` is the single source of truth.** The extension imports it; so do the tests. Do NOT copy it: a duplicated copy in the test file drifted, lost its word boundaries and still reported PASS. Patterns use `#` delimiters because the first one contains `~` in its combinator class — with `~` as delimiter PCRE rejects it, and `selector_survives()` suppresses preg errors, so an invalid pattern does not warn, it silently protects nothing. `tests/test-purger.php` asserts every default pattern compiles, for exactly that reason.
 
@@ -56,7 +76,7 @@ Why a safelist at all: purging without one destroyed 111 of 120 hover rules, eve
 
 **Debugging:** `?fw_ao_nopurge=1` serves the full bundle for one request — the way to tell whether a rendering bug is the purge. Verify with `pw-screens/verify-purge-live.mjs`, which swaps the stylesheet INSIDE one page load; comparing two separate loads is invalid (a control with identical settings on both sides reported 1,950 phantom differences).
 
-**Tests:** `php tests/test-purger.php` — 60 assertions, no WordPress needed.
+**Tests:** `php tests/test-purger.php` — 69 assertions (2 keyframes cases fail and did before 1.1.97), no WordPress needed.
 
 ### Also purged: WordPress's INLINE core CSS
 
@@ -77,7 +97,7 @@ Verification must restore BOTH halves. `verify-purge-live.mjs` swaps the linked 
 
 That last part is the point. The page builder marks every image lazy, **including the one in the hero**, so the browser was deliberately deferring the exact element that defines the LCP. A preload alone would have fought the lazy attribute; the two directives contradict each other and Chrome warns about it.
 
-Selection: the first `<img>` after `</header>`, among the first three, that is not tiny (`width`/`height` < 150) and is not a logo/icon/avatar/badge/pixel/spinner by class or id. A first version used "first non-lazy image" and selected the 40px site logo.
+Selection, first rule (1.1.85): when the first `<section>` after `</header>` carries an inline `style` with `background-image: … url(<jpg|png|webp|avif>)`, that photo is the hero: one `<link rel=preload as=image fetchpriority=high>` for it is added before `</head>` (the AVIF twin with `type="image/avif"` when `avif_images` is on and `FW_AO_Avif::existing_url()` finds it) and no `<img>` is touched. Without it, a hero made of a background photo plus text or a Kinetic Scene got the first `<img>` of a LATER section preloaded at high priority. Otherwise: the first `<img>` after `</header>`, among the first three, that is not tiny (`width`/`height` < 150) and is not a logo/icon/avatar/badge/pixel/spinner by class or id. A first version used "first non-lazy image" and selected the 40px site logo.
 
 Measured at 1.6 Mbps / 150 ms RTT / 4× CPU: LCP **3,208 → 2,320 ms (28% faster)**. The same change on localhost measures **4 ms** — latency is ~0 there, so discovery order cannot matter and the local number is meaningless for this feature. Always throttle.
 
@@ -142,7 +162,7 @@ Measured on a live site before this existed - the extension's own files came bac
 
 **Why opt-in** rather than automatic like the folder rule: it writes outside the extension's own directory, it can interact with host rules and caching plugins, and the replace-in-place caveat is real. The folder rule is risk-free by construction; this one is a judgement call, so it belongs to the user.
 
-**Implementation.** Written via `insert_with_markers()` under the marker `UnysonPlus Asset Optimizer`, so other rules in `wp-content/.htaccess` survive. Switching the option off calls `remove_static_cache_rules()`, which strips the block *and its markers* and deletes the file when nothing else was in it - `insert_with_markers( …, array() )` is the obvious way to do that but leaves an empty BEGIN/END pair behind for good. Every directive is wrapped in `IfModule`, so a server without `mod_headers` ignores it rather than 500ing. Synced from both save paths (`_maybe_save_settings` and `_after_manager_settings_saved`).
+**Implementation.** Written via `insert_with_markers()` under the marker `UnysonPlus Asset Optimizer`, so other rules in `wp-content/.htaccess` survive. Since 1.1.96 the same block is also written to `wp-includes/.htaccess` (`sync_static_cache_file()` per file; core scripts otherwise get the host/CDN default, 4 h measured); written on settings save. Switching the option off calls `remove_static_cache_rules()`, which strips the block *and its markers* and deletes the file when nothing else was in it - `insert_with_markers( …, array() )` is the obvious way to do that but leaves an empty BEGIN/END pair behind for good. Every directive is wrapped in `IfModule`, so a server without `mod_headers` ignores it rather than 500ing. Synced from both save paths (`_maybe_save_settings` and `_after_manager_settings_saved`).
 
 `server_reads_htaccess()` checks `SERVER_SOFTWARE` for apache/litespeed (unknown = assume yes). On nginx the settings description swaps to the equivalent `location` block from `static_cache_nginx_snippet()` instead of offering a switch that would silently do nothing.
 
@@ -225,6 +245,43 @@ Opt-in because "admin-only" is a judgement about intent - a theme may legitimate
 
 **Converter side.** As of site-converter 1.11.25 the import default is `thumbnail, medium, medium_large, large` (filter `fw_sc_media_image_sizes`), measured at **61 ms -> 162 ms per image, about +5 s on a 50-image conversion**. 1536/2048 are still skipped - rarely chosen, most expensive. This option remains the repair path for libraries imported before that change, and for any non-converter site with incomplete metadata.
 
+## Responsive sizes for hand-written images (`responsive_content_images`, default on; 1.2.1)
+
+`FW_AO_Srcset::filter_buffer()` (`includes/class-fw-ao-srcset.php`) runs in the shared output buffer,
+just before the AVIF pass. For each `<img>` that has `loading="lazy"`, has no `srcset`, and whose `src`
+is the full-size original of a Media Library attachment (absolute, protocol-relative or root-relative
+address; a `.webp` / `.avif` copy of a JPG / PNG original is traced back to it), it adds
+`wp_calculate_image_srcset()`'s result and `sizes="auto, (max-width: Wpx) 100vw, Wpx"`.
+
+- WordPress core only does this for tags carrying `wp-image-<id>`, so raw HTML in a `code_block` or a
+  template never got a srcset. When writing such markup, add `loading="lazy"`, `width` and `height`,
+  and point `src` at the original: the pass does the rest. Do not hand-write a srcset.
+- Non-lazy images (the hero) are skipped on purpose: `sizes="auto"` is defined only for lazy images,
+  and the hero's preload must keep matching its tag.
+- The src to attachment-id lookups are kept in the transient `fw_ao_srcset_ids` (a day, 600 entries).
+- The AVIF pass copies the srcset and sizes into its `<source>`, so both formats offer the same widths.
+- Browsers without `sizes="auto"` use the fallback and load the full file, as before.
+- It does not reach images inside a Kinetic Scene (the player draws those).
+- Measured on a live page, 1x desktop: seven screenshots 388 KB to 222 KB; one 1600px image at 570px
+  went 68 KB to 14 KB.
+
+## Reserve space for images without a size (`image_dimensions`, default on; 1.2.2)
+
+`FW_AO_Srcset::filter_dimensions()` runs right after the srcset pass. Every `<img>` with no `height`
+attribute and no `aspect-ratio`, whose `src` is a file on this site (uploads, theme or plugin folder;
+resolved from the URL path under `ABSPATH`, other hosts and `..` refused), gets
+`aspect-ratio:W/H` appended to its inline style, from `wp_getimagesize()` (cached in the same
+`fw_ao_srcset_ids` transient under `size:<path>`).
+
+- An aspect-ratio, not a `height` attribute, on purpose: it cannot stretch an image on a theme
+  without `img{height:auto}`.
+- **Gotcha that caused a live regression in 1.2.1:** a lazy image with `sizes="auto"` and no height
+  gets the UA style `contain-intrinsic-size: 300px 150px` and is laid out from that placeholder, so
+  it renders at the wrong height on narrow screens. The srcset pass therefore adds the same
+  aspect-ratio itself whenever the tag has no height, even with this switch off. Never add
+  `sizes="auto"` to an image that carries neither a height nor an aspect-ratio.
+- Still write `width` and `height` on hand-written images; this is the safety net.
+
 ## Move late CSS into the head (`hoist_late_styles`, opt-in)
 
 `hoist_late_styles()` moves `<style id="...">` blocks printed in the BODY up to the end of `<head>`, inside the existing output buffer (which this option now also triggers on its own).
@@ -273,6 +330,21 @@ Per-source minification is equivalent in effect — the minifier removes comment
 **Not a `.map`.** The combiner concatenates whole files, so a line range per source is all there is to say, it needs no tooling to read, and a real source map would promise column-level mappings into originals we do not have — most sources here are already-minified vendor files carrying maps of their own.
 
 **Verified** against a real bundle: 8 sources; ranges contiguous with no gaps; final `last_line` equal to the bundle's own line count; every `first_line` landing on its handle marker; bundle line 354 resolving to `navigation.js`.
+
+## Web fonts (`async_font_css`, `font_display_swap`, both opt-in; 1.1.89)
+
+- **`async_font_css`** ("Load web-font stylesheets without blocking"): `async_font_css( $html )` runs in the output buffer after the LCP preload. Every `<link rel="stylesheet">` whose host is in `fw_ao_font_css_hosts` (default `fonts.googleapis.com`, `fonts.bunny.net`, `use.typekit.net`, `fonts.cdnfonts.com`) becomes `media="print" onload="this.media='all'"` plus a `<noscript>` copy; `display=swap` is appended to the href when missing. Links inside `<noscript>`, or already carrying `onload` / `media="print"`, are left alone. Skipped in admin, AJAX, REST, the editor and excluded URLs.
+- **`font_display_swap`** ("Show text while fonts load"): `FW_Extension_Asset_Optimizer::add_font_display( $css )` adds `font-display:swap` to each `@font-face` in the COMBINED stylesheet that has no `font-display`, before the bundle is hashed (so toggling it makes a new bundle file). Needs `combine_css`.
+- **Critical CSS changes in the same version:** it now also runs with `css_delivery = inline` when a bundle `<link>` is still in the page (a bundle over the inline cap stays a linked file); the critical block drops any `@font-face` whose `src` is a `data:` URI (one embedded icon font was 148 KB of a 276 KB block); the cache key is salted `|v2|`.
+- **LCP preload (1.1.90):** `preload_lcp_image()` bails for an existing image preload only when it is in the `<head>`. A preload printed in the body by an element (a Kinetic Scene's opening picture, see `studio-scene`) no longer stops a first section's background photo from being preloaded.
+
+**Button names (1.1.93):** when `edge_cache` is on and `can_purge()`, the Clear cache button is labelled **Clear all caches** (it clears the combined files and Cloudflare) and the help text explains both buttons; otherwise it stays **Clear cache**. No cooldown or disabled state, by decision.
+
+**Clear Cloudflare cache button (1.1.92):** in `.fw-ao-maintenance`, shown when `edge_cache` is on and `FW_AO_Edge_Cache::can_purge()`. `admin-post.php?action=fw_asset_optimizer_clear_edge` (`handle_clear_edge()`, same capability and nonce as Clear cache) calls `FW_AO_Edge_Cache::purge( 'cleared by hand' )` immediately (not the shutdown flag, not held by the 10 s lock) and redirects with `fw-ao-notice=edge-cleared` or `edge-failed`. For changes WordPress cannot see (FTP uploads, imports).
+
+## Render off-screen sections later (`lazy_render`, opt-in; 1.1.91)
+
+`print_lazy_render_css()` (wp_head:99) prints `<style id="fw-ao-lazy-render">` giving `content-visibility:auto; contain-intrinsic-size:auto 800px` to `.fw-page-builder-content > section:nth-of-type(n+3):not(.no-lazy-render)` (not the footer since 1.1.95: accessibility checkers read a skipped element's background as white and report a false contrast failure) (reset to `visible` for print). Filters: `fw_ao_lazy_render_selector`, `fw_ao_lazy_render_size` (px). Skipped in admin, AJAX, REST, the editor, previews and excluded URLs. Such a section has paint and layout containment: anything overflowing its box is clipped, so a section with an overlap, a pin or a sticky part takes the class `no-lazy-render`. Measured on a 14-section page at 4x CPU slowdown: layout while loading 1778 ms to 949 ms, blocked time about 2000 ms to 1200 ms; section heights and layout shift after a full scroll unchanged.
 
 ## Inlining leftover stylesheets (`inline_small_css`, opt-in)
 
@@ -348,6 +420,8 @@ The regex alternates `<picture>…</picture>|<img …>` so a block the author wr
 
 Measured end to end on a real builder page: six images, **737 KB → 355 KB (52% smaller)**, render +17 ms.
 
+**Inline background photos (1.1.85).** `FW_AO_Avif::filter_backgrounds()` runs right after `filter_buffer()` and handles `style="…background-image:…url(x.jpg)…"` (how the builder writes a section background): when the twin exists it appends a second declaration, `background-image:<same value with url(x.jpg) replaced by image-set(url('x.avif') type('image/avif'), url('x.jpg') type('image/jpeg'))>`. Same HTML for everyone; a browser without `image-set()`/`type()` keeps the first declaration (checked: Chromium and Firefox fetch the AVIF, an engine without AVIF fetches the JPG). Gradients and other layers in the value are kept. It never encodes, skips a style that already has `image-set(`, and does not touch backgrounds declared in stylesheets.
+
 ## Below-the-fold image warming (`warm_images`, opt-in)
 
 After `load`, fetch the remaining lazy images into cache so a scroll finds them already there.
@@ -405,6 +479,12 @@ Speculative loading via the browser's Speculation Rules API: the browser prefetc
 prerenders, a likely next page so a click lands on something already in memory. `FW_AO_Speculation`
 (`includes/class-fw-ao-speculation.php`), registered from `_init()` in every context.
 
+**In view (`speculative_eagerness: viewport`, 1.1.99).** Not a browser value: `init()` maps it to `moderate` for core's document rule and hooks `print_in_view_script()` on `wp_footer:30`. That inline script (`#fw-ao-in-view`, printed only when `wp_get_speculation_rules_configuration()` is not null, so never for logged-in users or with the mode off) observes every `a[href]` with an IntersectionObserver whose bottom `rootMargin` is 100% (one screen ahead), ranks them (0 = inside `nav` / `header` / `[role=navigation]`, 1 = on screen, 2 = below), and on idle appends `<script type="speculationrules">{"prefetch":[{"source":"list","urls":[...]}]}</script>` to the head. A LIST rule defaults to `immediate`, which is the only eagerness that keeps up to 50 prefetches (document rules at eager / moderate keep 2 on desktop, 6 on mobile; core refuses `immediate` for its own rule). Always prefetch, never prerender. Skipped: other origins, the current path, URLs with a query string, `download`, `rel~=nofollow`, anything inside `.no-prefetch`, `/wp-admin`, `wp-*.php`, the content directory, file extensions other than `.html`, every pattern from `wp_speculation_rules_href_exclude_paths`, and the whole feature on `saveData` or 2g. Limit: `fw:ext:asset-optimizer:in_view_prefetch_limit` (default and maximum 50). A MutationObserver picks up links added later. To verify: load a page logged out in Chromium and count requests carrying `Sec-Purpose: prefetch`; after a click, `performance.getEntriesByType('navigation')[0].deliveryType` is `navigational-prefetch`. Recommend it only with a page cache in front of the site.
+
+**Page transition (`page_transitions`, default off, 1.1.99).** `print_transition_css()` on `wp_head:3` prints `<style id="fw-ao-page-transition">` with `@view-transition{navigation:auto}` inside `@media (prefers-reduced-motion:no-preference)` and a root animation length from `fw:ext:asset-optimizer:page_transition_ms` (180). CSS only, for every visitor, independent of the Speculation Rules API. No element is given a `view-transition-name`: a duplicate name cancels the transition, and the default root cross-fade already makes identical parts of two pages look still. Do not turn it on together with the Animation Engine's Page Transitions module.
+
+**Why not a client-side router.** Swapping the page with a script (as JS frameworks and page-swap libraries do) stops every script that starts on page load and re-runs inline ones; see the Design Decision "instant-navigation-without-a-client-router".
+
 **WP core owns the mechanism** (6.8+, `wp-includes/speculative-loading.php`) and this class does not
 reimplement any of it. Core already:
 
@@ -454,6 +534,52 @@ or translated page is still covered; the hard-coded slugs (`/cart/`, `/checkout/
   note that Playwright's bundled Chromium accepts the rule set but does **not** appear to issue the
   prefetch requests, so a `Sec-Purpose` header count of 0 under automation is not a failure signal).
 
+## CDN page cache with automatic clear (`edge_cache`, opt-in; 1.1.86)
+
+`includes/class-fw-ao-edge-cache.php` (`FW_AO_Edge_Cache`). The fix for a slow server response (TTFB): the CDN
+(built against Cloudflare's purge API) keeps whole HTML pages; this class marks which pages it may keep and clears
+them when content changes. Public guide: docs site `extensions/asset-optimizer/cdn-page-cache`.
+
+- **Settings (Caching tab, box "Cloudflare page cache"; the box opens with the numbered set-up and direct links):** `edge_cache` (switch), `edge_cache_ttl` (`1800` / `3600` / `14400` default / `28800`;
+  clamped to 60..28800 because anonymous nonces last 12-24 h), `edge_cache_zone`, `edge_cache_token` (password
+  field). `wp-config.php` constants `FW_AO_CDN_ZONE` / `FW_AO_CDN_TOKEN` win over the settings.
+- **Mark (`template_redirect:0`):** a cacheable page gets `Cache-Control: public, max-age=0, s-maxage=<ttl>` +
+  `CDN-Cache-Control: max-age=<ttl>`; every other front-end response `Cache-Control: private, no-cache, max-age=0`.
+  Cacheable = GET/HEAD, no query string, logged out, no personal cookie (`wordpress_logged_in`, `wordpress_sec`,
+  `wp-postpass`, `comment_author`, `woocommerce_items_in_cart`, `woocommerce_cart_hash`, `wp_woocommerce_session`),
+  not 404 / search / preview / feed / password-protected, not Woo cart / checkout / account, not an editor request or
+  an Exclude-URLs path, no `Set-Cookie` already queued, `DONOTCACHEPAGE` not set.
+- **`FW_AO_Edge_Cache::skip()`** takes the mark back before output starts. The optimizer calls it on the view where
+  a page's remembered stylesheet list changes (the learning render), so the CDN only keeps the settled page. Expect
+  one private view per page after each cache clear.
+- **Clear:** hooks only raise a flag (`flag( $why )`); one request goes out at `shutdown:5` (after
+  `fastcgi_finish_request()` where available). Triggers: `transition_post_status` (either side `publish`, post type
+  viewable or one of `nav_menu_item`, `wp_block`, `wp_template*`, `custom_css`, `up_header`, `up_footer`, `up_body`),
+  `before_delete_post`, post meta add/update/delete on a published post (underscore keys ignored except a short
+  content list; **only when the current user can edit the post**, so a front-end view counter never clears),
+  term create/edit/delete (public taxonomies, `nav_menu`), nav-menu update/delete, `updated_option`/`added_option`
+  for `fw_theme_settings_options:*`, `fw_ext_settings_options:*`, `theme_mods_*`, `widget_*` and a list of core
+  options, theme switch, customizer save, upgrades, plugin and extension (de)activation, comment approval changes,
+  Woo stock, and the optimizer's own `purge_all()` / Clear cache / Re-scan.
+- **Bursts:** a 10 s transient lock; a change inside the lock queues one cron follow-up (`fw_ao_edge_cache_deferred_purge`, +20 s).
+- **The request:** `POST /client/v4/zones/<zone>/purge_cache`, first `{"hosts":[<home host>]}`, then
+  `{"purge_everything":true}` if that is refused (a 401 stops at once). Result stored in option
+  `fw_ao_edge_cache_status` (`ok`, `message`, `scope` = `site` | `everything`, `time`, `why`) and shown under the
+  settings form; a failure is shown in red.
+- **Zone ID must be 32 characters** or `can_purge()` is false (guards against a browser autofilling a user name; the fields carry `autocomplete` off / `new-password`).
+- **Token:** needs Zone > Cache Purge > Purge on that zone, nothing else. A token with only zone-settings
+  permissions answers 401 "Authentication error" to the purge call.
+- **CDN side (not done by the plugin):** one Cache Rule making HTML eligible, Edge TTL "use cache-control header if
+  present, bypass cache if not", Browser TTL "respect origin", with the login / cart cookies, `/wp-admin`, `/wp-json`,
+  `/wp-login` and query strings excluded. The exact expression is in the public guide. Order: token first, rule last.
+- **Hooks:** filters `fw_ao_edge_cache_cacheable`, `fw_ao_edge_cache_personal_cookies`,
+  `fw_ao_edge_cache_post_type_matters`, `fw_ao_edge_cache_option_matters`, `fw_ao_edge_cache_purge_request`
+  (url + args, to point at another service), `fw_ao_edge_cache_pre_purge` (replace the call); action
+  `fw_ao_edge_cache_purge` (ask for a clear from other code).
+- **Gotchas:** changes made outside WordPress (FTP, database) are not seen: press Clear cache. PHP-side counters
+  miss cached views (Visitor Insights tracks in the browser, so only its bot count drops). Testing over PHP CLI
+  shows no headers: test over HTTP, and view a page twice (the first view after a clear is private by design).
+
 ## Deferring (`js_defer`) covers the leftovers too
 
 `js_defer` marks the combined bundle AND every script the combiner refused. The refusals are the
@@ -494,6 +620,44 @@ declaration references it, if it is in `$tokens` (classes/ids/tags — `fa-beat`
 Two traps that cost a test cycle each: the early-exit needle must be `keyframes`, not `@keyframes`,
 or `@-webkit-keyframes` is silently skipped; and the name-usage scan runs against the sheet with all
 keyframes blocks blanked, so a name is not counted as "used" by its own prelude.
+
+## Delay scripts (`delay_js`, opt-in; 1.2.3)
+
+Holds chosen scripts out of the first load and starts them on the visitor's first scroll, wheel,
+pointer down, touch or key press, or `delay_js_seconds` after `load`, whichever comes first. For
+scripts the page works without: visitor counters, analytics, chat, ads, social embeds. Class
+`FW_AO_Delay` (`includes/class-fw-ao-delay.php`); it is the last pass of the shared output buffer.
+
+| Setting | Type / default | Meaning |
+| --- | --- | --- |
+| `delay_js` | switch, `false` | Main switch. |
+| `delay_js_seconds` | select `2,3,4,5,8,10,0`; default `4` | Seconds after `load`; `0` = only on interaction. |
+| `delay_js_scripts` | checkboxes `{ id: true }` | Ticked scripts. The id is `FW_AO_Delay::id( $key )` = `'s' . substr( md5( $key ), 0, 12 )`. |
+| `delay_js_extra` | textarea | One substring per line, matched against a script's `src` or inline code. |
+
+- **Detection is from the finished HTML**, so it sees every source: Theme Settings Custom Scripts,
+  other plugins, the theme, page content. `remember()` runs on front-end views (not admin, not the
+  editor) and stores up to 150 scripts in the option `fw_ao_seen_scripts` as
+  `key => [ label, kind, seen ]`. A cached page records nothing until it is rebuilt.
+- **Keys:** a file on this site = its path (the combined bundle is normalised to
+  `/asset-optimizer/combined-*.js`); a file elsewhere = `host/path`; an inline snippet =
+  `inline:<host>` for each outside host named in its code (up to 4; schema and namespace hosts are
+  ignored; bodies over 60,000 bytes are skipped). Kinds: `other`, `inline`, `site`.
+- **Never touched:** non-JavaScript types (JSON-LD, import maps, templates), scripts with
+  `data-no-delay`, and the optimizer's own `fw-ao-*` scripts.
+- **Output:** a held script becomes `<script type="text/fw-ao-delayed" data-fw-ao-src="…">` (its
+  original type in `data-fw-ao-type`), and `<script id="fw-ao-delay">` is added before `</body>`.
+  The loader runs held scripts one at a time in page order (so dependencies hold), shims
+  `document.write`, calls `DOMContentLoaded` / `load` listeners added after those events have passed,
+  and on a prerendered page waits for `prerenderingchange`.
+- **To set it for a user:** make sure the script is in `fw_ao_seen_scripts` (view the page once),
+  then save its id under `delay_js_scripts` with `delay_js` on; or put a substring in
+  `delay_js_extra`, which needs no detection.
+- **Do not delay** a consent banner, a form's spam check, anything on the first screen, or the
+  combined bundle. A script merged into the bundle has no tag of its own: untick it under the
+  combine list first.
+- **Cost to tell the user:** a visit that ends before the scripts start is not counted by a delayed
+  counter. Public docs: `/extensions/asset-optimizer/javascript#delay-scripts`.
 
 ## Notes / gotchas
 

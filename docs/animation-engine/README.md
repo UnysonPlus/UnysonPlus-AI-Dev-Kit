@@ -54,4 +54,4 @@ key is usually `effect`, but some modules use `mode` or `role` (noted per file).
 `scroll-var` · `scrollytelling` · `smooth-scroll` · `sticky-stack` · `text-effects` · `viewport-units`
 
 Extension overview: `../extensions/animation-engine.md`. AE shortcodes (gallery-3d, image-sequence,
-model-viewer, svg-draw, svg-morph, webgl-object) live in `../shortcodes/`.
+model-viewer, svg-draw, svg-morph, particle-effects, image-trail, hover-image-list, webgl-object) live in `../shortcodes/`.

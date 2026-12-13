@@ -19,7 +19,7 @@ shapes live in `../shortcodes/`, `../option-types/`, `../theme-settings/README.m
 |---|---|---|
 | **shortcodes** | theme-recommended (parent of Page Builder) | The page-builder + all core shortcodes → `../shortcodes/` |
 | **snippets** | theme-recommended | Reusable code/HTML snippets |
-| `animation-engine` | download | 26 effect modules → `../animation-engine/`; 6 shortcodes (gallery-3d, image-sequence, model-viewer, svg-draw, svg-morph, webgl-object) |
+| `animation-engine` | download | 26 effect modules → `../animation-engine/`; 9 shortcodes (gallery-3d, hover-image-list, image-sequence, image-trail, model-viewer, particle-effects, svg-draw, svg-morph, webgl-object) |
 | `animated-icons` | download | Adds an **"Animated"** tab to the icon picker so any icon option (`icon`/`icon-v2`/`icon-v3`) can use an animated icon → `animated-icons.md` |
 | `megamenu` | download | Mega-menu builder for header nav (see `../theme-settings/README.md` Header → Menu) |
 | `forms` | download (brings `builder`; its Contact Forms sub-extension needs `mailer`) | `[contact-form]` + a form-builder option type (needs `builder` + `mailer`) |

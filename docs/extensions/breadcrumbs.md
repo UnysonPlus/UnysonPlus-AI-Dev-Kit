@@ -19,4 +19,8 @@ Renders a simplified navigation trail (home → … → current page) placeable 
 
 - **This is the canonical settings-page reference** for the metabox-holder + `box`→`group` layout convention (see the workspace rule).
 - Structured data migrated from the deprecated data-vocabulary.org markup to **schema.org BreadcrumbList** (Microdata or JSON-LD); output is a semantic `<nav>/<ol>/<li>` trail with an `aria-label`.
+- Since 1.0.27: on singular, non-front pages, while the SEO extension's `schema_enabled` and
+  `schema_breadcrumbs` are on, the view forces `$schema = 'none'` and leaves the `BreadcrumbList` to the
+  SEO graph (built from the page's parents, see [seo.md](seo.md)), so a page never carries two trails.
+  Archives keep the element's own markup.
 - Builder resolves attachments, WooCommerce shop and custom-post-type archives when building the trail.

@@ -346,3 +346,25 @@ with `#adminmenuwrap` pinned via `view-transition-name`.
   (verified: expanded slot 18/svg 18, folded slot 20/svg 20, auto-fold 18/18, dark 0 clipped).
   Check it by comparing each `svg` rect against its `.wp-menu-image` rect, not by eye — on 7.1.5 there are
   no SVG children at all, so the rule is inert there and the bug is invisible on an un-updated install.
+
+- **The collapse arrow is the SECOND 7.2 SVG slot — and core nudges it up 1px.** The same 7.2 change that
+  hit the menu icons also turned the Collapse Menu arrow into a 24px `<svg>`, in an 18px
+  `.collapse-button-icon` slot. That slot does NOT hide its overflow, so instead of a cropped mark it drew
+  an oversized one **2px below the row's centre** — it read as "not vertically centred", which it was.
+  Sizing it to the slot left it **1px high**, because core also ships
+  `#collapse-button .collapse-button-icon svg { position: relative; top: -1px }` — an optical nudge for
+  core's own 24px-in-a-34px row, which is just an error once the svg is grid-centred in an 18px slot.
+  `top: 0` alongside the sizing puts it at offset **0**. A sweep of every `<svg>` on three admin screens
+  found no third case, so the two together cover it.
+- **7.2 MOVED the admin bar's hover background from the `.ab-item` to the `<li>`.**
+  7.1.5: `li:hover > .ab-item { background: #2c3338; color: #72aee6 }`.
+  7.2: `li:hover > .ab-item { color: #72aee6 }` **plus** `li:hover { background: #2c3338 }`.
+  The skin paints its own 9px-rounded pill on the `.ab-item`, which is where core *used* to put its
+  colour — so that override still landed, but core's new one did not, and the `<li>` has no radius. Core's
+  dark square was painted BEHIND the rounded pill with its corners showing past it: **four black corners
+  on every hover**. The `<li>` is cleared (`background: transparent` on `:hover`, `.hover` and
+  `:focus-within`) rather than given a matching radius — it is a layout box here (`float: none;
+  height: auto`), never a surface, and a second rounded rectangle would only be one more thing to keep in
+  step. Verify by reading the computed `backgroundColor` of the **li**, not the pill.
+
+- **Rail rules come in pairs.** The manual rail (`body.folded`) and the automatic one (`body.auto-fold`, 783-960px) are separate blocks in `structure.css`. A brand-row or menu rule added to one must be added to the other, or the logo is clipped at laptop-split widths. `structure.min.css` must be regenerated after any edit: the admin loads the minified file.

@@ -390,6 +390,61 @@ Document the control in the option type's page on the docs site
 (`unysonplus-site/docs/options/option-types/<name>.md`) under
 *"In Gutenberg blocks (the React control)"*, in the same change.
 
+
+### Builder item data is served as cached files (`fw_pb_localize_cached`)
+
+The page builder's item data (every element's option definitions: `page_builder_item_type_simple_data`
+about 4.7 MB, plus the section / column / flexbox / container ones) used to be printed inline by
+`wp_localize_script()`, so every edit screen downloaded ~5.5 MB of HTML again. The item types now call
+`fw_pb_localize_cached( $handle, $name, $data )` (page-builder `helpers.php`), which writes
+`var <name> = <json>;` to `uploads/unysonplus/builder-data/<name>-<hash>.js` and enqueues it as a
+dependency of `$handle`. The variable exists before the handle runs, exactly as before; browsers and the
+CDN cache the file, and the hash changes when the data does. Edit screen HTML: 6.7 MB → 1.4 MB.
+
+- **Random ids:** the `unique` option type gives every request fresh default ids
+  (`default_values.unique_id` and similar). They would change the file every time, so they are blanked in
+  the file (`fw_pb_localize_blank_unique_ids`: any `unique_id`, and any 32-hex value inside
+  `default_values`) and refilled with random ids by an inline script right after the file, so each page
+  load still gets its own ids. A new value of that shape elsewhere in item data needs the same treatment,
+  or the folder gains one file per page load.
+- **Clean-up / fallback:** older files of a variable are deleted once a day old, when a new one is
+  written. If the folder cannot be written (or the filter `fw:ext:page-builder:localize_cached` returns
+  false) it falls back to `wp_localize_script()`.
+- **New item types** with large data should call it the same way:
+  `( function_exists( 'fw_pb_localize_cached' ) ? 'fw_pb_localize_cached' : 'wp_localize_script' )( … )`.
+
+### Options modals load their hidden tabs on demand (remote tabs)
+
+An element's settings window (`fw.OptionsModal`) asks the server for **only the first tab of
+each tab set** (`fetchHtml(options, values, { remote_tabs: true })` → POST `remote_tabs=1` →
+`$GLOBALS['fw_backend_options_remote_tabs']` while `_action_ajax_options_render` runs). The
+other tabs come back as empty `.fw-options-tab` divs carrying `data-fw-tab-remote="<tab id>"` and
+`data-fw-tab-ids` (the option ids the tab holds, from `fw_extract_only_options`). A Motion Gallery
+panel drops from about 950 KB to 18 KB.
+
+- **Background preload:** about 300 ms after the first tab is shown, at the next idle moment,
+  `backend-options.js` makes ONE full-panel request (`fetchHtml(options, values)`, no remote flag),
+  parses it into a detached document (inert: its scripts do not run) and keeps it on the form as
+  `$form.data('fwFullPanel')`. One request rather than one per tab, because WordPress start-up is
+  most of a request's time on a typical host. A tab opened later fills from it with no request; a
+  tab opened while it is in flight waits on it; a tab opened before it began starts it.
+- **Loading:** on `tabsactivate` the tab's HTML is taken from the preloaded panel
+  (`#fw-options-tab-<id>`, its `data-fw-tab-html` when lazy). If the preload failed or lacks the
+  tab, it falls back to a one-tab request (the tab's definition found in the modal's options). The
+  `mouseenter` prefetch on a tab's name only runs when no preload exists. The inserted HTML gets
+  `fw:options:init` with `lazyTabsUpdated: true`, like the old lazy tabs.
+- **Saving:** a never-opened tab has no inputs in the form, so the server would return its
+  defaults. `OptionsModal.getValuesFromServer()` puts back the previous value of every id in a
+  still-remote tab before any caller sees the response. Code that serializes a modal's form some
+  other way must do the same, or it wipes those settings.
+- **Cache:** `fetchHtml` keys on options + values + the remote flag, dedupes a request already in
+  flight, and `fetchHtml.prefetch()` (max two at once) lets the page builder build a panel when the
+  pointer rests on an element. Pass `{ remote_tabs: true }` there too, or the prefetch never matches.
+- **Option types:** a field in a later tab is not in the DOM until that tab opens. Don't read or
+  show/hide a field across tabs on modal open; listen for `fw:options:init` with `lazyTabsUpdated`.
+- **Measuring:** on local XAMPP an empty admin-ajax request takes 1.7-2.5 s (OPcache off), so
+  render size barely shows there; it shows on a cached host. Verified with a save-every-element
+  test: no value changed that the full-panel save did not also change.
 ---
 
 ## Converting an existing site into UnysonPlus

@@ -7,6 +7,7 @@ A browsable catalog of premade page-builder templates — sections, columns and 
 
 - **Shortcodes:** none — it feeds premade layouts into the page builder's **Templates** menu (it does not register elements of its own).
 - **Admin/UI:** a template catalog (browse + install). Installing a template makes it appear under the builder's Templates menu, ready to insert. Bundled template JSON lives in the extension's `templates/` folder.
+- **Starter Sites:** import / export a whole site as one .zip (below).
 - **Settings/options:** — (a catalog/install UI, no settings-options tab).
 - **Public hooks/filters:** `fw_tpl_lib_catalog_url` (the catalog.json address; point it at a local copy to test a staged library).
 
@@ -28,6 +29,39 @@ A browsable catalog of premade page-builder templates — sections, columns and 
   and wrap them in `{ _fw_template_export: { format_version: 2, kind, builder_type: "page-builder" }, title, json }`.
 - Test a staged library locally with the `fw_tpl_lib_catalog_url` filter (point it at a local `catalog.json` whose
   `base_url` is the local folder) and delete the `fw_tpl_lib_catalog` transient.
+
+## Starter Sites (a whole site as one .zip: import / export / undo)
+
+Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-template-library&tab=starter-sites`,
+`manage_options`). Public guide: docs.unysonplus.com `/extensions/template-library/starter-sites`.
+
+| File (`includes/`) | What |
+|---|---|
+| `class-fw-template-library-package.php` | The format: open + check a .zip, tokens, which Theme Settings travel |
+| `class-fw-template-library-export.php` | `new FW_Template_Library_Export( [ title, description, pages: ids, parts: look, header, menus, posts ] )->build()` → `{ id, file, size, counts, warnings }` |
+| `class-fw-template-library-import.php` | `::inspect( $id )` (changes nothing), `::run( $id, $choices )` (call until `done`), `::undo( $id )`, `::records()` |
+| `class-fw-template-library-starter-page.php` | The screen + AJAX (`fw_starter_export/upload/run/cancel/undo`) |
+| `ai-abilities.php` | `starter_site_export`, `starter_site_import` (url → look → job + confirm), `starter_site_undo` |
+
+- **Package = data only.** `manifest.json` (`_unysonplus_package: 1`, `format`, title, version, `requires.extensions`) +
+  `pages / posts / look / theme-builder / menus / forms / snippets / media .json` (any may be missing) + a flat `media/`.
+  Any other entry (a .php, a sub-folder, `..`) refuses the whole file. Read entry by entry, never unpacked.
+- **Tokens** stand in for whatever differs per site: `{{upk:media:photo.jpg}}`, `{{upk:att:photo.jpg}}` (its id),
+  `{{upk:page:about}}`, `{{upk:home}}`, `{{upk:form:x}}`, `{{upk:snippet:x}}`, `{{upk:menu:x}}`. A digit (`{{upk1:…}}`) =
+  the slashes around it were JSON-escaped. Writing a package by hand: use the same tokens.
+- **Import only adds.** Pages / posts / forms / snippets / menus / photos are new posts (meta `_fw_starter_site` = import
+  id); only Theme Settings are replaced, key by key, and only when `look` / `header` is chosen. `fresh` also publishes,
+  sets the front page, menu places and Theme Builder layouts.
+- **Undo** = the record in option `fw_starter_site_imports` (last 10). A page unchanged since is deleted, an edited one
+  trashed; a setting changed since is left; a photo used elsewhere is left. Saved after every item, so a half-done import
+  undoes too.
+- **Not in a package:** `unysonplus_settings_io_exclude_keys` (analytics, scripts, performance, 404, maintenance), form
+  recipients and `action_*` integrations, a child theme's CSS/files, uploaded fonts, Kinetic Scene / Lottie / Rive files.
+  So a kit's styling belongs in Theme Settings and presets, not in a child theme.
+- **Hooks:** filter `fw_starter_site_post_types` (post types exported as sample posts; default `post`, `fw-portfolio`);
+  action `fw_starter_site_imported` ( $record ).
+- **Adding an option that stores an id** (a page, form, menu, snippet) on an element? Teach `clean()` / `element()` in the
+  exporter about it, or it will point at the wrong thing on the new site.
 
 ## Notes / gotchas
 

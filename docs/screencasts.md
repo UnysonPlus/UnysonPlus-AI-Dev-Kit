@@ -226,3 +226,14 @@ camera does not travel far.
 Write the brand as **"Unisonplus"** in any text a voice speaks (Voicebox, Piper): spelled "Unyson+" or "Unyson Plus" it is
 read wrongly. On screen it stays "Unyson+". Generate voice lines when nothing heavy is running: Voicebox's model needs
 several GB, and running it beside a render has failed with Windows' "paging file is too small" and taken its server down.
+
+### Stopping on a section (scroll tours)
+
+Stop each `scroll` on the section's **overline** (the small kicker above the heading), not the heading, with
+`offset: 48`, so the frame shows a little space, the overline, the heading, its text and its ring, and never the
+previous section's ring:
+`{"do":"scroll","to":"xpath=//h3[contains(normalize-space(.),\"Edge-on\")]/preceding::p[contains(@class,\"heading-overline\")][1]","offset":48,"step":40}`.
+The recorder re-measures until the page has stopped moving (up to `passes`, default 5), so stops land exactly even
+while rings load. For a vertical reel record the page at its phone layout (`viewport [432,768]`, `scale 2.5` =
+1080x1920) rather than cropping the desktop. `actions.json` times run ~3.5 s ahead of the video (the page load is
+trimmed): subtract it before cutting.

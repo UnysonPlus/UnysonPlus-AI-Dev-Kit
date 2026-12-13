@@ -17,9 +17,9 @@ indexing control, sharing cards, and a live search-result preview in the editor.
 - **Does not provide (yet):** a redirect manager,
   Product/Event/Recipe types, and **no `LocalBusiness` (or subtype: `Dentist`, `MedicalClinic`,
   `LegalService`, `Restaurant`, …) node** — the site identity is only `Organization` or `Person`. Add one
-  with the `fw_seo_schema_graph` filter ([JSON-LD graph](#json-ld-graph--adding-localbusiness-and-other-types)). `BreadcrumbList` lives in the separate
-  [`breadcrumbs`](breadcrumbs.md) extension; `FAQPage` is emitted by the
-  **accordion shortcode**, not here.
+  with the `fw_seo_schema_graph` filter ([JSON-LD graph](#json-ld-graph--adding-localbusiness-and-other-types)). `BreadcrumbList` for single pages is in
+  this graph since 2.0.74 ([Breadcrumbs, home page, identity checks](#breadcrumbs-home-page-record-software-identity-checks-2074)); the visible trail is the
+  [`breadcrumbs`](breadcrumbs.md) extension. FAQ questions come from the **accordion shortcode** and join the graph.
 
 ---
 
@@ -269,10 +269,10 @@ add_action( 'fw_seo_register_tags', function () {
 
 ### JSON-LD graph — adding LocalBusiness and other types
 
-`FW_SEO_Schema::graph( $ctx )` builds one `@graph` of four nodes — the **publisher** (`Organization` or
+`FW_SEO_Schema::graph( $ctx )` builds one `@graph` — the **publisher** (`Organization` or
 `Person`, per the *represents* setting; `@id` = `FW_SEO_Schema::publisher_id()`, i.e. `<home>#organization` /
 `#person`, carrying name, logo, email, `telephone`, `sameAs`), **`WebSite`**, the **`WebPage`** / article node
-(its `publisher` points at the publisher `@id`) and the **author** `Person` — then applies
+(its `publisher` points at the publisher `@id`), the **`BreadcrumbList`** and the **author** `Person` — then applies
 **`fw_seo_schema_graph`** (`apply_filters( 'fw_seo_schema_graph', $nodes, $ctx )`) and drops empty entries.
 There are no built-in `LocalBusiness` types and no address / opening-hours / geo settings, so a local
 business adds them in this filter (child theme `functions.php` or a small plugin). Re-typing the publisher
@@ -920,6 +920,50 @@ the .min).
   link beside Save Changes, with a confirm (Search Console warns about the credentials).
 - Public docs: `/seo/feeds`, `/seo/image-alt-text`, `/seo/archive-defaults`, `/seo/html-sitemap`,
   `/seo/reset-settings`. Tests: `tests/tidy-test.php`.
+
+### Breadcrumbs, home page record, software, identity checks (2.0.74)
+
+All in `FW_SEO_Schema` unless named; tests `tests/schema-test.php`, `tests/entities-test.php`.
+
+- **`webpage()`** now also runs for `FRONT_PAGE` (static front page: `@type` forced to `WebPage`, plus
+  `about: {@id: publisher_id()}`) and `BLOG_PAGE` (`CollectionPage`). Byline / headline / publisher only
+  for `is_article( $type )` (Article, BlogPosting, NewsArticle); `author()` likewise and only on SINGULAR.
+- **Dates:** `dateModified` = `max( modified, published )` (a scheduled post's last save predates its
+  publication).
+- **`trail( $ctx )`** → `[[name, url], …]` home first, page last: hierarchical types walk
+  `get_post_ancestors()` (published only, the front page skipped); `post` adds the posts page when the
+  front page is static; other types add `get_post_type_archive_link()` with the type's plural label.
+  Empty for the front page, archives, or setting `schema_breadcrumbs` (switch on `schema_tab`, default
+  on) off. Filters `fw_seo_schema_breadcrumbs` ( $trail, $ctx ) and `fw_seo_schema_breadcrumb_home`
+  (the home crumb's name, default "Home"). **`breadcrumbs( $ctx )`** emits `BreadcrumbList`
+  `@id = <canonical>#breadcrumb`; the page node gets `breadcrumb: {@id}` only when a trail exists. The
+  Breadcrumbs extension view (`views/breadcrumbs.php`, breadcrumbs ≥ 1.0.27) sets its `$schema` to `none`
+  on singular non-front pages while `schema_enabled` + `schema_breadcrumbs` are on, so a page never has
+  two trails.
+- **`author_name( $user_id )`**: a display name equal to `user_login` (`is_login_name()`, case-
+  insensitive) is replaced by first + last name, then the nickname (if not the login), then
+  `schema_name` / the site title. Used for the author `Person` name.
+- **Entities: `software` kind** (`FW_SEO_Entities::types()`), fields `name`, `runs_in` (`installed` |
+  `web` → `SoftwareApplication` | `WebApplication`), `category` (one of `APP_CATEGORIES`, Google's
+  applicationCategory list; anything else dropped), `os` → `operatingSystem`, `price` / `currency` →
+  `Offer` (price `0` counts), `version` → `softwareVersion`, `download_url` → `downloadUrl`,
+  `license_url` → `license` (http(s) only), `rating` + `rating_count` → `AggregateRating` (`ratingCount`),
+  `publisher` = publisher `@id`. `missing()`: a price or a rating. The entities graph filter now also
+  runs on the **front page** (its FAQ and entity join the home page node).
+- **Site health:** `FW_SEO_Health::identity_results()` (no fetching; skipped when `schema_enabled` is
+  off) adds `author_login` (`authors_shown_by_login()`: users with published posts whose display name
+  is their login), `same_as` (`FW_SEO_Schema::same_as()` empty), `identity_description`
+  (`schema_description` empty), `share_image` (`social_default_image` empty), all WARNING, or one GOOD
+  `identity` row.
+- **Audit:** `check_post()` adds issue `no_share_image` when `FW_SEO_Chain::resolve( 'og_image' )` is
+  empty for the page (no own image and no default).
+- **Theme `llms.txt`** (`unysonplus-theme/inc/includes/crawl-signals.php`, theme ≥ 2.6.77): summary =
+  `schema_description` else the tagline; skips posts where `fw_seo_robots()` has `noindex`, password-
+  protected posts and the WooCommerce cart / checkout / account pages (`unysonplus_llms_txt_skip()`,
+  filter `unysonplus_llms_txt_skip`); each line gets the hand-written SEO description (store field
+  `description` non-empty, rendered through the chain) or the excerpt (`unysonplus_llms_txt_line()`).
+- Public docs: `/seo/structured-data` (Home page, Breadcrumbs, Author names, Software or app),
+  `/seo/reports/site-health`, `/seo/reports/audit`, `/seo/elsewhere#llmstxt`.
 
 ### Structured data entities (2.0.48)
 

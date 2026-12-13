@@ -163,6 +163,25 @@ To let a **bespoke child-theme element** (e.g. a product configurator) add a cus
   - `woocommerce_cart_item_name` — show the chosen name + a recipe/spec line (the configured options) under the title, in cart **and** mini-cart.
 - The bespoke element stays **store-agnostic**: gate the JS on a localized global (e.g. `window.DemoCart`) so with WooCommerce inactive it's a pure visual configurator, and the cart glue lives in the theme, not the element.
 
+## Shop scripts only where needed (`lean_scripts`, default `yes`; 1.0.74)
+
+WooCommerce queues `woocommerce` and `wc-add-to-cart` on every front-end page, and through them
+`jquery`, `jquery-migrate`, `wc-jquery-blockui` and `wc-js-cookie`. The extension notes at
+`wp_enqueue_scripts:9` which of the two something else already asked for, and at `:11` (straight after
+WooCommerce) dequeues the rest unless `page_needs_shop_scripts()` says the page shows shop content:
+
+- `is_woocommerce()`, `is_cart()`, `is_checkout()`, `is_account_page()`, or the store notice is showing;
+- not `is_singular()` (archives, search, 404 are left alone);
+- the page's `post_content` or its builder JSON meta (`fw:opt:ext:pb:page-builder:json`) contains a
+  `wc_*` element, a WooCommerce shortcode, a `wp:woocommerce/` block or an `add_to_cart_button` class.
+
+Anything enqueued after priority 11 stays (the sticky bar at 21, element `static.php` files, widgets).
+`wc-cart-fragments`, `sourcebuster-js` and `wc-order-attribution` are never touched. jQuery is not
+deregistered; it just loses its last dependent. Filter: `upwc_page_needs_shop_scripts` (bool).
+
+**When writing front-end JS for this extension or any other: do not rely on jQuery being on the page.**
+Unyson+'s own front end uses none; a script that needs it must declare `jquery` as a dependency.
+
 ## Notes / gotchas
 
 - **Completely inert without WooCommerce** — elements are hidden from the builder and no-op on the frontend when the plugin is inactive.

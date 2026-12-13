@@ -277,6 +277,46 @@ analysis half should need to change — if it does, the Site Model is missing a 
 
 ## Notes / gotchas
 
+- **A page styled in plain CSS (no utility classes) must keep its shapes (Site Converter 1.12.15).** A side-by-side
+  render of an exported AI landing page showed six differences, each a general rule now. Golden:
+  `tests/ai-export-plain-css-matches-test.php` (fixture `fixtures/ai-export-plain-css.html`; proved red: 10 of 11
+  checks failed on the previous build).
+  1. *An edge-to-edge hero was boxed.* `is_fullbleed_split_hero()` wanted one track to reach 1400px. Two 644px tracks +
+     a 56px gap + 48px side padding fill 1440px too: tracks + gaps + side padding ≥ 1400 now counts as edge to edge.
+  2. *A bare hero `<img>` lost its shape.* With no skin class, the measured `border-radius`, `box-shadow` and a
+     `height` + `object-fit` crop now ride on the image (`Mapper::computed_img_skin()`).
+  3. *A card photo sized by plain CSS fell back to 4:3.* A card `<img>` with `object-fit:cover` and a measured px
+     height is its own frame: the height becomes `frameHeight` (220px renders 220, not 272).
+  4. *A card title sat flush.* The body inset (`contentPad`) padded `.imgbox__body` only; the stacked design puts the
+     title in `.imgbox__head`, which now takes the inset's top and sides, and the stack's gap is zeroed.
+  5. *A one-line text footer became the site logo.* `footer_text_only()`: a footer with no img / svg / link /
+     heading / form and no © line keeps its own words as its one column (centred when the source centres them), and
+     the main section adds no padding of its own (the source's 82px footer renders 85px, not 117).
+  6. *A rounded card stopped clipping, and its text went grey.* `box_style_class()` keeps `overflow:hidden` when the
+     card has a radius and clips; the image box's `.85` text fade is reset to 1 when the source text is opaque.
+  The JS twin path (`capture-extract` / `to-pages`) does not build these elements this way; no twin change.
+
+- **An uploaded export's pictures, and a grid cell that IS an `<img>` (Site Converter 1.12.14, capture service
+  1.13.36).** Four defects from one small hand-written landing page (a two-track hero whose second track is a bare
+  `<img>`, photos named beside the page as `dog4.jpg`). Goldens: `tests/bare-img-cell-is-a-column-test.php`,
+  `tests/zip-images-are-imported-test.php`.
+  1. *The photo column vanished.* `is_substantial_cell()` and the section-root row test asked whether a child
+     CONTAINS media (`getElementsByTagName`), which sees descendants only, so a cell that IS the `<img>` never
+     counted and the hero stacked into one column. Both now count the child's own tag; the JS twin is `stackOf()`
+     in `capture-extract.mjs` (`k.matches('img,svg,video,iframe,picture')`).
+  2. *A relative src became a host name.* `esc_url('dog4.jpg')` returns `http://dog4.jpg`. Every `src` the
+     converter writes goes through `FW_Site_Converter_Mapper::src_attr()`: a relative path is resolved against the
+     source origin first, and kept relative (`esc_attr`) when no origin is known.
+  3. *A .zip never imported its pictures.* The file path read only `code.html`. `sideload_zip_images()` now imports
+     the export's jpg / png / gif / webp / avif into the "Attach media" filename map (`assets_key()` transient), which
+     the build step reads; a file the person attached by hand keeps priority. When the browser renders the file
+     through the capture service, it sends the .zip beside the rendered HTML as `fw_sc_media_zip` for the same import.
+  4. *"Convert to WordPress" skipped the browser render.* Only Review routed a file through `/capture-file`; the main
+     button always took the offline parse, which reads raw HTML without its CSS and lost the columns, section colours
+     and cards. Both buttons now render first when the service is up and AI is off (a source bundle stays offline).
+  Corpus (`score.mjs --sample 12`) unchanged by the fix: overall 99 before and after; one site's contrast read 86 in
+  one run and 100 on two reruns (run noise).
+
 - **A source form's field + label skin is a FORM STYLE PRESET, never element CSS (Site Converter 1.12.11).** The skin
   `n_contact_form()` measures (`field_cs`, `field_cls`, `label_cs`) registers `captured('form_style')` through
   `Mapper::register_form_style()` (key `form-<hash>` of the normalised skin) and the form gets `form_style =
