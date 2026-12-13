@@ -369,6 +369,21 @@ punctuation), and turn titles off for footage that already has words on screen. 
 frame (a 180-degree shutter) so fast moves smear like filmed motion. Use it for scenes with whip pans, slams or
 objects flying in; skip it for calm type, where it only costs time (the render takes about twice as long or more).
 
+## Rendering again after a change
+
+A second `render` of the same scene (same title, size and format) renders only what changed: `studio-render.mjs` cuts
+the video into 3-second pieces, fingerprints each (`studio-rerender.mjs`: the scene's top-level fields except layers,
+audio, title, playback, duration, markers, steps and transcript; the render settings, encoder and player address; and
+each top-level layer whose `start`-`end` window touches the piece, give or take a frame, with the layers it refers to by
+id and the size and date of each file it shows; the voice's words only when there are captions, a mascot or word pins),
+reuses pieces whose fingerprint is in the last render's `manifest.json` (`capture-out/studio-render-cache/<title>-<key>/`)
+and joins them with ffmpeg's concat demuxer (`-c:v copy`), the sound mixed afresh. The reply says `N of M pieces reused`.
+So give acts their own group with `start` and `end` (a layer without an out point counts to the end of the scene), and
+render the final cut after the small fixes rather than re-rendering from scratch. `--fresh` (MCP `fresh: true`) renders in
+one pass. Measured: on 251 workspace scenes, one changed top-level layer re-renders a median 21% of the video (mean 36%);
+a 20 s scene took 24 s, then 4 s unchanged, 15 s with one act changed, the result within encoder noise of a fresh render
+on every frame (lowest PSNR 52.9 dB). Tests: `studio-rerender.test.mjs`.
+
 ## Handing the edit to another editor
 
 `studio-cli edit-export scene.json [--out dir] [--graphics alpha.mov]` (MCP `scene_interchange`) writes

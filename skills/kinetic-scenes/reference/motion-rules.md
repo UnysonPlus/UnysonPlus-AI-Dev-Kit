@@ -1,6 +1,6 @@
 # Motion rules
 
-The rules the Studio's own AI follows (Studio 0.2.11).
+The rules the Studio's own AI follows (Studio 0.2.12).
 
 ```text
 TIMING
