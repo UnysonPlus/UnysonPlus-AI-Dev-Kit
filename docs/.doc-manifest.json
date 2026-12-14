@@ -402,7 +402,7 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "b5ca3a0d951bb427725403b42b56383f",
+      "hash": "13c84c42cd666cfa84a9c0fdbc5d9ccb",
       "synced": "2026-12-14"
     },
     "extensions/asset-optimizer.md": {
@@ -2219,8 +2219,8 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/webgl-object/config.php",
         "{plugin}/framework/extensions/animation-engine/shortcodes/webgl-object/options.php"
       ],
-      "hash": "0652b87750077d9b97be57713c46e7cd",
-      "synced": "2026-12-13"
+      "hash": "a65c9df0a48339dbaac5795deba7873d",
+      "synced": "2026-12-14"
     },
     "shortcodes/widget-area.md": {
       "kind": "shortcode",
