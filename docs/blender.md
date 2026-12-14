@@ -1,4 +1,4 @@
-# Blender: models and shots for Kinetic Scenes
+# Blender: models and shots for Kinetic Scenes and web pages
 
 `studio-blender.mjs` runs Blender in the background on an agent's bpy script and turns the result into a scene layer.
 No window, no add-on, no server to start. (The official Blender connector is the tool for live, hands-on Blender work;
@@ -11,6 +11,8 @@ this is the pipeline into Kinetic Scenes.)
 | `blender import <file> [--objects "A,B"] [--out x.glb] [--project p] [--name]` | `blender_import` (`file`, `objects`, `out`, `project`, `name`) | the same as `blender_model`, from a `.blend` or a GLB, glTF, FBX, OBJ, STL, PLY or USD file |
 | `blender still <scene.json> --layer <id> [--project p] [--samples 96]` | `blender_still` (`scene_path`, `layer_id`, `project`, `samples`) | a path-traced still of a 3D layer at the scene's still frame (transparent WebP), saved on the layer as `still` / `stillAt` |
 | `blender frames <script.py or model file> [--frames 48 --width 1000 --height 1000 --turn 360 --elevation 14 --margin 1.08 --quality 82 --animation] [--out x.zip]` | `blender_frames` (`script` / `script_path` or `file`, `frames`, `width`, `height`, `turn`, `elevation`, `animation`, `quality`, `out`) | a `.zip` of numbered transparent WebP pictures for the WordPress **Image Sequence** element, and a preview of 4 frames |
+| `blender glb <script.py or model file> [--out x.glb] [--max-texture 2048] [--no-draco] [--no-webp] [--cameras] [--objects "A,B"]` | `blender_glb` (`script` / `script_path` or `file`, `out`, `max_texture`, `draco`, `webp`, `cameras`, `objects`) | a compressed **web GLB** for the WordPress **Model Viewer** element that keeps every object's name (its Parts tab takes it apart), the list of parts, and a preview (assembled, then each part on its own layer) |
+| `blender loop <script.py or model file> [--seconds 8 --fps 30 --width 1920 --height 1080] [--swing 25] [--animation --crossfade 0.5] [--align left\|center\|right] [--elevation 12 --margin 1.15] [--background "#0d181a"\|picture\|transparent] [--no-webm] [--crf 23] [--out x.mp4]` | `blender_loop` (`script` / `script_path` or `file`, `mode` spin / swing / animation, `swing`, `seconds`, `fps`, `width`, `height`, `elevation`, `margin`, `align`, `background`, `crossfade`, `webm`, `out`) | a seamless **looping hero video**: `x.mp4` (H.264), `x.webm` (VP9) and `x-poster.jpg`, for a WordPress **Section background video**, and a preview of 4 moments |
 
 ## Frames for the Image Sequence element
 
@@ -23,6 +25,53 @@ site: Image Sequence, **Frames from: A zip of frames**, **Mode: Drag to turn** (
 - 36-72 frames suit a turn; 60 frames at 1000 x 900 of a simple product came to 1 MB and took about 4 minutes (Eevee,
   GTX 1660 Ti). Try `--frames 8` first and look at the preview.
 - Pictures are see-through: the element's Background colour shows behind them.
+
+## A web GLB for Model Viewer (and its Parts tab)
+
+`blender glb` exports a model for a web page, not for a Kinetic Scene (a 3D layer still comes from `blender model` /
+`blender import`, which centre and size it and do not compress it, because the Kinetic Scenes player does not decode
+Draco). What it does:
+
+- **Names and hierarchy stay.** Every object keeps its name and parent, so Model Viewer's Parts tab can move the
+  top-level objects (skipping a single wrapper empty, the same rule the element uses) and its glass setting can find
+  the glass by name. Its real size is kept: AR shows it life-size.
+- **Modifiers are applied** (bevels, mirrors, arrays), animations are kept, lights are dropped, cameras are dropped
+  unless `--cameras` (named cameras are the camera stops of an explorable scene, roadmap 12l).
+- **Compressed:** Draco geometry (level 6; positions 14 bits, normals 10, UVs 12) and WebP textures, every texture
+  scaled to at most `--max-texture` px (2048; 1024 for a lighter file; 0 keeps them). Model Viewer decodes Draco with a
+  copy of the decoder shipped in the plugin (Animation Engine 1.5.86+), so the page never calls a third party for it.
+  `--no-draco` for a viewer that cannot decode it.
+- **Parts report:** the parts it found (name, triangles), with warnings for Blender's default names (`Cube.001`:
+  rename them for what they are), a model that is one part (keep the pieces as separate objects; don't join them),
+  more than 150,000 triangles, or a file over 5 MB.
+- **Preview:** the model assembled, then each part lifted onto its own layer, which is how the Parts tab takes it
+  apart when no rows are set. Transmission glass is drawn see-through, as Model Viewer shows it.
+
+Measured: the 16-part watch made in Sculta went from 285 KB to 54 KB with every part and name kept (about 35 s).
+On the site: upload the GLB to the Media Library (Animation Engine allows `.glb`), add a Model Viewer, then its
+**Parts** tab (rows of part names and levels; the names come from this report).
+
+## A looping hero video for a Section background
+
+`blender loop` renders the model on a transparent film, lays it on the background and encodes a loop:
+
+- **Modes:** `spin` (default) turns it full circle in exactly the video's length, so the last frame leads into the
+  first with no jump. `--swing 25` sways it 25 degrees each way on a sine (also seamless); the picture is fitted to the
+  sway, not a full turn, so a long model (a watch with its strap) can fill far more of the frame. `--animation` plays the
+  script's or file's own animation over the video's length; add `--crossfade 0.5` when it does not end where it starts
+  (its last half second is blended into its first, and the video is that much shorter).
+- **Placement:** `--align right` puts the object's middle at 70% of the width (`left`: 30%) and fits it in the room
+  left, so the hero's heading and button sit on the other side. `--elevation` is the camera's height in degrees (12;
+  30-40 shows the top of a flat object such as a watch face), `--margin` the room around it (1.15).
+- **Background:** a colour (`#0d181a`, default), a picture file (scaled to fill and cropped: the site's own wall or
+  photo), or `transparent` (a WebM with alpha only; no MP4, which cannot carry alpha).
+- **Files:** `x.mp4` (H.264, `--crf 23`, faststart, no sound), `x.webm` (VP9, CRF + 10) unless `--no-webm`, and
+  `x-poster.jpg` (the first frame). Warns over 8 MB.
+- **Time:** Eevee at 1920 x 1080 took about 0.6 s a frame on a GTX 1660 Ti (8 s at 30 fps: 2.5 minutes; the MP4
+  was under 1 MB for the watch). Try `--seconds 2 --fps 12 --width 960 --height 540` first and look at the preview.
+
+On the site: a Section's **Background > Video**: the MP4, the WebM and the poster. The video always plays muted, inline
+and looping; visitors who ask for less motion see the poster instead (shortcodes 1.16.66+), so always upload it.
 
 ## Finding Blender
 
