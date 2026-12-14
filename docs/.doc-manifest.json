@@ -597,8 +597,8 @@
         "{plugin}/framework/extensions/seo/manifest.php",
         "{plugin}/framework/extensions/seo/settings-options.php"
       ],
-      "hash": "dbb4f4f1f3d70fe25307d36454be24ec",
-      "synced": "2026-12-13"
+      "hash": "c22595a1b289a47229ac6bd6d45e42a9",
+      "synced": "2026-12-14"
     },
     "extensions/shop.md": {
       "kind": "extension",

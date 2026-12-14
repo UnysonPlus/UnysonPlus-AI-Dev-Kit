@@ -714,6 +714,37 @@ General tab's `attachments_box`: `core` (default) / `parent` / `file` / `keep`.
   option-types trap (editor saves parsed as empty).
 - Public doc: `/seo/attachment-pages`. Tests: `tests/attachments-test.php`.
 
+### Pages for AI agents: llms.txt and Markdown copies (2.0.75)
+
+`FW_SEO_Agents` (`includes/class-fw-seo-agents.php`), box `agents_box` on tab `robots_tab`. Settings (both
+switches, default **true**): `agents_llms_txt`, `agents_markdown`. Until 2.0.75 the parent theme wrote
+`llms.txt` (`inc/includes/crawl-signals.php`, removed in theme 2.6.79).
+
+- **`/llms.txt`**: served on `parse_request` at priority **-1** (ahead of an older theme's own at 0), `text/plain`.
+  Body = site name, summary (`schema_description` else the tagline), `## Pages` (`get_pages`, 50, menu order)
+  and `## Recent posts` (20). Each line `- [Title](address): description`, the description being the
+  hand-written SEO description (store field `description` non-empty, through the chain) or the excerpt.
+  With Markdown copies on, the address is the page's `.md` copy. Kept in transient `fw_seo_llms_txt_0|1` (12 h).
+- **Markdown copies**: `<permalink without trailing slash>.md`, the front page at `/index.md`
+  (`FW_SEO_Agents::markdown_url( $post )`, `markdown_url_for( $permalink )`). `_route()` resolves the address
+  with `url_to_postid()` (`resolve()`), points `$wp->query_vars` at the post, and `_serve_markdown()` answers on
+  `template_redirect` at -1: runs the loop, `apply_filters( 'the_content' )`, then
+  `FW_SEO_Agents::to_markdown( $html )` (DOMDocument: headings, paragraphs, links, lists, quotes, pre, simple
+  tables, images with alt; drops script / style / form / iframe / svg / video). Sent as `text/markdown` with
+  `X-Robots-Tag: noindex` and `Link: <permalink>; rel="canonical"`. Kept per post in transient
+  `fw_seo_md_<id>` (checked against `post_modified_gmt`, 12 h). Off with Plain permalinks. Only singular
+  content: no archives, and no `/index.md` when the home page shows the latest posts.
+- **Left out of both** (`FW_SEO_Agents::skip( $post )`): not published, password-protected, attachments,
+  non-viewable types, `fw_seo_robots()` has `noindex`, the WooCommerce cart / checkout / account pages.
+- **Discovery**: `<link rel="alternate" type="text/markdown">` in `wp_head` (priority 3) on singular pages;
+  a comment pointing to `/llms.txt` added to `robots_txt` at priority **11**.
+- **Why a separate address, not `Accept: text/markdown` on the page's address**: a page cache keeps one copy per
+  address and could hand the Markdown to a browser.
+- Filters: `fw_seo_markdown` (`$markdown`, `$post`), and the theme's names, kept: `unysonplus_llms_txt`
+  (the whole text), `unysonplus_llms_txt_skip` (`$skip`, `$post`).
+- Cleared on `save_post`, `deleted_post`, `update_option_blogdescription` (`FW_SEO_Agents::flush()`).
+- Tests: `tests/agents-test.php` (32). Public docs: `/seo/ai-agents`.
+
 ### robots.txt editor (2.0.38)
 
 `FW_SEO_Robots` (`includes/class-fw-seo-robots.php`), tab `robots_tab`. Settings: `robots_block_search`
@@ -957,13 +988,9 @@ All in `FW_SEO_Schema` unless named; tests `tests/schema-test.php`, `tests/entit
   `identity` row.
 - **Audit:** `check_post()` adds issue `no_share_image` when `FW_SEO_Chain::resolve( 'og_image' )` is
   empty for the page (no own image and no default).
-- **Theme `llms.txt`** (`unysonplus-theme/inc/includes/crawl-signals.php`, theme ≥ 2.6.77): summary =
-  `schema_description` else the tagline; skips posts where `fw_seo_robots()` has `noindex`, password-
-  protected posts and the WooCommerce cart / checkout / account pages (`unysonplus_llms_txt_skip()`,
-  filter `unysonplus_llms_txt_skip`); each line gets the hand-written SEO description (store field
-  `description` non-empty, rendered through the chain) or the excerpt (`unysonplus_llms_txt_line()`).
+- **`llms.txt`** moved from the theme into this extension in 2.0.75: see "Pages for AI agents" below.
 - Public docs: `/seo/structured-data` (Home page, Breadcrumbs, Author names, Software or app),
-  `/seo/reports/site-health`, `/seo/reports/audit`, `/seo/elsewhere#llmstxt`.
+  `/seo/reports/site-health`, `/seo/reports/audit`, `/seo/ai-agents`.
 
 ### Structured data entities (2.0.48)
 
