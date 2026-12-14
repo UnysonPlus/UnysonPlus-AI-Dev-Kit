@@ -14,12 +14,14 @@ given to you. A logotype does not.
 > The rule's own test: *could this be wrong about them?* A mark built from their name, in the design
 > system's type and colour, cannot be. It is the writing you were asked for, drawn.
 
-## Make it with the design skill, not from scratch
+## Make it with the kit's `logo` skill
 
-A dedicated **`logo-design`** skill exists in this workspace — mark types, optical refinement, the
-16px / one-colour / reversed tests, a classified reference library. Per
-[the styles' reuse rule](../styles/README.md), point at it and carry only the mapping. Invoke it,
-and bring back an **SVG**.
+The kit's **[`logo` skill](../../../skills/logo/SKILL.md)** does the drawing and the testing: it outlines the
+lettering from the site's own fonts (`outline-text.py`), draws three concepts as clean SVG, renders a test sheet
+(16 px, one colour, reversed, the header at real size) with `logo-kit.mjs sheet`, and exports the logo, the reversed
+logo, the site icon and the favicon. Follow its steps; this page carries only what makes the result belong to *this*
+site. (The third-party `logo-design` skill goes further, into full identity systems, and is worth installing for that;
+the kit does not bundle it.)
 
 What this kit adds is the constraint that makes the result belong to *this* site:
 
@@ -47,7 +49,8 @@ metadata and a preview. See [`theme-settings/header.md`](../../theme-settings/he
 2. **Sideload into the target site's Media Library.** Rule 7 — a hardcoded URL or an attachment id from
    another install renders **nothing**, because the theme re-resolves logos from `attachment_id` on the
    current site at render time.
-3. **Set `header_logo` with `logo_type=custom`** and the new attachment. Leaving it on the text logo
+3. **Set `header_logo` with `logo_type=simple`** (the image logo) and the new attachment in `image`, the
+   reversed copy in `transparent_image` for a header over a dark hero. (`custom` is the text-plus-icon layout.) Leaving it on the text logo
    means the upload exists and is not used, which looks identical to never having made one.
 4. **Set the footer logo too** — `footer_logo` → `footer_logo_image`, with the reversed rendering. It is
    a native element; do **not** hand-build a `text` element with an inline `<img>`.

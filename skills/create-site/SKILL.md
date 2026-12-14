@@ -73,7 +73,8 @@ Route on what the person gave you. They are different builds, not different wrap
 3. **Design system first.** Name the style, its register and the reason in one line
    ([choosing.md](../../docs/site-creator/styles/choosing.md)), then apply it: palette, type, buttons,
    shape, surfaces, rhythm — Theme Settings, before any page exists. **Make the logo here too**, with
-   the design system's own type and colour ([recipes/logo.md](../../docs/site-creator/recipes/logo.md)),
+   the design system's own type and colour ([recipes/logo.md](../../docs/site-creator/recipes/logo.md), drawn and
+   tested with the [`logo` skill](../logo/SKILL.md)),
    and **activate the Animation Engine** ([recipes/components.md](../../docs/site-creator/recipes/components.md)
    § Step 0) — it ships inactive, and a build that skips this silently loses every motion module
    without one error to show for it. **Measure the palette before you write it** — background against
