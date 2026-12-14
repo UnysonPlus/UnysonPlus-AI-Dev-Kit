@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # `particle_effects` — Particle Effects
 
-Hundreds of moving particles on a 2D canvas, reacting to the pointer and the scroll: vortex, halo, dandelion, light filaments, a storm of pictures, embers, or words drawn in dots. Stands on its own or fills its Section **behind** the content. **Requires the `animation-engine` extension (1.5.78+).** Leaf node: `{ type:'simple', shortcode:'particle_effects', _items:[], atts:{…} }` — plus the shared wrapper blocks documented in `README.md`.
+Hundreds of moving particles on a 2D canvas, reacting to the pointer and the scroll: vortex, halo, dandelion, light filaments, a storm of pictures, embers, words drawn in dots, or a scroll-led path of light (1.5.92+). Stands on its own or fills its Section **behind** the content. **Requires the `animation-engine` extension (1.5.78+).** Leaf node: `{ type:'simple', shortcode:'particle_effects', _items:[], atts:{…} }` — plus the shared wrapper blocks documented in `README.md`.
 
 ## atts
 | key | type | default | value shape / choices | what it does |
@@ -27,6 +27,7 @@ Hundreds of moving particles on a 2D canvas, reacting to the pointer and the scr
 | `storm` | `images` — multi-upload `[{ "attachment_id", "url" }]` · `img_size` 40–320 px (130) · `radius` 0–60 px (10) |
 | `embers` | `direction` `up` `down` `left` `right` (`up`) |
 | `words` | `text` (newline = new line; 1–3 words) · `weight` `400` `600` `800` (`800`) |
+| `path` | Light Path (1.5.92+): `shape` `wave` `zigzag` `loops` `straight` `custom` (`wave`) · `turns` 1–8 (3) · `swing` 5–45 % of the width (30) · `custom` an SVG path `d` in 0–100 units across and down, top to bottom (only for `custom`; only path characters are kept; empty falls back to `wave`) · `trail` `grow` (lit from the top to the head) `comet` (a tail) · `width` 2–80 px (18) · `ahead` `yes`/`no` (a faint line ahead). The head sits on the furthest point of the path above 55% of the viewport and glides there; reduced motion draws the whole path lit and still. Use with `placement: {mode:'section'}` behind a tall Section. |
 
 ## Ready-to-use example (a hero background)
 ```json

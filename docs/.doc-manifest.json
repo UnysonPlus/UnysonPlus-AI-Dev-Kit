@@ -402,7 +402,7 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "8c880a93f9afd16e4f461bbdbe42eb3a",
+      "hash": "b5ca3a0d951bb427725403b42b56383f",
       "synced": "2026-12-14"
     },
     "extensions/asset-optimizer.md": {
@@ -1776,8 +1776,8 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/particle-effects/config.php",
         "{plugin}/framework/extensions/animation-engine/shortcodes/particle-effects/options.php"
       ],
-      "hash": "23f5da6c82295dc1d34b6c30e4c1fc1f",
-      "synced": "2026-12-13"
+      "hash": "1adf2a6fcafdb9d9f33d13f34a8fd573",
+      "synced": "2026-12-14"
     },
     "shortcodes/paywall-prompt.md": {
       "kind": "shortcode",
