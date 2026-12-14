@@ -58,6 +58,7 @@ const SC_OVERRIDE = {
   'particle-effects': EXT && join(EXT, 'animation-engine/shortcodes/particle-effects'),
   'image-trail': EXT && join(EXT, 'animation-engine/shortcodes/image-trail'),
   'explore-scene': EXT && join(EXT, 'animation-engine/shortcodes/explore-scene'),
+  'product-builder': EXT && join(EXT, 'animation-engine/shortcodes/product-builder'),
   'hover-image-list': EXT && join(EXT, 'animation-engine/shortcodes/hover-image-list'),
   'studio-scene': EXT && join(EXT, 'animation-engine/shortcodes/studio-scene'),
   'webgl-object': EXT && join(EXT, 'animation-engine/shortcodes/webgl-object'),

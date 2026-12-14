@@ -402,7 +402,7 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "cbffa48a598bf4942a9982f0088ec663",
+      "hash": "8c880a93f9afd16e4f461bbdbe42eb3a",
       "synced": "2026-12-14"
     },
     "extensions/asset-optimizer.md": {
@@ -1886,6 +1886,15 @@
       ],
       "hash": "1048e2ff215c239b3f3b64b8e35172d3",
       "synced": "2026-12-13"
+    },
+    "shortcodes/product-builder.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/product-builder/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/product-builder/options.php"
+      ],
+      "hash": "6a4fb6bb3b348ace4935bc5de3e325b7",
+      "synced": "2026-12-14"
     },
     "shortcodes/progress.md": {
       "kind": "shortcode",
