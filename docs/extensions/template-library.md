@@ -52,6 +52,9 @@ Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-temp
 - **Import only adds.** Pages / posts / forms / snippets / menus / photos are new posts (meta `_fw_starter_site` = import
   id); only Theme Settings are replaced, key by key, and only when `look` / `header` is chosen. `fresh` also publishes,
   sets the front page, menu places and Theme Builder layouts.
+- **Logo / site icon:** settings are written with `fw_set_db_settings_option`, which skips the theme's identity sync
+  (it loads only in wp-admin), so `refresh_look()` → `sync_identity()` copies `header_logo` favicon / simple image into
+  `site_icon` / `custom_logo` itself, on import and on undo (an id that no longer exists is cleared).
 - **Undo** = the record in option `fw_starter_site_imports` (last 10). A page unchanged since is deleted, an edited one
   trashed; a setting changed since is left; a photo used elsewhere is left. Saved after every item, so a half-done import
   undoes too.

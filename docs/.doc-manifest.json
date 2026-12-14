@@ -666,8 +666,8 @@
       "src": [
         "{plugin}/framework/extensions/template-library/manifest.php"
       ],
-      "hash": "4d78d5e2669b0289dfc88f7d9d76f060",
-      "synced": "2026-12-13"
+      "hash": "7d1e8576a7ac9f16605d7b5e3978fa91",
+      "synced": "2026-12-14"
     },
     "extensions/theme-builder.md": {
       "kind": "extension",
