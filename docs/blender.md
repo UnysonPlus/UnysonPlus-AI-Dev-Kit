@@ -11,7 +11,7 @@ this is the pipeline into Kinetic Scenes.)
 | `blender import <file> [--objects "A,B"] [--out x.glb] [--project p] [--name]` | `blender_import` (`file`, `objects`, `out`, `project`, `name`) | the same as `blender_model`, from a `.blend` or a GLB, glTF, FBX, OBJ, STL, PLY or USD file |
 | `blender still <scene.json> --layer <id> [--project p] [--samples 96]` | `blender_still` (`scene_path`, `layer_id`, `project`, `samples`) | a path-traced still of a 3D layer at the scene's still frame (transparent WebP), saved on the layer as `still` / `stillAt` |
 | `blender frames <script.py or model file> [--frames 48 --width 1000 --height 1000 --turn 360 --elevation 14 --margin 1.08 --quality 82 --animation] [--out x.zip]` | `blender_frames` (`script` / `script_path` or `file`, `frames`, `width`, `height`, `turn`, `elevation`, `animation`, `quality`, `out`) | a `.zip` of numbered transparent WebP pictures for the WordPress **Image Sequence** element, and a preview of 4 frames |
-| `blender glb <script.py or model file> [--out x.glb] [--max-texture 2048] [--no-draco] [--no-webp] [--cameras] [--objects "A,B"]` | `blender_glb` (`script` / `script_path` or `file`, `out`, `max_texture`, `draco`, `webp`, `cameras`, `objects`) | a compressed **web GLB** for the WordPress **Model Viewer** element that keeps every object's name (its Parts tab takes it apart), the list of parts, and a preview (assembled, then each part on its own layer) |
+| `blender glb <script.py or model file> [--out x.glb] [--max-texture 2048] [--no-draco] [--no-webp] [--cameras] [--objects "A,B"] [--bake --bake-size 2048 --bake-samples 256 --bake-exposure 1 --no-bake "Screen"]` | `blender_glb` (`script` / `script_path` or `file`, `out`, `max_texture`, `draco`, `webp`, `cameras`, `objects`, `bake`, `bake_size`, `bake_samples`, `bake_exposure`, `no_bake`) | a compressed **web GLB** for the WordPress **Model Viewer** element that keeps every object's name (its Parts tab takes it apart), the list of parts, and a preview (assembled, then each part on its own layer). With `--bake`: the lighting baked into one picture and the cameras kept, for the **Explorable Scene** element; the preview is each camera's view |
 | `blender loop <script.py or model file> [--seconds 8 --fps 30 --width 1920 --height 1080] [--swing 25] [--animation --crossfade 0.5] [--align left\|center\|right] [--elevation 12 --margin 1.15] [--background "#0d181a"\|picture\|transparent] [--no-webm] [--crf 23] [--out x.mp4]` | `blender_loop` (`script` / `script_path` or `file`, `mode` spin / swing / animation, `swing`, `seconds`, `fps`, `width`, `height`, `elevation`, `margin`, `align`, `background`, `crossfade`, `webm`, `out`) | a seamless **looping hero video**: `x.mp4` (H.264), `x.webm` (VP9) and `x-poster.jpg`, for a WordPress **Section background video**, and a preview of 4 moments |
 
 ## Frames for the Image Sequence element
@@ -50,6 +50,33 @@ Draco). What it does:
 Measured: the 16-part watch made in Sculta went from 285 KB to 54 KB with every part and name kept (about 35 s).
 On the site: upload the GLB to the Media Library (Animation Engine allows `.glb`), add a Model Viewer, then its
 **Parts** tab (rows of part names and levels; the names come from this report).
+
+## A baked scene for the Explorable Scene element
+
+`blender glb --bake` makes a room or a place that visitors move through on a page (the **Explorable Scene** element,
+[`shortcodes/explore-scene.md`](shortcodes/explore-scene.md)): its Blender cameras become the element's stops, and its
+named objects become clickable.
+
+- **What the bake does:** every light (lamps, the world, glowing materials, bounced light) is rendered by Cycles into
+  ONE picture spread over all the solid objects (a shared Smart UV layout, `BakeUV`), and every baked object gets one
+  material showing it, flagged `upw_baked` (a glTF extra). The page draws those unlit: rich light at no cost on a
+  phone. The lights are then removed; the cameras are kept (`--bake` implies `--cameras`).
+- **Not baked:** objects named in `--no-bake` (a list; `*` ends a prefix) keep their own material, for a screen that
+  will play a video or a TV; see-through materials (transmission, alpha under 1, Blended) are skipped by themselves.
+- **Before the bake** each baked object is made single-user (a linked copy needs its own light, so hundreds of
+  Alt+D copies make a bigger file), converted to a mesh with its modifiers applied, and its scale applied.
+- **Speed:** all baked objects are joined into one stand-in for a single Cycles pass (Cycles otherwise starts over for
+  every object: 102 objects took 9 minutes one by one and 10 seconds joined), on the graphics card when there is one
+  (OptiX, CUDA, HIP, Metal, oneAPI). The demo cinema: 1024 px at 64 samples in 10 s, 2048 px at 256 samples in 50 s
+  on a GTX 1660 Ti.
+- **Options:** `--bake-size` 512 / 1024 / 2048 (default) / 4096; `--bake-samples` (256); `--bake-exposure` (default
+  automatic: exposure 1, as lit in Blender, unless the scene's average lit brightness is far too dark to read, then it
+  is lifted up to 4×). The light is rolled off rather than clipped, and encoded for the screen.
+- **The script:** one camera per stop, named for the place (`Overview`, `Front row`); every clickable thing its own
+  object, named so one wildcard covers a set (`Seat-A1`… → `Seat-*`); a video surface with UVs that run left→right,
+  bottom→top; the lights in the scene. Worked example: `test-sites/blender-12l/cinema.py` in the workspace (a 48-seat
+  cinema with a screen, wall lights and four cameras).
+- **Phones:** make a second file with `--bake-size 1024` for the element's *Lighter file for phones*.
 
 ## A looping hero video for a Section background
 

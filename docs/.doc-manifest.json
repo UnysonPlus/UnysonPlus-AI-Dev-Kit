@@ -292,7 +292,7 @@
       "kind": "unknown",
       "src": [],
       "hash": null,
-      "synced": "2026-12-13",
+      "synced": "2026-12-14",
       "note": "UNRESOLVED — no source found"
     },
     "breakdown.md": {
@@ -402,8 +402,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "39da0cc2868db8055652c68aab3f9852",
-      "synced": "2026-12-13"
+      "hash": "cbffa48a598bf4942a9982f0088ec663",
+      "synced": "2026-12-14"
     },
     "extensions/asset-optimizer.md": {
       "kind": "extension",
@@ -1458,6 +1458,15 @@
       ],
       "hash": "f0a04a50fcf7c42ea7058a4e3fe65a34",
       "synced": "2026-12-13"
+    },
+    "shortcodes/explore-scene.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/explore-scene/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/explore-scene/options.php"
+      ],
+      "hash": "936b2d803e67f8710498ffce6834e44f",
+      "synced": "2026-12-14"
     },
     "shortcodes/feature-list.md": {
       "kind": "shortcode",

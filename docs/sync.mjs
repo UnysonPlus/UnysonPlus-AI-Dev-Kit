@@ -57,6 +57,7 @@ const SC_OVERRIDE = {
   'svg-morph': EXT && join(EXT, 'animation-engine/shortcodes/svg-morph'),
   'particle-effects': EXT && join(EXT, 'animation-engine/shortcodes/particle-effects'),
   'image-trail': EXT && join(EXT, 'animation-engine/shortcodes/image-trail'),
+  'explore-scene': EXT && join(EXT, 'animation-engine/shortcodes/explore-scene'),
   'hover-image-list': EXT && join(EXT, 'animation-engine/shortcodes/hover-image-list'),
   'studio-scene': EXT && join(EXT, 'animation-engine/shortcodes/studio-scene'),
   'webgl-object': EXT && join(EXT, 'animation-engine/shortcodes/webgl-object'),
