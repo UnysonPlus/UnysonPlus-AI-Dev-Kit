@@ -402,8 +402,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "13c84c42cd666cfa84a9c0fdbc5d9ccb",
-      "synced": "2026-12-14"
+      "hash": "444cfd82feb3bc6c15031959c6f1329c",
+      "synced": "2026-12-15"
     },
     "extensions/asset-optimizer.md": {
       "kind": "extension",
@@ -2462,6 +2462,15 @@
       "hash": null,
       "synced": "2026-12-13",
       "note": "UNRESOLVED — no source found"
+    },
+    "shortcodes/shade-picker.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/shade-picker/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/shade-picker/options.php"
+      ],
+      "hash": "94eeaa2ac30204270249cbb29545ebe8",
+      "synced": "2026-12-15"
     }
   }
 }
