@@ -1591,8 +1591,8 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/image-sequence/config.php",
         "{plugin}/framework/extensions/animation-engine/shortcodes/image-sequence/options.php"
       ],
-      "hash": "fb014280e894e7d307aa56dc339594df",
-      "synced": "2026-12-13"
+      "hash": "f8862698be0d50cc8ca847d42583e813",
+      "synced": "2026-12-16"
     },
     "shortcodes/image-trail.md": {
       "kind": "shortcode",
@@ -1893,8 +1893,8 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/product-builder/config.php",
         "{plugin}/framework/extensions/animation-engine/shortcodes/product-builder/options.php"
       ],
-      "hash": "6a4fb6bb3b348ace4935bc5de3e325b7",
-      "synced": "2026-12-14"
+      "hash": "21b1cf363ced4f7fc4f860e9606b4131",
+      "synced": "2026-12-16"
     },
     "shortcodes/progress.md": {
       "kind": "shortcode",

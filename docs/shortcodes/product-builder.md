@@ -49,6 +49,7 @@ Every part from **one camera / one angle and scale**, see-through PNG/WebP. Box 
 - PHP: `upw_product_builder_sign($json)`, `upw_product_builder_check($json, $sig, $picks)`; filter `upw_product_builder_add_to_cart` (`null`, `$build`) → return an array to answer the browser, or `WP_Error`. Woo hooks set the line price (`woocommerce_before_calculate_totals`), show the parts (`woocommerce_get_item_data`) and save them on the order line (`woocommerce_checkout_create_order_line_item`). AJAX action `upw_product_builder` (logged-in and guest).
 
 ## Notes
+- Advanced tab (AE 1.6.8+): `css_id`, `css_class`, `custom_css` (`selector` = this element) and `element_position`, plus the Effects tab, all applied to the outermost element.
 - Prices travel as a **signed** JSON copy (HMAC of `wp_salt('auth')`); the cart call re-checks the signature, the group rules and recomputes the total. A tampered price → 400 "This page has changed…". So never trust or recompute prices in client code.
 - Reduced motion: parts placed with no animation, no lid fall. Every choice is a `<button aria-pressed>`, the order list is text, changes are announced in a polite live region.
 - The stand-in Woo product should be a simple, purchasable product; stock counts against it, not the parts. The Unyson+ Shop extension's cart is not supported (use the filter).
