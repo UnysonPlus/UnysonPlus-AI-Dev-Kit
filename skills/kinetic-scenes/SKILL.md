@@ -8,7 +8,7 @@ description: Make motion-graphics scenes for Unyson+ Kinetic Scenes (animated we
 Kinetic Scenes (https://kinetic-scenes.unysonplus.com/) plays **scene files**: JSON data with a stage, layers and
 clips (presets placed on a timeline). You write data, never code, so whatever you make lands in the Studio as
 ordinary layers and clips the person can keep editing. This skill is generated from the Studio's own code
-(version 0.2.14), so the presets, settings and rules here are exactly what the player understands.
+(version 0.2.15), so the presets, settings and rules here are exactly what the player understands.
 
 ## Read first
 
@@ -34,7 +34,7 @@ Give either one as **one JSON code block**, then tell the person:
 
 1. Open https://kinetic-scenes.unysonplus.com/ (on a computer, to edit it; a phone plays it).
 2. In the start box choose **An answer from ChatGPT or Gemini** (also File › From ChatGPT or Gemini…), paste the whole
-   answer and press **Open it**. If it lists problems, they paste them back to you: fix them and send the whole JSON again.
+   answer and press **Open it**, or click **Upload its .json file**. If it lists problems, they paste them back to you: fix them and send the whole JSON again.
 3. Or save the JSON as a file and use **File › Open…**, or paste it over the text in the **Scene file** tab.
 
 If you can run code, also give a link that opens an outline in one click:

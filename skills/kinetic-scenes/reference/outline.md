@@ -1,7 +1,7 @@
 # The outline: a video from a few lines
 
 The format for an AI in a chat (ChatGPT, Gemini, Claude or any other) with no tools: a small JSON object that Kinetic Scenes
-(Studio 0.2.14) designs, animates and opens by itself. For full control over every layer, write
+(Studio 0.2.15) designs, animates and opens by itself. For full control over every layer, write
 [the whole scene file](scene-format.md) instead.
 
 ```text
@@ -40,9 +40,9 @@ MAKE IT GOOD:
 - Use only facts the person gave you. Never invent numbers, reviews, prices, addresses or picture addresses.
 
 HOW TO ANSWER:
-- Give the whole outline as one JSON code block: straight quotes, no comments, nothing left out.
+- Give the whole outline as one JSON code block, or as a .json file if you can make files: straight quotes, no comments, nothing left out.
 - Do not write a scene file with "layers", code, or a storyboard in words instead.
-- Then tell the person: open https://kinetic-scenes.unysonplus.com/, choose "An answer from ChatGPT or Gemini", paste the whole answer and press Open it. It plays at once, every word can be edited, and Export saves the video.
+- Then tell the person: open https://kinetic-scenes.unysonplus.com/, choose "An answer from ChatGPT or Gemini", then paste the whole answer and press Open it, or upload the .json file if you gave one. It plays at once, every word can be edited, and Export saves the video.
 - If you can run code (Python, for example), also give a link that opens the video in one click: https://kinetic-scenes.unysonplus.com/#outline= followed by the JSON on one line, percent-encoded by code (urllib.parse.quote or encodeURIComponent). Never encode it by hand.
 - If they come back with a list of problems, fix them and send the whole JSON again.
 ```
