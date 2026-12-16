@@ -158,19 +158,16 @@ function upw_grid( $items, $cols = 3, $atts = array() ) {
  * Progress auto-derives from a Scroll Story scene slice (if the element is inside one) else viewport travel.
  */
 function upw_skf( $start, $mid = null, $end = array(), $end_ease = 'out', $run_on_mobile = 'yes' ) {
+	// The module reads the Start / Middle / End tabs from keyframes.states (unprefixed keys inside each tab).
 	$ident = array( 'x' => 0, 'y' => 0, 'scale' => 1, 'rotation' => 0, 'rotationX' => 0, 'rotationY' => 0, 'opacity' => 1, 'blur' => 0 );
-	$flat  = function ( $prefix, $vals ) use ( $ident ) {
-		$o = array_merge( $ident, (array) $vals ); $r = array();
-		foreach ( $o as $k => $v ) { $r[ $prefix . '_' . $k ] = $v; }
-		return $r;
-	};
-	return array( 'mode' => 'keyframes', 'keyframes' => array_merge(
-		$flat( 'start', $start ),
-		array( 'mid_enable' => $mid ? 'yes' : 'no', 'mid_at' => $mid ? intval( $mid['at'] ) : 50, 'mid_ease' => $mid ? (string) $mid['ease'] : 'out' ),
-		$flat( 'mid', $mid ? $mid['v'] : array() ),
-		array( 'end_ease' => (string) $end_ease ),
-		$flat( 'end', $end ),
-		array( 'run_on_mobile' => $run_on_mobile )
+	$state = function ( $vals ) use ( $ident ) { return array_merge( $ident, (array) $vals ); };
+	return array( 'mode' => 'keyframes', 'keyframes' => array(
+		'states' => array(
+			'start' => $state( $start ),
+			'mid'   => array_merge( array( 'enable' => $mid ? 'yes' : 'no', 'at' => $mid ? intval( $mid['at'] ) : 50, 'ease' => $mid ? (string) $mid['ease'] : 'out' ), $state( $mid ? $mid['v'] : array() ) ),
+			'end'   => array_merge( array( 'ease' => (string) $end_ease ), $state( $end ) ),
+		),
+		'run_on_mobile' => $run_on_mobile,
 	) );
 }
 
@@ -217,7 +214,7 @@ function upw_build_page( $target, $title, $builder, $post_type = 'page' ) {
 	delete_post_meta( $post_id, 'fw:opt:ext:pb:page-builder:json' );
 	delete_post_meta( $post_id, 'fw:opt:ext:pb:page-builder:builder_active' );
 	$fw = get_post_meta( $post_id, 'fw_options', true );
-	if ( is_array( $fw ) ) { unset( $fw['page-builder'] ); update_post_meta( $post_id, 'fw_options', $fw ); }
+	if ( is_array( $fw ) ) { unset( $fw['page-builder'] ); update_post_meta( $post_id, 'fw_options', wp_slash( $fw ) ); /* slashed: or the page's own JS / CSS options lose their backslashes */ }
 
 	// Store raw shortcode MARKUP as post_content (SEO/fallback). Do NOT render (do_shortcode/the_content)
 	// here: rendering loads the builder value into the framework's request cache, which — because we
