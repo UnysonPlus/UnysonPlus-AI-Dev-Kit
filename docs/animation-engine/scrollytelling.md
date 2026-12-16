@@ -86,7 +86,8 @@ Directional styles prepend `"direction": "auto"`.
 - **Flexbox host (1.5.99+):** the same att on a `flexbox` (any `display` / `html_tag`). Its DIRECT items stand in for the
   columns: Panel = two items (media, steps; unsized items share the row evenly), Stage = one item per scene (a scene keeps
   its own background, direction and grid; the host's gap, padding and content width are dropped). When the host holds
-  only one inner Flexbox, that one's items are used. Put the att on the OUTER container, never on the items.
+  only one inner Flexbox, that one's items are used. **A Stage with a single scene** (1.6.0+) therefore needs
+  one wrapper: host > wrapper > scene (without it the scene's own elements would each become a scene). Put the att on the OUTER container, never on the items.
 - **Stage layout:** build the Section with **one `1_1` column per scene** — each column's elements
   are that scene's content (headings, text, buttons; no wrappers needed). Scenes transition with the
   picked `mode` style; the runtime auto-groups 2+ consecutive buttons into a side-by-side CTA row

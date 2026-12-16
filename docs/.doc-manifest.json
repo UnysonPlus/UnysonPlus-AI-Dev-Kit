@@ -402,7 +402,7 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "dc799fe17639ab8b8f983617ed9d0223",
+      "hash": "9c4f4d95a801c5cacea4fc47fd1045b9",
       "synced": "2026-12-16"
     },
     "extensions/asset-optimizer.md": {
