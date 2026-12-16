@@ -285,7 +285,7 @@
       "kind": "unknown",
       "src": [],
       "hash": null,
-      "synced": "2026-12-13",
+      "synced": "2026-12-14",
       "note": "UNRESOLVED — no source found"
     },
     "blender.md": {
@@ -776,8 +776,8 @@
       "src": [
         "{plugin}/framework/includes/option-types/background-pro/class-fw-option-type-background-pro.php"
       ],
-      "hash": "07ba3805cc1e63e13582d144c4fa22bb",
-      "synced": "2026-12-13"
+      "hash": "c934f8349c9ee018356f654407c84248",
+      "synced": "2026-12-16"
     },
     "option-types/border-presets.md": {
       "kind": "option-type",

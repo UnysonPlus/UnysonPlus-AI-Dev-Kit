@@ -14,7 +14,8 @@ Composite background field with five stacking layers (bottom â†’ top): **color â
   "overlay":  { "color": "", "gradient": { "type": "linear", "angle": 90, "stops": [] } },
   "video":    { "enabled": "no", "external_url": "", "source_mp4": [], "source_webm": [],
                 "poster": [], "fallback": [], "loop": "yes", "autoplay": "yes",
-                "mute": "yes", "playsinline": "yes", "allow_interaction": "no", "position": "scroll" },
+                "mute": "yes", "playsinline": "yes", "allow_interaction": "no", "position": "scroll",
+                "loading": "auto", "control_position": "bottom-right" },
   "advanced": []
 }
 ```
@@ -37,6 +38,8 @@ Composite background field with five stacking layers (bottom â†’ top): **color â
 | `video.enabled` | string | `'yes'`/`'no'`. Other video keys are uploads/switches. |
 | `video.allow_interaction` | string | `'yes'`/`'no'`; lets pointer events reach the `<video>` (default off). |
 | `video.position` | string | `'scroll'` (contained, default) / `'fixed'` (viewport-pinned page backdrop). The **Position** select in the Video panel. The theme's Site Background renders the page-wide `<video>` layer ONLY when this is `'fixed'` (`unysonplus_render_site_bg_video`); the Site Converter stores `'fixed'` for a converted site backdrop. |
+| `video.loading` | string | `'auto'` (default: plays as soon as it can) / `'progress'` (poster, progress ring, then plays) / `'click'` (poster, progress ring, then a play button). Uploaded `source_mp4` / `source_webm` only, not `external_url`, and not `position:'fixed'`. The file downloads after the page has loaded and the section is near the screen; reduced-motion and data-saver visitors get the poster + play button with no download. **Set `poster`.** Use it for hero videos over ~2 MB. |
+| `video.control_position` | string | `'bottom-right'` (default) / `'bottom-left'` / `'bottom-center'` / `'center'`: where the ring / play / pause button sits when `loading` is not `'auto'`. Style it with `.fs-background-control` (`data-state` = `waiting` `loading` `ready` `playing`). |
 | `advanced` | array | reserved; usually `[]`. |
 
 ## Notes / gotchas

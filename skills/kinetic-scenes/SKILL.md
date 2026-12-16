@@ -8,10 +8,11 @@ description: Make motion-graphics scenes for Unyson+ Kinetic Scenes (animated we
 Kinetic Scenes (https://kinetic-scenes.unysonplus.com/) plays **scene files**: JSON data with a stage, layers and
 clips (presets placed on a timeline). You write data, never code, so whatever you make lands in the Studio as
 ordinary layers and clips the person can keep editing. This skill is generated from the Studio's own code
-(version 0.2.12), so the presets, settings and rules here are exactly what the player understands.
+(version 0.2.14), so the presets, settings and rules here are exactly what the player understands.
 
 ## Read first
 
+- [The outline](reference/outline.md): a whole video from a few lines. The way to go in a chat with no tools.
 - [The scene file](reference/scene-format.md): every field and layer type.
 - [Presets](reference/presets.md): every preset, what it does, what it applies to and its settings.
 - [Motion rules](reference/motion-rules.md): timing, layout, sound and craft rules the Studio's own AI follows.
@@ -23,15 +24,21 @@ ordinary layers and clips the person can keep editing. This skill is generated f
 ## Without the AI Dev Kit (a chat AI with no tools)
 
 A chat AI that cannot run the kit's tools (ChatGPT, Gemini or Claude in a browser or phone app) can still make a
-scene: write the **whole scene file as one JSON code block**, valid against [the scene file](reference/scene-format.md)
-and using only the presets in [the preset library](reference/presets.md). Then tell the person:
+video. **Write an [outline](reference/outline.md)**: a small JSON object with a list of beats (headline, list, proof,
+photo, split, logo, close). The Studio lays out, sizes, colours and animates every beat, so it comes out right the first
+time. Use the whole scene file only when the person wants something an outline cannot do (a web animation, 3D, charts,
+their own layout): then write it as one JSON code block, valid against [the scene file](reference/scene-format.md) and
+using only the presets in [the preset library](reference/presets.md).
 
-1. Open https://kinetic-scenes.unysonplus.com/ **on a computer** (the Studio's editor is made for a mouse and a big
-   screen; on a phone they can look around and play scenes, not edit comfortably).
-2. Close the start box, open the **Scene file** tab on the right, select all of its text and paste yours over it.
-   It applies by itself as soon as it is valid. If the tab lists problems, they paste them back to you: fix them and
-   send the whole file again.
-3. Or save your JSON as `scene.json` and open it with **File › Open**.
+Give either one as **one JSON code block**, then tell the person:
+
+1. Open https://kinetic-scenes.unysonplus.com/ (on a computer, to edit it; a phone plays it).
+2. In the start box choose **An answer from ChatGPT or Gemini** (also File › From ChatGPT or Gemini…), paste the whole
+   answer and press **Open it**. If it lists problems, they paste them back to you: fix them and send the whole JSON again.
+3. Or save the JSON as a file and use **File › Open…**, or paste it over the text in the **Scene file** tab.
+
+If you can run code, also give a link that opens an outline in one click:
+`https://kinetic-scenes.unysonplus.com/#outline=` followed by the JSON, percent-encoded by code.
 
 Keep it simple enough to be right the first time: a few acts, presets you can see in the library, no pictures or
 footage they don't have yet (use shapes and text, or `https://` pictures that allow being shown). Pictures, a
