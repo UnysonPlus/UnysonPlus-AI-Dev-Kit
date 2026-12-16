@@ -6,7 +6,7 @@ Motion **Reveal / Stagger** animations play as ONE timeline (`upwScroll.timeline
 document order — instead of each firing independently as it scrolls into view. The timeline concept
 translated into a builder option: the *steps are the children*, and one **Overlap** knob tunes how
 they flow one into the next. Rides the Section's **`fx.motion_sequence`** slot (picker key **`mode`**;
-"off" value `off`). **Section only** — injected into the Section's Animations tab (inside the
+"off" value `off`). **Section and Flexbox** — injected into that container's Animations tab (inside the
 animation-stack organizer). Requires the **animation-engine extension ACTIVE**; global on/off in
 Theme Settings → Animations → Effects.
 

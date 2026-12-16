@@ -40,6 +40,9 @@ keep their values.
   `Placement` (shown when `html_tag` ≠ `section`).
 - **Styling tab** — `Background` · `Section Style` (pattern + variant — **section-only**) ·
   `Shape Dividers` (**section-only**) · `Box Style` (border/min-height/ratio) · `Text` · `Spacing`.
+- **Animations tab** — with the Animation Engine active (1.5.99+) a flexbox carries the same band effects as a classic
+  Section: `scrollytelling`, `sticky_stack`, `horizontal_scroll`, `scroll_color_shift`, `scroll_loop`, `motion_sequence`,
+  `bg_effect`. Its DIRECT items play the part of the columns. See `../animation-engine/`.
 - Lone options: **Full-Width Band** shows only for `section`; **Responsive Collapse** only for flex/grid.
 
 ## atts — Container (how it arranges children)

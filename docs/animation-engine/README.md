@@ -35,7 +35,7 @@ key is usually `effect`, but some modules use `mode` or `role` (noted per file).
 | `scroll_reveal` | `mode` | `scroll-reveal.md` |
 | `scroll_text_highlight` | `mode` | `scroll-text-highlight.md` |
 | `painted` | `mode` | `painted.md` (wash / frame / highlight / underline / circle / hatch, real brushes) |
-| `scrollytelling` / `sticky_stack` / `motion_sequence` | `mode` | `scrollytelling.md`, `sticky-stack.md`, `motion-sequence.md` (Section only) |
+| `scrollytelling` / `sticky_stack` / `motion_sequence` | `mode` | `scrollytelling.md`, `sticky-stack.md`, `motion-sequence.md` (Section and Flexbox) |
 
 ## Not on the fx block (configured elsewhere — see each file)
 
@@ -44,7 +44,7 @@ key is usually `effect`, but some modules use `mode` or `role` (noted per file).
 | `backgrounds.md` | element **Styling tab** → `bg_effect` |
 | `confetti.md` | Section/element **Animations tab** → `confetti` |
 | `kinetic-preset.md` | element **Animations tab** → `kinetic_preset` (the Kinetic Scenes Studio's presets) |
-| `horizontal-scroll.md`, `scroll-color-shift.md`, `scroll-loop.md` | **Section** options (Animations) |
+| `horizontal-scroll.md`, `scroll-color-shift.md`, `scroll-loop.md` | **Section / Flexbox** options (Animations) |
 | `cursor.md`, `page-transitions.md`, `preloader.md`, `scroll-progress.md` | **Theme Settings** (Site-wide UX / Animations) |
 
 ## All modules

@@ -2,8 +2,8 @@
 # scroll-loop — Infinite Scroll Loop (Animation Engine)
 
 Turns a run of consecutive full-height **Sections** into a seamless terminal infinite scroll loop
-(powered by Lenis + Lenis Snap). **Section-only** — injected into the Section's Animations tab (not a
-node `fx` slot; hooked via `fw_shortcode_get_options` for the `section` tag). Value key **`scroll_loop`**,
+(powered by Lenis + Lenis Snap). **Section and Flexbox** (top-level bands) — injected into that container's Animations tab (not a
+node `fx` slot; hooked via `fw_shortcode_get_options` for the tags in `upw_anim_layout_tags()`). Value key **`scroll_loop`**,
 picker key **`mode`** (off = `off`). Requires the `animation-engine` extension to be **ACTIVE**.
 
 ## Effects / styles

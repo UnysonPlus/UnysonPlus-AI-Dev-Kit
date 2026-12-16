@@ -25,7 +25,7 @@ that split:
   to *any* element and carry no site-wide settings tab.
 - **(b) Site-wide / section-behavior modules** register their **own Theme Settings tab** via the
   **`upw_anim_engine_module_tabs`** filter (Cursor, Page Transitions, Scroll Progress, Preloader,
-  Smooth Scroll, the Engine tab itself). Section-only modules (scroll-loop, sticky-stack, …) instead
+  Smooth Scroll, the Engine tab itself). Layout-container modules (scroll-loop, sticky-stack, …; Section + Flexbox via `upw_anim_layout_tags()`, filter of the same name) instead
   hook `fw_shortcode_get_options` for `$tag === 'section'` and inject into the section's
   `tab_animation` organizer — they are neither a plain per-element field nor a settings tab.
 
@@ -185,3 +185,17 @@ el.__storyProgress  // 0..1 global progress across the whole pinned story
   effects-control didn't strip the data-attrs (module disabled).
 - **"Scroll jitters / two smooth-scrolls"** → verify only one `window.__upwLenis` exists and
   `window.__upwLenisBridged` is set exactly once.
+
+## Section and Flexbox hosts (1.5.99)
+
+A classic Section is `section > .fw-container > .fw-row > .fw-col-*`; a Flexbox has its items directly inside it, often
+with `!important` layout classes. Runtimes that need "the columns" or "the band" must not query `.fw-row` themselves.
+`static/js/upw-raf.js` (a dependency of every one of them) provides:
+
+- `window.upwHostItems(host)` → `null` for a classic Section with a row (use the classic code path), else `{ box, items }`:
+  the Flexbox that lays the items out (the host itself, or the one Flexbox it wraps) and its real items, without link
+  covers, pattern layers, dividers and background layers.
+- `window.upwBandOf(el)` → the band an element sits in: the enclosing `<section>`, else the outermost Flexbox (stops at
+  `<main>`). For effects that place themselves behind "the whole section".
+
+On the PHP side, inject a field with `in_array( $tag, upw_anim_layout_tags(), true )`, never `$tag === 'section'`.

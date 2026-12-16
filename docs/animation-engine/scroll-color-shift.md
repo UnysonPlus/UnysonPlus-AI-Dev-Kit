@@ -3,8 +3,8 @@
 
 As each marked **Section** crosses the middle of the viewport, the page (`body`) background — and
 optionally text — smoothly morphs to that section's colour (the agency-site "scroll colour shift").
-**Section-only** — injected into the Section's Animations tab (not a node `fx` slot; hooked via
-`fw_shortcode_get_options` for the `section` tag). Value key **`scroll_color_shift`**, picker key
+**Section and Flexbox** — injected into that container's Animations tab (not a node `fx` slot; hooked via
+`fw_shortcode_get_options` for the tags in `upw_anim_layout_tags()`). Value key **`scroll_color_shift`**, picker key
 **`mode`** (off = `off`). Requires the `animation-engine` extension to be **ACTIVE**.
 
 ## Effects / styles

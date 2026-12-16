@@ -3,8 +3,8 @@
 
 Turns a Section's stacked child cards (its columns) into the "deck of cards" scroll effect: each
 card pins to the top in turn, and as the next slides up the covered card eases per the chosen style.
-Rides the Section's **`fx.sticky_stack`** slot (picker key **`mode`**; "off" value `off`). **Section
-only** — injected into the Section's Animations tab (inside the animation-stack organizer), not
+Rides the Section's **`fx.sticky_stack`** slot (picker key **`mode`**; "off" value `off`). **Section and
+Flexbox** — injected into that container's Animations tab (inside the animation-stack organizer), not
 offered on grid collections. Requires the **animation-engine extension ACTIVE**; global on/off in
 Theme Settings → Animations → Effects.
 
@@ -35,7 +35,7 @@ Theme Settings → Animations → Effects.
 
 ## Notes
 
-- Build the Section with **2+ full-width columns** as the cards.
+- Build the Section with **2+ full-width columns**, or a Flexbox with **2+ direct items**, as the cards. A Flexbox row or grid is restacked vertically at full width while the effect runs; its gap stays.
 - Pure CSS `position:sticky` + one passive scroll listener for the transform; no library.
 - Wrapper class `upw-sticky-stack`; emits `data-ss-style` / `data-ss-offset` / `data-ss-gap` /
   `data-ss-intensity`. Only the chosen style's per-card JS partial loads.

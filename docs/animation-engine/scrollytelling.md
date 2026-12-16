@@ -7,7 +7,7 @@ while the other column's steps scroll past — the pinned media swaps to match t
 full-viewport **scene** played in order as the visitor scrolls, over an optional **backdrop**
 (numbered image-sequence pattern / scrubbed video / fixed image) driven by story progress — the
 cinematic "camera-ride" launch-page model. Rides the Section's **`fx.scrollytelling`** slot (picker
-key **`mode`**; "off" value `off`). **Section only** — injected into the Section's Animations tab,
+key **`mode`**; "off" value `off`). **Section and Flexbox** — injected into that container's Animations tab,
 not offered on grid collections. Requires the **animation-engine extension ACTIVE**; global on/off
 in Theme Settings → Animations → Effects.
 
@@ -83,6 +83,10 @@ Directional styles prepend `"direction": "auto"`.
 
 - **Panel layout:** build the Section with **two columns**: one stacks N media layers, the other
   holds N step blocks. Media layers map to steps by index (step 1 → media 1, …).
+- **Flexbox host (1.5.99+):** the same att on a `flexbox` (any `display` / `html_tag`). Its DIRECT items stand in for the
+  columns: Panel = two items (media, steps; unsized items share the row evenly), Stage = one item per scene (a scene keeps
+  its own background, direction and grid; the host's gap, padding and content width are dropped). When the host holds
+  only one inner Flexbox, that one's items are used. Put the att on the OUTER container, never on the items.
 - **Stage layout:** build the Section with **one `1_1` column per scene** — each column's elements
   are that scene's content (headings, text, buttons; no wrappers needed). Scenes transition with the
   picked `mode` style; the runtime auto-groups 2+ consecutive buttons into a side-by-side CTA row

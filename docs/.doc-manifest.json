@@ -18,7 +18,7 @@
         "{plugin}/framework/extensions/animation-engine/modules/backgrounds/includes/backgrounds-settings.php"
       ],
       "hash": "ef05bf0ce8525f064f3b4f00cc5366a4",
-      "synced": "2026-12-13"
+      "synced": "2026-12-14"
     },
     "animation-engine/child-theme-fallback-effect.md": {
       "kind": "narrative",
@@ -56,8 +56,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/horizontal-scroll/horizontal-scroll.php"
       ],
-      "hash": "c7aaf941ee6b51c979128c2f45ddff9c",
-      "synced": "2026-12-13"
+      "hash": "34cc1a3b6082e760e55788cca958f42d",
+      "synced": "2026-12-16"
     },
     "animation-engine/hover.md": {
       "kind": "ae-module",
@@ -120,8 +120,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/motion-sequence/motion-sequence.php"
       ],
-      "hash": "d8229faf2bdb0e5b445c7a1327f42bfe",
-      "synced": "2026-12-13"
+      "hash": "ad19493e645d52a8575ab2ae6a7637d2",
+      "synced": "2026-12-16"
     },
     "animation-engine/page-transitions.md": {
       "kind": "ae-module",
@@ -168,8 +168,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/scroll-color-shift/scroll-color-shift.php"
       ],
-      "hash": "92879f6488cdd94acb069eacda2c6abd",
-      "synced": "2026-12-13"
+      "hash": "596723bee61b08785a9c607998f6f468",
+      "synced": "2026-12-16"
     },
     "animation-engine/scroll-core.md": {
       "kind": "ae-module",
@@ -191,8 +191,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/scroll-loop/includes/scroll-loop-settings.php"
       ],
-      "hash": "9797b0211d8aa7327f1697119a737aef",
-      "synced": "2026-12-13"
+      "hash": "5e682917d0b7245de9742eb0ecac0993",
+      "synced": "2026-12-16"
     },
     "animation-engine/scroll-motion.md": {
       "kind": "ae-module",
@@ -246,8 +246,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/scrollytelling/includes/scrollytelling-settings.php"
       ],
-      "hash": "51a3781cbc850b32aafcd86dd45d4d1c",
-      "synced": "2026-12-13"
+      "hash": "56205d5e176c500e2ccaecf23fe48098",
+      "synced": "2026-12-16"
     },
     "animation-engine/smooth-scroll.md": {
       "kind": "ae-module",
@@ -262,8 +262,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/sticky-stack/sticky-stack.php"
       ],
-      "hash": "6856308870fd8cc6b46ee2e0162c24ce",
-      "synced": "2026-12-13"
+      "hash": "c5b520e852da39ed28c198a71021a233",
+      "synced": "2026-12-16"
     },
     "animation-engine/text-effects.md": {
       "kind": "ae-module",
@@ -402,8 +402,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "444cfd82feb3bc6c15031959c6f1329c",
-      "synced": "2026-12-15"
+      "hash": "dc799fe17639ab8b8f983617ed9d0223",
+      "synced": "2026-12-16"
     },
     "extensions/asset-optimizer.md": {
       "kind": "extension",
@@ -1493,7 +1493,7 @@
         "{plugin}/framework/extensions/shortcodes/shortcodes/flexbox/options.php"
       ],
       "hash": "e1e10249a3c8a748bcfcd17065624811",
-      "synced": "2026-12-13"
+      "synced": "2026-12-14"
     },
     "shortcodes/flip-box.md": {
       "kind": "shortcode",
