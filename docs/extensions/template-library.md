@@ -5,7 +5,7 @@ A browsable catalog of premade page-builder templates — sections, columns and 
 
 ## Provides
 
-- **In the builder:** the **Templates** tab of the page builder's Library window (since 1.1.13; its own **Template Library** button with a page builder before 1.7.31). **My Templates** is a filter there, with Import beside it. While active it hides the native Templates menu, so saved *global* templates are placed with the Snippet element.
+- **In the builder:** the **Templates** tab of the page builder's Library window (since 1.1.13; its own **Template Library** button with a page builder before 1.7.31). **My Templates** is a filter there, with Import beside it. It also lists the site's Global Templates (since 1.1.14; `fw_tpl_lib_global_templates()`: published snippets with `_fw_global_kind` section / column), placed by reference: `{ type: 'global_section', atts: { snippet_id } }` at the root, or a column holding a `snippet` element. While active it hides the builder's native Templates menu.
 - **Shortcodes:** none — it feeds premade layouts into the page builder's **Templates** menu (it does not register elements of its own).
 - **Admin/UI:** a template catalog (browse + install). Installing a template makes it appear under the builder's Templates menu, ready to insert. Bundled template JSON lives in the extension's `templates/` folder.
 - **Starter Sites:** import / export a whole site as one .zip (below).

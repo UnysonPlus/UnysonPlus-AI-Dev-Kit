@@ -6,7 +6,7 @@ Reusable page-builder content — author a block once as a snippet and embed it 
 ## Provides
 
 - **Shortcodes:** `[snippet id="…"]` (inline embed of a saved snippet) and `[global_section]` (renders a referenced snippet **bare** — no wrapper — so a reused section lands at the builder root with zero nesting) → `../shortcodes/`.
-- **Admin UI:** a `snippet` CPT admin that doubles as a **Template Library**: a "Template Kind" selector (Block / Section / Column) plus a Kind column + filter. Block snippets are inline embeds; Section/Column snippets appear in the page builder's **Templates** manager as Global Sections / Global Columns.
+- **Admin UI:** a `snippet` CPT admin that doubles as a **Template Library**: a "Template Kind" selector (Block / Section / Column) plus a Kind column + filter. Block snippets are inline embeds; Section/Column snippets appear in the page builder as Global Sections / Global Columns: Library → Templates → My Templates (or the native **Templates** menu without the Template Library extension).
 - **Builder integration:** the page builder's Save Section / Save Column modal gains a **"Save as Global Template"** switch (shown only when this extension is active) → stores the tree as a published `snippet` and inserts it by **reference** (`fw_builder_global_template_save` AJAX; a live canvas skeleton preview via `fw_global_section_preview`). Editing the snippet updates every reference; references carry a GLOBAL badge + an "Edit Global Template" pencil.
 - **Public hooks/filters:** — (mostly builder AJAX + the `_fw_global_kind` meta tag; no headline public filter).
 
@@ -14,6 +14,7 @@ Reusable page-builder content — author a block once as a snippet and embed it 
 
 - Snippet builder-tree JSON is stored in the snippet post's page-builder post-meta (same store as a page); rendering a column-kind snippet **bypasses the items-corrector** so it emits bare `[column]…[/column]` with no extra row/column nesting.
 - `disable_root_correction` on `[snippet]` / `[global_section]` is what lets a root-level (section) reference render without an auto-generated section wrapper.
+- The `[snippet]` element's value is `{ source: { snippet: "<id>" } }` (a multi-picker). The older flat `{ id: "<id>" }` still works: `id` is kept as a hidden option since 1.0.31. In 1.0.30 it was not a known option, so the builder dropped it on save and the embed came out empty.
 - Requires the `shortcodes` extension.
 
 ## Components: properties and variants (roadmap 7a, Snippets 1.0.28)
