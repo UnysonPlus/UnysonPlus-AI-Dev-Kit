@@ -270,15 +270,21 @@ address; a `.webp` / `.avif` copy of a JPG / PNG original is traced back to it),
 `FW_AO_Srcset::filter_dimensions()` runs right after the srcset pass. Every `<img>` with no `height`
 attribute and no `aspect-ratio`, whose `src` is a file on this site (uploads, theme or plugin folder;
 resolved from the URL path under `ABSPATH`, other hosts and `..` refused), gets
-`aspect-ratio:W/H` appended to its inline style, from `wp_getimagesize()` (cached in the same
-`fw_ao_srcset_ids` transient under `size:<path>`).
+`--fw-ao-aspect-ratio:W/H` appended to its inline style, from `wp_getimagesize()` (cached in the same
+`fw_ao_srcset_ids` transient under `size:<path>`). One rule at the very top of `<head>`
+(`<style id="fw-ao-image-ratio">`, printed by `add_ratio_rule()`) turns it into an `aspect-ratio`.
+
+- **The ratio is a default and loses to every stylesheet** (1.2.13): the rule sits in a cascade layer
+  declared before all other CSS, so any `aspect-ratio` from an element, preset or custom CSS wins, whatever
+  its selector. Until 1.2.12 it was an inline `aspect-ratio`, which overrode a shape the design had set
+  (a 3:4 thumbnail came out 4:5). Never write it inline again. Test: `tests/test-srcset.php`.
 
 - An aspect-ratio, not a `height` attribute, on purpose: it cannot stretch an image on a theme
   without `img{height:auto}`.
 - **Gotcha that caused a live regression in 1.2.1:** a lazy image with `sizes="auto"` and no height
   gets the UA style `contain-intrinsic-size: 300px 150px` and is laid out from that placeholder, so
   it renders at the wrong height on narrow screens. The srcset pass therefore adds the same
-  aspect-ratio itself whenever the tag has no height, even with this switch off. Never add
+  proportions itself whenever the tag has no height, even with this switch off. Never add
   `sizes="auto"` to an image that carries neither a height nor an aspect-ratio.
 - Still write `width` and `height` on hand-written images; this is the safety net.
 
