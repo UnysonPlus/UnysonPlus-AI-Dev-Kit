@@ -402,7 +402,7 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "2da02964d0705be26be6f362d88a5880",
+      "hash": "7dd2f462de302fbc43caff8d26bfa441",
       "synced": "2026-12-16"
     },
     "extensions/asset-optimizer.md": {
@@ -1522,6 +1522,15 @@
       "hash": "bda717b264cf9d04553ff1b2026ca204",
       "synced": "2026-12-13"
     },
+    "shortcodes/hanging-badge.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/hanging-badge/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/hanging-badge/options.php"
+      ],
+      "hash": "84f6f3149840892c68c4cce0f2aa12da",
+      "synced": "2026-12-17"
+    },
     "shortcodes/highlight-text.md": {
       "kind": "shortcode",
       "src": [
@@ -1975,6 +1984,15 @@
       ],
       "hash": "e0671b0d216e45df08cc802d44d5efe2",
       "synced": "2026-12-13"
+    },
+    "shortcodes/scroll-line.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/scroll-line/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/scroll-line/options.php"
+      ],
+      "hash": "425e13bb8f2aeea453797456f40e8f1f",
+      "synced": "2026-12-17"
     },
     "shortcodes/scroll-to-top.md": {
       "kind": "shortcode",
