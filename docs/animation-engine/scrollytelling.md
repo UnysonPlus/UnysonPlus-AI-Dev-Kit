@@ -76,7 +76,9 @@ Directional styles prepend `"direction": "auto"`.
 | `activate_at` | slider | `50` (20–80) | Viewport % where a step becomes active. |
 | `transition` | slider | `0.6` (0.2–1.2) | Crossfade / transition seconds. |
 | `intensity` | slider | `0.5` (0–1) | Style strength (zoom / parallax / blur / drift). |
-| `progress` | select | `'dots'` | `dots` / `bar` / `none`. |
+| `progress` | select | `'dots'` | `dots` / `bar` / `menu` (**Stage only**, 1.6.9+: the scene names with a progress line; on a Panel it falls back to `dots`) / `none`. |
+| `scene_names` | textarea | `''` | **`progress:menu` only** — one name per line, in scene order. An empty line uses the scene's first heading, then "Scene N". |
+| `menu_colour` | rgba-color-picker | `''` | **`progress:menu` only** — colour of the current name and the progress line. Empty = the text colour. |
 | `direction` | select | `'auto'` | Directional styles only: `auto` / `up` / `down` / `left` / `right`. |
 
 ## Notes
@@ -96,6 +98,11 @@ Directional styles prepend `"direction": "auto"`.
   backdrop is set, scene copy defaults to a **legible light treatment** (white + soft shadow + a low
   top/bottom scrim) since photographic backdrops are almost always dark — any explicit per-element
   colour option still wins, so a light backdrop can be paired with dark scene text as usual.
+- **Scene menu (`progress: "menu"`, 1.6.9+):** real buttons in a `<nav class="upw-story-menu">` at the bottom of the stage; a click
+  goes to that scene and the current one has `aria-current`. Below 768px, or when the names do not fit, only the current name shows
+  (`is-compact`); when the scenes are stacked instead of pinned the menu sticks to the bottom of the screen on its own background
+  (`is-stacked`). Scenes get `--story-menu-h` (64px) of bottom padding so their content stays clear of it. Do not hand-build a scene
+  rail with a code block: use this. Example: `"layout":"stage","progress":"menu","scene_names":"Dawn\nBreakfast\nTrail"`.
 - **Persistent layer (a scene that never fades):** give a scene column the CSS class
   **`upw-story-persist`** (Advanced → CSS Class) and it stays on screen the WHOLE ride while the
   remaining "beat" scenes cross-fade over it — put it **first** so it sits behind the beats. Use it
