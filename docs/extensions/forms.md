@@ -77,6 +77,14 @@ A new Forms admin screen should join this tab bar, not add its own menu item.
 - `wp_get_referer()` returns `false` when the referer is the current page — which a form posting to its own page always is — so the entry's `post_id` is resolved from the raw referer / request URI instead.
 - CSV export prefixes cells beginning with `= + - @` with `'` (spreadsheet formula injection); the export streams in chunks and never loads the table into memory.
 
+## Form ids and the stored settings (2.1.1)
+
+- A form's settings are stored in the option `fw:ext:cf:fd:<id>` each time a visitor is shown the form; the submission reads them there. Entries, entry limits, drafts and the "sent" message all match on that id.
+- **Writing a page by script: give every `contact_form` an `id`** (letters, digits, `-`, `_`; up to 49 characters; different for each form on the page). `forms-add` does this for you.
+- A form saved without an id, or repeating one used earlier on the page, gets `page-<post id>-<n>` as the layout is read (`FW_Forms_Steady_Ids`, on the filter `fw:ext:page-builder:stored-json`, Page Builder 1.7.32+). It is the same on every view and is kept when the page is next saved. Before 2.1.1 such a form got a new random id, and a new option row, on every page view.
+- Nothing is stored when a form is rendered on an admin screen or on the Live Editor's Edit canvas (`FW_Forms_Steady_Ids::store_on_render()`).
+- Leftover rows are removed by the daily cron `fw_forms_stale_settings_cleanup`: only random 32-character ids that no page, setting, entry or draft mentions, after 30 days.
+
 ## Refusing a submission, and secret fields (2.0.66)
 
 - `fw_ext_forms_validate_submission( $errors, { id, type, shortcode_to_item, form_values } )` runs in

@@ -490,8 +490,8 @@
         "{plugin}/framework/extensions/forms/config.php",
         "{plugin}/framework/extensions/forms/settings-options.php"
       ],
-      "hash": "918b10575ef201e2a205069c01c0b9bd",
-      "synced": "2026-12-13"
+      "hash": "c3ea3b7b6166deba404fef12b6cd7cfb",
+      "synced": "2026-12-17"
     },
     "extensions/headless-wordpress.md": {
       "kind": "extension",
