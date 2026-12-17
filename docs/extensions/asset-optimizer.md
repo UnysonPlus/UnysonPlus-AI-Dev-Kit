@@ -48,7 +48,7 @@ A new option goes in the box for its kind of work, not on General.
   - `fw_image_src_url` — core filter on each `fw_image_tag()` crop URL; `webp_images` hooks it to swap in the WebP.
   - `fw:ext:asset-optimizer:preset_css_handles` — the preset-CSS handle list (cascade ordering).
   - `fw:ext:asset-optimizer:settings-options:before` / `:after` — inject settings.
-  - Public methods `is_combine_enabled('css'|'js')` and `combine_files($ordered,'css'|'js')` let cooperating extensions fold their own per-page assets into the cached bundle.
+  - Public methods `is_combine_enabled('css'|'js')` and `combine_files($ordered,'css'|'js')` let cooperating extensions fold their own per-page assets into the cached bundle. The Animation Engine uses both: its used-only module scripts, and since Animation Engine 1.6.17 its used-only module stylesheets too (`includes/asset-loader.php`: two or more module CSS files on a page become one `combine_files()` file with the handle `upw-anim-css-combined`; a single file stays as it is; every `upw-anim-css-*` handle is kept out of the main bundle through `css_exclude_handles`).
 
 ## Unused-CSS purging (`purge_css`, opt-in)
 
