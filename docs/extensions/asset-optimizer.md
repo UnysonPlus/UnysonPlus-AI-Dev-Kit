@@ -37,7 +37,7 @@ A new option goes in the box for its kind of work, not on General.
   - `fw_image_crop_quality` — core filter on the crop encoder quality (default 82); the extension hooks it with the `image_quality` setting.
   - `fw:ext:asset-optimizer:purge_safelist` — the purge safelist (full preg patterns; defaults from `FW_AO_Purger::default_safelist()`).
   - `fw_ao_inline_small_css_max_bytes` / `fw_ao_inline_small_css_budget` — per-file cap (4096) and per-page budget (20480) for `inline_small_css`.
-  - `fw_ao_critical_css_elements` — how many elements of `<body>` count as the first screen for `critical_css` (default 200).
+  - `fw_ao_critical_css_elements` — how many elements count as the first screen for `critical_css` (default 200). Counted from `<main>`; the header before it is always included and does not use up the number (1.2.14). A page without a `<main>` is counted from `<body>`.
   - `fw:ext:asset-optimizer:protected_classes` — plain class names/prefixes to keep through the purge; each is `preg_quote`d and anchored with ``, so `sc-toc` covers `sc-toc__num` and the rest. The ergonomic form of the safelist, for elements that generate their own markup — see **Protecting JS-generated markup**.
   - `fw:ext:asset-optimizer:css_inline_max_bytes` — gzipped-size cap for `css_delivery: inline` (default 51200); a larger bundle stays a linked file.
   - `fw:ext:asset-optimizer:webp_quality` — WebP quality for `webp_images` (default 80).
