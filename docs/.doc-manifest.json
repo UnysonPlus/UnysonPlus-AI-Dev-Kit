@@ -411,8 +411,8 @@
         "{plugin}/framework/extensions/asset-optimizer/manifest.php",
         "{plugin}/framework/extensions/asset-optimizer/settings-options.php"
       ],
-      "hash": "7d8095c261b9b898035f1dbc41312a4a",
-      "synced": "2026-12-13"
+      "hash": "ba2eac8c9658bdff910dca8e4e3e5572",
+      "synced": "2026-12-17"
     },
     "extensions/blog.md": {
       "kind": "extension",

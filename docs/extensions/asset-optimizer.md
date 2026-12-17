@@ -9,7 +9,7 @@ Six tabs, each with titled boxes (all open; the page script un-collapses them). 
 so moving an option between tabs or boxes never changes where it is saved or read (`general_setting( $key )`).
 
 - **General:** Combining (`combine_css`, `combine_js`) · Where it runs (`logged_out_only`, `exclude_urls`)
-- **CSS:** Delivery (`css_scope`, `css_delivery`, `critical_css`, `inline_small_css`, `hoist_late_styles`, `async_font_css`, `font_display_swap`, `lazy_render`, `drop_admin_assets`) · Unused CSS (`purge_css`, `purge_safelist`) · CSS Files (`css_handles`)
+- **CSS:** Delivery (`css_scope`, `css_delivery`, `critical_css`, `inline_small_css`, `hoist_late_styles`, `local_fonts`, `async_font_css`, `font_display_swap`, `lazy_render`, `drop_admin_assets`) · Unused CSS (`purge_css`, `purge_safelist`) · CSS Files (`css_handles`)
 - **JavaScript:** Combined script (`js_defer`, `js_minify`, `js_source_map`) · JavaScript Files (`js_handles`)
 - **Images:** Modern formats (`webp_images`, `webp_quality`, `avif_images`, `avif_quality`) · Sizes and quality (`image_quality`, `generate_image_sizes`) · Loading (`preload_lcp_image`, `warm_images`)
 - **Caching:** Browser cache (`static_cache_headers`) · Cloudflare page cache (`edge_cache`, `edge_cache_ttl`, `edge_cache_token`, `edge_cache_zone`, `edge_cache_warm`, `edge_cache_warm_urls`)
@@ -330,6 +330,20 @@ Per-source minification is equivalent in effect — the minifier removes comment
 **Not a `.map`.** The combiner concatenates whole files, so a line range per source is all there is to say, it needs no tooling to read, and a real source map would promise column-level mappings into originals we do not have — most sources here are already-minified vendor files carrying maps of their own.
 
 **Verified** against a real bundle: 8 sources; ranges contiguous with no gaps; final `last_line` equal to the bundle's own line count; every `first_line` landing on its handle marker; bundle line 354 resolving to `navigation.js`.
+
+## Host web fonts on this site (`local_fonts`, opt-in; 1.2.11)
+
+`FW_AO_Fonts` (`includes/class-fw-ao-fonts.php`), run in the output buffer just before `async_font_css` (`local_fonts_enabled()`: not in admin, AJAX, REST, the editor or on excluded URLs).
+
+- **`FW_AO_Fonts::filter( $html, $dir, $url )`** finds every `<link rel="stylesheet">` to a host in `fw_ao_local_font_services` (default `fonts.googleapis.com` → files from `fonts.gstatic.com`; `fonts.bunny.net` → `fonts.bunny.net`). The local copy is `<cache dir>/fonts/<first 16 of md5( normalised URL )>.css` (`uploads/unysonplus/asset-optimizer/fonts/`).
+  - **Copy exists:** the link becomes `<style id="fw-ao-fonts-<key>">` holding the localised `@font-face` rules, or a `<link>` to the local `.css` when it is over `INLINE_MAX` (12 KB). Up to `fw_ao_local_fonts_preload_max` (default 2) `<link rel="preload" as="font" type="font/woff2" crossorigin>` tags go before the head's first stylesheet or `<style>`: per family, in stylesheet order, the upright (`font-style: normal`) file whose subset comment matches `fw_ao_local_fonts_subset` (default from `get_locale()`: `subset_for_locale()`), the weight nearest 400 when weights are separate files. A duplicate link to the same list is dropped, `<noscript>` copies of a localised link are removed, and when no font link is left un-localised the `preconnect` / `dns-prefetch` links to those hosts are removed.
+  - **No copy yet:** the page is left unchanged and the URL is queued: `register_shutdown_function( FW_AO_Fonts::run_queue )` fetches after `fastcgi_finish_request()` where available, and a single cron event `fw_ao_fetch_fonts` (30 s later, handled by `_fetch_local_fonts()`) is the safety net. So the FIRST view of a page still uses the service; load a page twice to see it (and before a static export).
+- **`FW_AO_Fonts::fetch()`** downloads the stylesheet with a current-browser user agent (so the service answers with woff2 split by `unicode-range`), then each font file (only `.woff2/.woff/.ttf/.otf` from the service's file hosts, under 3 MB, a `.woff2` must start with `wOF2`; at most 400 files), and writes the `.css` LAST so a half-made copy is never served. Where a `src` offers woff2 and an older format, only woff2 is kept. A lock transient (`fw_ao_fonts_lock_<key>`, 5 min) stops two fetches at once; a failure sets `fw_ao_fonts_fail_<key>` for an hour.
+- **Lifetime:** a copy older than 90 days is re-fetched in the background while still served. The **Clear cache** button (`handle_clear_cache()`) calls `FW_AO_Fonts::clear()`; `purge_all()` (theme switch, plugin changes, updates) keeps the fonts.
+- **Not covered:** a font service named by `@import` inside a CSS file, fonts loaded by a script, and services not in the list (Adobe Fonts: its licence does not allow a copy).
+- **Gotcha:** a family embedded in the site's CSS AND linked from a service is declared twice, and the browser downloads both. Remove one.
+- **Tests:** `php tests/test-fonts.php` (32 checks, no WordPress or network: addresses, parsing, rewriting, preload choice, the page pass against a pre-made copy).
+- **Measured:** local test site, before/after in a browser: 4 requests to the font service → 0; 3 local woff2 files requested, both preloads used, no console warnings. Its Lighthouse phone score did not change (78 → 77-78): the theme's link was already non-blocking and the first screen is a picture. The gain is where a heading in a web font is the largest element.
 
 ## Web fonts (`async_font_css`, `font_display_swap`, both opt-in; 1.1.89)
 
