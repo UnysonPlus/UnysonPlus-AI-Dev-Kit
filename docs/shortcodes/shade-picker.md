@@ -19,6 +19,7 @@ One product photo shown in **every colour it comes in** (nail polish, lipstick, 
 | key | type | default | value shape / choices | what it does |
 |---|---|---|---|---|
 | `image` / `mask` | upload | — | `{ "attachment_id":"…", "url":"…" }` | The photo and what to recolour in it. No mask → plain photo and list. |
+| `first` | upload | — | `{ "attachment_id":"…", "url":"…" }` | Optional starting picture: the photo as the element draws it in the `start` shade (same size and framing, no text over it). Shown over the plain photo until the canvas is live, so the first paint is already the finished view (no backdrop colour change a second later; better Speed Index). Remake it when `image`, `mask`, `start` or that shade's colours change. Animation Engine 1.6.19+. |
 | `source` / `source_bg` | color-preset | empty | `{ "predefined":"", "custom":"#hex" }` | The product's / backdrop's colour *in the photo*. Empty = measured. Set only when shades come out too light or dark (a darker value makes them lighter). |
 | `layout` | select | `over` | `over` \| `beside` | Full screen with the text on the photo / photo and text side by side. Phones: text always under the photo. |
 | `fill` | switch | `yes` | `yes` \| `no` | `over` only: spans the window and zeroes its section's top/bottom padding. Keep it alone in its section. |
@@ -60,5 +61,6 @@ One product photo shown in **every colour it comes in** (nail polish, lipstick, 
 - A grey, white or black product is recoloured by brightness, a coloured one by how much pigment each pixel holds. Both are automatic.
 - Pictures and clip must come from the **same domain** as the page (or send CORS headers): the browser refuses to read others, and the element falls back to the plain photo.
 - Draws only while something changes. The second photo loads when the element is on screen; the clip on the first pointer, touch or focus inside it, and never with reduced motion.
+- **Starting picture (`first`)**: make it from the page itself: open it in a headed browser, wait for `.sc-shade.is-live`, size the window to the photo's own width-to-height ratio, hide everything in the element but `.sc-shade__crop` and `.sc-shade__canvas`, and screenshot the canvas area; convert to WebP and upload. Markup: `<img class="sc-shade__first">` inside `.sc-shade__crop`, hidden once `.is-live`, removed from view in the plain fallback. When the `start` shade's `bg` is a plain colour (hex / `rgb()`), the server also prints `--shade-ink`, `--shade-on` and `is-tinted`, so the text and button have their final colours at first paint.
 - Fallback (no WebGL, lost context, missing mask): the photo and a plain list of all shades with their text and buttons.
 - Public docs: https://docs.unysonplus.com/animation-engine/shade-picker
