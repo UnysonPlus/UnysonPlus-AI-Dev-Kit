@@ -47,6 +47,12 @@ Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-temp
 - **Package = data only.** `manifest.json` (`_unysonplus_package: 1`, `format`, title, version, `requires.extensions`) +
   `pages / posts / look / theme-builder / menus / forms / snippets / media .json` (any may be missing) + a flat `media/`.
   Any other entry (a .php, a sub-folder, `..`) refuses the whole file. Read entry by entry, never unpacked.
+- **Frame zips travel (1.1.15+):** the Image Sequence's `frames_source/zip/file` and `phone_frames` go into `media/` as
+  they are, when `FW_Template_Library_Package::frames_error()` finds only pictures inside (webp / jpg / png / avif, by name and
+  first bytes; 600 frames, 8 MB each, 250 MB in all). Checked on export and again on import, where a bad one is left out
+  with a warning. A Template Library before 1.1.15 refuses a package that holds one, so state that version with it.
+- **Left-out files are reported:** the export result's `warnings` names every file that stays behind because of its type
+  (a PDF, any other .zip), is missing or is too large. Read them before publishing a package.
 - **Tokens** stand in for whatever differs per site: `{{upk:media:photo.jpg}}`, `{{upk:att:photo.jpg}}` (its id),
   `{{upk:page:about}}`, `{{upk:home}}`, `{{upk:form:x}}`, `{{upk:snippet:x}}`, `{{upk:menu:x}}`. A digit (`{{upk1:…}}`) =
   the slashes around it were JSON-escaped. Writing a package by hand: use the same tokens.
