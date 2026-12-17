@@ -1501,8 +1501,8 @@
         "{plugin}/framework/extensions/shortcodes/shortcodes/flip-box/config.php",
         "{plugin}/framework/extensions/shortcodes/shortcodes/flip-box/options.php"
       ],
-      "hash": "40921b30a1791b5eefe31ba65dc59d5d",
-      "synced": "2026-12-13"
+      "hash": "204a63584fe9d104e0de20140d5ab668",
+      "synced": "2026-12-16"
     },
     "shortcodes/gallery-3d.md": {
       "kind": "shortcode",
