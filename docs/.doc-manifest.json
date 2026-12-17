@@ -2487,8 +2487,8 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/shade-picker/config.php",
         "{plugin}/framework/extensions/animation-engine/shortcodes/shade-picker/options.php"
       ],
-      "hash": "94eeaa2ac30204270249cbb29545ebe8",
-      "synced": "2026-12-15"
+      "hash": "97f2fbb1b7863ba1df7121b5c938ce85",
+      "synced": "2026-12-17"
     },
     "shortcodes/strike-headline.md": {
       "kind": "shortcode",
