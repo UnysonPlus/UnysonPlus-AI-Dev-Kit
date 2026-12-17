@@ -402,7 +402,7 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "9c4f4d95a801c5cacea4fc47fd1045b9",
+      "hash": "2da02964d0705be26be6f362d88a5880",
       "synced": "2026-12-16"
     },
     "extensions/asset-optimizer.md": {
@@ -2471,6 +2471,15 @@
       ],
       "hash": "94eeaa2ac30204270249cbb29545ebe8",
       "synced": "2026-12-15"
+    },
+    "shortcodes/strike-headline.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/strike-headline/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/strike-headline/options.php"
+      ],
+      "hash": "699b7e742118e1ef0884d571e6c837a2",
+      "synced": "2026-12-17"
     }
   }
 }
