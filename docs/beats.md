@@ -19,12 +19,13 @@ that repository's `scripts/build-skill.mjs`: change the source, never the genera
 ```json
 { "title": "…", "format": "9x16|1x1|4x5|16x9",
   "brand": { "bg": "#0d0d0f", "fg": "#ffffff", "accent": "#00B295", "font": "Inter", "logo": "path-or-url", "transition": "slash|wipe|fade" },
-  "beats": [ { "kind": "headline|photo|split|list|proof|logo|close", "text": "", "sub": "", "image": "", "images": ["", ""],
-               "items": [], "lines": [], "seconds": 3, "bg": "", "color": "", "alt": "", "ratio": 1 } ] }
+  "beats": [ { "kind": "headline|photo|split|list|proof|number|chart|timeline|logo|close", "text": "", "sub": "", "image": "", "images": ["", ""],
+               "items": [], "lines": [], "chart": "bars|line", "values": [], "labels": [], "prefix": "", "unit": "",
+               "highlight": "", "steps": [{ "label": "", "text": "" }], "seconds": 3, "bg": "", "color": "", "alt": "", "ratio": 1 } ] }
 ```
 
 `checkBeats(doc)` returns problems in words: an unknown kind, a photo without `image`, a split without two `images`, a list
-without `items`, a headline or proof without `text`, an unknown `format`, a field of the wrong type, more than one close,
+without `items`, a headline or proof without `text`, a number without a digit, a chart whose `values` are not numbers, do not match its `labels`, exceed 8 bars / 24 points or go below zero in bars, a timeline without 2 to 6 `steps`, an unknown `format`, a field of the wrong type, more than one close,
 or a close that isn't last. Words in `*asterisks*` in a `text` take the accent colour.
 
 ## Layout rules baked in
@@ -51,6 +52,9 @@ or a close that isn't last. Words in `*asterisks*` in a `text` take the accent c
 | split | bg · two half-frame images `wipe` in from opposite sides 0.3 s apart · accent divider `wipe` · label `text-slam` in a bg-coloured pill |
 | list | bg · title `text-rise` + drift · up to 6 items alternating `slide` / `stack-in`, each with an accent dot `pop` |
 | proof | accent bg · big text (up to size 24) `text-slam` + drift · sub `text-tracking` |
+| number | bg · number `text-count` + drift, sized to the stage; `N%` (1 to 100) sits in a ring drawn (`draw`) to that share · sub `text-rise` |
+| chart | bg · title · bars: each `grow`s from the baseline as its value `text-count`s, highest (or `highlight`) in the accent; long labels or narrow columns lay the bars down. `"chart": "line"`: grid, path `draw` at an even speed, points `pop` and values count as the line reaches them, then the area fades in · sub as the source line |
+| timeline | bg · title · a track, each stretch `grow`s to the next dot (`pop`), then its label and words. Across on 16:9, down on the other formats |
 | logo | bg · logo image `pop` (contain) · name `text-tracking` |
 | close | accent bg · logo `pop` · name `text-rise` · up to 4 lines `fade` staggered · credit `fade` |
 
