@@ -7,18 +7,31 @@ A scroll-scrubbed image sequence (frame-by-frame "video from stills") — pins f
 | key | type | default | value shape / choices | what it does |
 |---|---|---|---|---|
 | `frames_source` | multi-picker | `{source:'upload'}` | see Notes | Where the frames come from (uploaded set, one zip, or numbered URL pattern). |
-| `mode` | select | `'pin'` | `pin` `inview` `auto` `drag` | `pin` holds full-screen while scrubbing; `inview` scrubs as the element passes the viewport; `auto` plays on its own in a loop; `drag` lets visitors drag / swipe / arrow-key through the frames (360° viewer). |
-| `fps` | slider | `24` | 4–60 | `auto` only: playback speed. |
+| `mode` | select | `'pin'` | `pin` `inview` `auto` `drag` `arrive` | `pin` holds full-screen while scrubbing; `inview` scrubs as the element passes the viewport; `auto` plays on its own in a loop; `drag` lets visitors drag / swipe / arrow-key through the frames (360° viewer); `arrive` (AE 1.6.20+) plays the first part once on arrival, sways while nobody scrolls, then follows the scroll while pinned. |
+| `fps` | slider | `24` | 4–60 | `auto` and `arrive`: playback speed. |
 | `loop` | select | `'loop'` | `loop` `pingpong` | `auto` only: restart at frame 1, or play back and forth. |
 | `wrap` | switch | `'yes'` | `yes` `no` | `drag` only: `yes` joins the last frame to the first (full turn); `no` stops at both ends. |
-| `pin_length` | slider | `2` | 1–6 (screens) | How much scrolling the sequence spans while pinned (higher = slower scrub). |
+| `scroll_turn` | switch | `'no'` | `yes` `no` | `drag` only (AE 1.6.20+): also turns about a third of the set while the element crosses the screen; a drag adds to it. Off under reduced motion. |
+| `pin_length` | slider | `2` | 1–6 (screens, decimals allowed; `pin` and `arrive`) | How much scrolling the sequence spans while pinned (higher = slower scrub). |
 | `smooth` | switch | `'no'` | `yes` `no` | `pin` / `inview` only (AE 1.6.8+): glides to the scroll position and blends neighbouring frames; always rests on one whole frame. |
 | `phone_frames` | upload | `''` | `{attachment_id, url}` of a `.zip` | Optional lighter set for screens up to 767 px (AE 1.6.8+); same rules as the `zip` branch. May hold fewer frames than the main set. |
-| `still_frame` | select | `''` | `''` (automatic) `first` `middle` `last` | The one frame shown under reduced motion and without JavaScript (AE 1.6.8+). |
+| `still_frame` | select | `''` | `''` (automatic) `first` `middle` `last` `entrance` (`arrive` only, its automatic choice) | The one frame shown under reduced motion and without JavaScript (AE 1.6.8+). |
 | `direction` | select | `'forward'` | `forward` `reverse` | Playback direction. |
 | `fit` | select | `'cover'` | `cover` `contain` | Cover (fill, crop) vs contain (letterbox). |
-| `height` | number | `520` | px (min 160) | Element height in every mode except `pin` (always full-screen). |
+| `height` | number | `520` | px (min 160) | Element height in every mode except `pin` and `arrive` (always full-screen). |
 | `bg` | color-preset | `{predefined:'',custom:'#0b0f1a'}` | compact color object | Background color (`kind: bg`). |
+
+### `mode: "arrive"` only (AE 1.6.20+)
+| key | type | default | value | what it does |
+|---|---|---|---|---|
+| `entrance_end` | slider | `100` | 10–100 (% of the frames) | Where the entrance stops. The frames after it are the sway, so 100 = no sway and no lean. |
+| `sway` | slider | `10` | 0–30 (seconds there and back) | The frames after the entrance, played slowly forth and back. `0` = still. |
+| `lean` | switch | `'no'` | `yes` `no` | The same frames follow the mouse a little. |
+| `rewind_to` | slider | `0` | 0–100 (% of the entrance) | How far scrolling plays the entrance back. `100` = not at all. |
+| `out_grow`, `out_x`, `out_y` | slider | `1`, `50`, `50` | 1–3 (times), 0–100, 0–100 (%) | Grows on the way out, from that point. |
+| `fade_from`, `fade_to` | slider | `0`, `0` | 0–100 (% of the pinned scroll) | Fades out between the two. Both `0` = no fade. |
+
+**Words that move with it:** the element's direct parent gets `--seq-play` (0–1, the entrance), `--seq-scroll` (0–1, the pinned scroll) and the class `is-seq-arrived`. Read them in Custom CSS with the finished state as the fallback: `var(--seq-play, 1)`, `var(--seq-scroll, 0)`; under reduced motion, without JavaScript and in the Live Editor they are not set. A link to `#replay` anywhere in that parent plays the entrance again (hidden under reduced motion). To lay words over the pictures, put the element and the words in one Flexbox of their own.
 
 ## Ready-to-use example (the atts object)
 ```json

@@ -60,6 +60,8 @@ const SC_OVERRIDE = {
   'explore-scene': EXT && join(EXT, 'animation-engine/shortcodes/explore-scene'),
   'product-builder': EXT && join(EXT, 'animation-engine/shortcodes/product-builder'),
   'hanging-badge': EXT && join(EXT, 'animation-engine/shortcodes/hanging-badge'),
+  'photo-prints': EXT && join(EXT, 'animation-engine/shortcodes/photo-prints'),
+  'scroll-counter': EXT && join(EXT, 'animation-engine/shortcodes/scroll-counter'),
   'scroll-line': EXT && join(EXT, 'animation-engine/shortcodes/scroll-line'),
   'shade-picker': EXT && join(EXT, 'animation-engine/shortcodes/shade-picker'),
   'strike-headline': EXT && join(EXT, 'animation-engine/shortcodes/strike-headline'),

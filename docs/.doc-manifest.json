@@ -246,8 +246,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/scrollytelling/includes/scrollytelling-settings.php"
       ],
-      "hash": "81ab0230e4b4cdb570e7db89e079b385",
-      "synced": "2026-12-17"
+      "hash": "3ea3dcd014a55270fadb41625f43ac45",
+      "synced": "2026-12-18"
     },
     "animation-engine/smooth-scroll.md": {
       "kind": "ae-module",
@@ -402,8 +402,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "7dd2f462de302fbc43caff8d26bfa441",
-      "synced": "2026-12-16"
+      "hash": "168e3b44f684314ef83d0452a7830eed",
+      "synced": "2026-12-18"
     },
     "extensions/asset-optimizer.md": {
       "kind": "extension",
@@ -1600,8 +1600,8 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/image-sequence/config.php",
         "{plugin}/framework/extensions/animation-engine/shortcodes/image-sequence/options.php"
       ],
-      "hash": "f8862698be0d50cc8ca847d42583e813",
-      "synced": "2026-12-16"
+      "hash": "681ec7b8ed79c6d1b3594a465d5b4826",
+      "synced": "2026-12-18"
     },
     "shortcodes/image-trail.md": {
       "kind": "shortcode",
@@ -2498,6 +2498,24 @@
       ],
       "hash": "699b7e742118e1ef0884d571e6c837a2",
       "synced": "2026-12-17"
+    },
+    "shortcodes/photo-prints.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/photo-prints/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/photo-prints/options.php"
+      ],
+      "hash": "5f4871be7899b011112cca7327631cc6",
+      "synced": "2026-12-18"
+    },
+    "shortcodes/scroll-counter.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/scroll-counter/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/scroll-counter/options.php"
+      ],
+      "hash": "8dfcb56c6477113ddfb854f93cd2b5c1",
+      "synced": "2026-12-18"
     }
   }
 }
