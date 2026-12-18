@@ -19,7 +19,7 @@ Two styles:
   (`.upw-story-scene.is-active`, persistent scenes skipped), a Scrollytelling step
   (`.upw-story-step.is-active`), a Carousel's active slide (Splide `.splide__slide.is-active`; a loop
   clone is read from its "3 of 5" `aria-label`), the active tab (`.nav-link.active`), the Horizontal
-  Scroll panel nearest the middle of the screen (`.upw-hs-panel`), or, with none of those, an even
+  Scroll panel nearest the middle of the screen (`.upw-hs-panel`; with Snap, the one it is gliding to), or, with none of those, an even
   split of the scroll through the section (one part per colour set). With fewer sets than chapters
   the sets repeat. **Scope** `page` recolours the page while the section is the active one (like
   `shift`); `section` recolours only the section itself, whatever the rest of the page does.

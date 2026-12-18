@@ -19,6 +19,8 @@ One `multi-picker` (picker id **`mode`**, off = `off`). 15 styles, **all sharing
 | `intensity` | slider | `0.5` | 0–1; JS maps it to the style's magnitude (scale / tilt / skew / parallax) |
 
 ## Notes
+- `panel_width: "100vw"` on a Flexbox runs edge to edge (AE 1.6.22+; earlier the Flexbox's side padding pushed the panels in). Give each panel its own side padding.
+- `snap` marks the panel it is gliding to with `.upw-hs-at`; Scroll Color Shift chapters follow that (AE 1.6.22+).
 - Build the Section with **2+ columns**, or a Flexbox with **2+ direct items**, as the panels. Flexbox items keep their width and gap; wrap and grid are laid out as one row. Give items a width (or set `panel`) or they may all fit and there is nothing to scroll.
 - Emits `class="upw-hscroll"` + `data-hs-style` / `data-hs-panel` / `data-hs-intensity` on the section wrapper.
 - Track-level styles (`standard`/`reverse`/`snap`/`wall`/`skew`/`drag`) run inside the core; the 9 per-panel styles add a small partial. Forces a wrapper when horizontal scroll is the section's only non-default setting.

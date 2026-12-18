@@ -57,7 +57,7 @@
         "{plugin}/framework/extensions/animation-engine/modules/horizontal-scroll/horizontal-scroll.php"
       ],
       "hash": "34cc1a3b6082e760e55788cca958f42d",
-      "synced": "2026-12-16"
+      "synced": "2026-12-18"
     },
     "animation-engine/hover.md": {
       "kind": "ae-module",
@@ -169,7 +169,7 @@
         "{plugin}/framework/extensions/animation-engine/modules/scroll-color-shift/scroll-color-shift.php"
       ],
       "hash": "596723bee61b08785a9c607998f6f468",
-      "synced": "2026-12-16"
+      "synced": "2026-12-18"
     },
     "animation-engine/scroll-core.md": {
       "kind": "ae-module",
@@ -402,7 +402,7 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "168e3b44f684314ef83d0452a7830eed",
+      "hash": "ddca020aa9dd903150394e5a13a56abb",
       "synced": "2026-12-18"
     },
     "extensions/asset-optimizer.md": {
@@ -2515,6 +2515,24 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/scroll-counter/options.php"
       ],
       "hash": "8dfcb56c6477113ddfb854f93cd2b5c1",
+      "synced": "2026-12-18"
+    },
+    "shortcodes/travelling-picture.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/travelling-picture/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/travelling-picture/options.php"
+      ],
+      "hash": "7f1f3e59a83e413849efb8accb611c2f",
+      "synced": "2026-12-18"
+    },
+    "shortcodes/loose-pieces.md": {
+      "kind": "shortcode",
+      "src": [
+        "{plugin}/framework/extensions/animation-engine/shortcodes/loose-pieces/config.php",
+        "{plugin}/framework/extensions/animation-engine/shortcodes/loose-pieces/options.php"
+      ],
+      "hash": "583b1e304beda33ac94c6747761b4e62",
       "synced": "2026-12-18"
     }
   }
