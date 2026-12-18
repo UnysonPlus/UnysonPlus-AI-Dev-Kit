@@ -76,7 +76,7 @@ Why a safelist at all: purging without one destroyed 111 of 120 hover rules, eve
 
 **Debugging:** `?fw_ao_nopurge=1` serves the full bundle for one request — the way to tell whether a rendering bug is the purge. Verify with `pw-screens/verify-purge-live.mjs`, which swaps the stylesheet INSIDE one page load; comparing two separate loads is invalid (a control with identical settings on both sides reported 1,950 phantom differences).
 
-**Tests:** `php tests/test-purger.php` — 69 assertions (2 keyframes cases fail and did before 1.1.97), no WordPress needed.
+**Tests:** `php tests/test-purger.php` — 85 assertions, no WordPress needed. A new token bucket must also go in `tokens_key()`, and a change in what is kept raises `RULES_VERSION`, or old trimmed files stay in use.
 
 ### Also purged: WordPress's INLINE core CSS
 
@@ -636,7 +636,9 @@ strategy. Opt out per handle with `fw:ext:asset-optimizer:js_no_defer_handles`.
 
 `FW_AO_Purger::prune_keyframes()` runs after `purge_block()`. Keeps a name if a surviving
 declaration references it, if it is in `$tokens` (classes/ids/tags — `fa-beat` stays when a
-`.fa-beat` element exists), or if the safelist matches. Drops the rest. Measured on a real page:
+`.fa-beat` element exists), if the page's own markup names it in an `animation` / `animation-name`
+value (a style attribute or `<style>` block; `$tokens['animations']`, since 1.2.17), or if the safelist
+matches. Drops the rest. Measured on a real page:
 16 of 40 blocks, 1.9 KB. Off switch: `fw:ext:asset-optimizer:prune_keyframes`.
 
 Two traps that cost a test cycle each: the early-exit needle must be `keyframes`, not `@keyframes`,
