@@ -3,6 +3,8 @@
 
 Small turning things from one sheet (beans, petals, crisps): a wall of them bursts outwards when the page opens, then a few drift behind the content (small, sharp) and in front of it (large, blurred) and fade near words. Needs Animation Engine 1.6.22+. One per page.
 
+**A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/loose-pieces/`). On a site without it, install it first: `describe_element` says so. Sites that used it before Animation Engine 1.6.24 keep it.
+
 ## Build rules
 - Place it anywhere in the page; it takes no room.
 - **Sections must have no background colour of their own**, or the pieces behind the content are hidden. Colour the page, and change it with `scroll_color_shift` (scope `page`).

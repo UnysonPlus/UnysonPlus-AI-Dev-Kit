@@ -386,8 +386,8 @@
       "src": [
         "{plugin}/framework/extensions/ai-assistant/manifest.php"
       ],
-      "hash": "8b5156d82adedd1db25b919eeef8fa7e",
-      "synced": "2026-12-18"
+      "hash": "5811f28103e76df0f142acb9e02fae2d",
+      "synced": "2026-12-19"
     },
     "extensions/animated-icons.md": {
       "kind": "extension",
@@ -402,8 +402,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/manifest.php"
       ],
-      "hash": "ddca020aa9dd903150394e5a13a56abb",
-      "synced": "2026-12-18"
+      "hash": "b12aea013c17b823348dd4e7d080b1f1",
+      "synced": "2026-12-19"
     },
     "extensions/asset-optimizer.md": {
       "kind": "extension",
@@ -623,8 +623,8 @@
         "{plugin}/framework/extensions/shortcodes/manifest.php",
         "{plugin}/framework/extensions/shortcodes/settings-options.php"
       ],
-      "hash": "c2b828cbb85646673b3f7384ed138b61",
-      "synced": "2026-12-18"
+      "hash": "9d8b95650ca3131f819a428584de4791",
+      "synced": "2026-12-19"
     },
     "extensions/sidebars.md": {
       "kind": "extension",
@@ -666,8 +666,8 @@
       "src": [
         "{plugin}/framework/extensions/template-library/manifest.php"
       ],
-      "hash": "8b443bdad83b2db6e2af072703d5a075",
-      "synced": "2026-12-18"
+      "hash": "dad7242452485adfe6ab010db8c3635b",
+      "synced": "2026-12-19"
     },
     "extensions/theme-builder.md": {
       "kind": "extension",
@@ -1623,17 +1623,21 @@
     },
     "shortcodes/instagram.md": {
       "kind": "shortcode",
-      "src": [],
-      "hash": null,
-      "synced": "2026-12-13",
-      "note": "UNRESOLVED — no source found"
+      "src": [
+        "D:/Web Dev/Github Repository/UnysonPlus-Library/shortcodes/instagram/config.php",
+        "D:/Web Dev/Github Repository/UnysonPlus-Library/shortcodes/instagram/options.php"
+      ],
+      "hash": "63b2c59533804d0b43db00a8f951e0ad",
+      "synced": "2026-12-19"
     },
     "shortcodes/loan-calculator.md": {
       "kind": "shortcode",
-      "src": [],
-      "hash": null,
-      "synced": "2026-12-13",
-      "note": "UNRESOLVED — no source found"
+      "src": [
+        "D:/Web Dev/Github Repository/UnysonPlus-Library/shortcodes/loan-calculator/config.php",
+        "D:/Web Dev/Github Repository/UnysonPlus-Library/shortcodes/loan-calculator/options.php"
+      ],
+      "hash": "76d0bcc93c4594b46638f4f15799df23",
+      "synced": "2026-12-19"
     },
     "shortcodes/logo-grid.md": {
       "kind": "shortcode",
@@ -2555,6 +2559,15 @@
       "hash": null,
       "synced": "2026-12-18",
       "note": "UNRESOLVED — no source found"
+    },
+    "shortcodes/load-up-scene.md": {
+      "kind": "shortcode",
+      "src": [
+        "D:/Web Dev/Github Repository/UnysonPlus-Library/shortcodes/load-up-scene/config.php",
+        "D:/Web Dev/Github Repository/UnysonPlus-Library/shortcodes/load-up-scene/options.php"
+      ],
+      "hash": "020b5a3cacf5675ad21dc93d9ed6d47d",
+      "synced": "2026-12-19"
     }
   }
 }

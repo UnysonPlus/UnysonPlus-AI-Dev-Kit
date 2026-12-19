@@ -3,6 +3,8 @@
 
 A dense passage fills a pinned screen; on scroll a pen line strikes it out word by word, the struck words fade, and the kept words move together and grow into a real heading. Driven by scroll position, so scrolling back undoes it. For highlighting words of a passage that stays, use the Scroll Text Highlight module; for phrases that fly in and out, `text_scroll_choreography`. Needs Animation Engine 1.6.14+.
 
+**A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/strike-headline/`). On a site without it, install it first: `describe_element` says so. Sites that used it before Animation Engine 1.6.24 keep it.
+
 ## Content rules
 - Mark the kept words in the passage: `[[Before]]`. In reading order they ARE the heading. Keep their punctuation inside the brackets (`[[sign,]]`), and capitalise the first. 3–7 kept words, spread through the passage; 60–120 words in all.
 - `lines` / `lines_phone`: the heading typed with a newline at each break. Only the number of words per line is used. On phones break into 3–4 short lines. Without them the heading wraps by itself.

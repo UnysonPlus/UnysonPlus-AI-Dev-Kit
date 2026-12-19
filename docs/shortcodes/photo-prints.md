@@ -3,6 +3,8 @@
 
 Photos as paper prints scattered over a table, names in two columns beside them (below on phones). Hover / focus lifts one and fades the rest; a click centres it and turns it over (note, two lines, link). Optional pinned opening: the first photo fills the screen and shrinks into its print while the others fly in. Needs Animation Engine 1.6.20+.
 
+**A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/photo-prints/`). On a site without it, install it first: `describe_element` says so. Sites that used it before Animation Engine 1.6.24 keep it.
+
 ## Build rules
 - Give it a section of its own. With `opening: "yes"` it breaks out to the full window width (also inside a Flexbox that stacks on phones) and takes the section's top and bottom padding away; with `"no"` it stays inside its container, so put it in a full-width section.
 - First print = the opening photo: wide (ratio about 1.33 to 1.5), about 2000 px, calm where the words go (`head_side`, `head_w`, `head_top`).

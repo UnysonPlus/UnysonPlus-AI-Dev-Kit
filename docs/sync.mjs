@@ -40,6 +40,8 @@ const pluginVer = () => { try { return (/Version:\s*([\d.]+)/.exec(readFileSync(
 
 // ---- doc → source file(s) resolver ----
 const SC = PLUGIN && join(PLUGIN, 'framework/extensions/shortcodes/shortcodes');
+// Shortcodes Library elements (downloads): their source is the UnysonPlus-Library repo, not the plugin.
+const LIB = pick([process.env.KIT_SRC_LIBRARY, join(KIT, '..', 'Github Repository', 'UnysonPlus-Library', 'shortcodes'), join(KIT, '..', 'UnysonPlus-Library', 'shortcodes')]);
 const OT = PLUGIN && join(PLUGIN, 'framework/includes/option-types');
 const MOD = PLUGIN && join(PLUGIN, 'framework/extensions/animation-engine/modules');
 const EXT = PLUGIN && join(PLUGIN, 'framework/extensions');
@@ -57,16 +59,19 @@ const SC_OVERRIDE = {
   'svg-morph': EXT && join(EXT, 'animation-engine/shortcodes/svg-morph'),
   'particle-effects': EXT && join(EXT, 'animation-engine/shortcodes/particle-effects'),
   'image-trail': EXT && join(EXT, 'animation-engine/shortcodes/image-trail'),
-  'explore-scene': EXT && join(EXT, 'animation-engine/shortcodes/explore-scene'),
-  'product-builder': EXT && join(EXT, 'animation-engine/shortcodes/product-builder'),
-  'hanging-badge': EXT && join(EXT, 'animation-engine/shortcodes/hanging-badge'),
-  'photo-prints': EXT && join(EXT, 'animation-engine/shortcodes/photo-prints'),
-  'scroll-counter': EXT && join(EXT, 'animation-engine/shortcodes/scroll-counter'),
-  'travelling-picture': EXT && join(EXT, 'animation-engine/shortcodes/travelling-picture'),
-  'loose-pieces': EXT && join(EXT, 'animation-engine/shortcodes/loose-pieces'),
+  'explore-scene': LIB && join(LIB, 'explore-scene'),
+  'product-builder': LIB && join(LIB, 'product-builder'),
+  'hanging-badge': LIB && join(LIB, 'hanging-badge'),
+  'photo-prints': LIB && join(LIB, 'photo-prints'),
+  'scroll-counter': LIB && join(LIB, 'scroll-counter'),
+  'travelling-picture': LIB && join(LIB, 'travelling-picture'),
+  'loose-pieces': LIB && join(LIB, 'loose-pieces'),
   'scroll-line': EXT && join(EXT, 'animation-engine/shortcodes/scroll-line'),
-  'shade-picker': EXT && join(EXT, 'animation-engine/shortcodes/shade-picker'),
-  'strike-headline': EXT && join(EXT, 'animation-engine/shortcodes/strike-headline'),
+  'shade-picker': LIB && join(LIB, 'shade-picker'),
+  'strike-headline': LIB && join(LIB, 'strike-headline'),
+  'load-up-scene': LIB && join(LIB, 'load-up-scene'),
+  'loan-calculator': LIB && join(LIB, 'loan-calculator'),
+  instagram: LIB && join(LIB, 'instagram'),
   'hover-image-list': EXT && join(EXT, 'animation-engine/shortcodes/hover-image-list'),
   'studio-scene': EXT && join(EXT, 'animation-engine/shortcodes/studio-scene'),
   'webgl-object': EXT && join(EXT, 'animation-engine/shortcodes/webgl-object'),

@@ -3,6 +3,8 @@
 
 One product photo shown in **every colour it comes in** (nail polish, lipstick, paint, a sofa, a car, trainers). The product, and optionally the backdrop, is recoloured **in the photo itself** on a WebGL canvas laid over the real `<img>`: folds, shadows and shine stay, and the new colour spreads from the spot that was picked. An optional second photo (close-up, in use) is reached by a button, with a cross-fade or a packed clip. Not for products whose *shape* changes between options: use separate photos for those, or `product_builder`. Needs Animation Engine 1.5.97+.
 
+**A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/shade-picker/`). On a site without it, install it first: `describe_element` says so. Sites that used it before Animation Engine 1.6.24 keep it.
+
 ## Make the pictures first
 - **Photo:** the product in one clear, even colour. A mid-tone (red, blue, green, mid-grey) has the most range; pure black and pure white have the least. 2000–2560 px wide for the full-screen layout. When shades have a `bg`, shoot on a plain, light, neutral backdrop: a strong red or orange one turns blocky when it is recoloured pale.
 - **What to recolour (`mask`)**, same framing and size as the photo, one of:

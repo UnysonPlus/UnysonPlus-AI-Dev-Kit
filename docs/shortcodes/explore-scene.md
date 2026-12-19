@@ -3,6 +3,8 @@
 
 A room or place modelled in Blender that visitors move through: the camera flies between the model's **named cameras** (stops), named objects are **clickable** (look from here, fly to a stop, card, link, event), and a **video plays on a named surface**. Lighting baked by the kit (`blender glb --bake`) is drawn unlit, so a rich room runs on a phone. **Requires the `animation-engine` extension (1.5.88+).** Leaf node: `{ type:'simple', shortcode:'explore_scene', _items:[], atts:{…} }` — plus the shared wrapper blocks documented in `README.md`.
 
+**A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/explore-scene/`). On a site without it, install it first: `describe_element` says so. Sites that used it before Animation Engine 1.6.24 keep it.
+
 ## Make the file first
 `studio-cli blender glb <script.py|.blend> --bake --no-bake "Screen"` (MCP `blender_glb` with `bake: true`): one Cycles bake of every light into one 2048 px picture over all solid objects, cameras and names kept, Draco + WebP. `--bake-size 1024` for the phone file. In the script: **one camera per stop, named for the place**; **every clickable thing its own object**, named so one wildcard covers a set (`Seat-A1` … → `Seat-*`); a video surface needs UVs left→right, bottom→top; keep the lights (the bake uses, then removes them). Look at the preview (each camera as the page draws it). Guide: [`../blender.md`](../blender.md).
 

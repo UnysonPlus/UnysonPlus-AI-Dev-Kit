@@ -3,6 +3,8 @@
 
 A number or a clock that counts as the visitor scrolls, in step with an Image Sequence, a Scrollytelling Stage, its section or the page: "12 of 57 facets" while a stone is cut, the time of day while a story moves through a day. Needs Animation Engine 1.6.20+. Leaf node: `{ type:'simple', shortcode:'scroll_counter', _items:[], atts:{…} }` plus the shared Advanced tab (`css_id`, `css_class`, `custom_css`, `element_position`).
 
+**A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/scroll-counter/`). On a site without it, install it first: `describe_element` says so. Sites that used it before Animation Engine 1.6.24 keep it.
+
 ## Build rules
 - Put it in the same section as what it follows. `sequence` uses the nearest Image Sequence that shares an ancestor with it (normally the one in its section) and counts with the picture actually shown, smoothing included; `story` needs it inside a Scrollytelling Stage (put it in a scene that stays on screen).
 - Placing it over the pictures is the page's job (Custom CSS: `position: absolute` / `sticky` in the section). It sits where it is placed; nothing moves it.

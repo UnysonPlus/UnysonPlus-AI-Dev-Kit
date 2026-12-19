@@ -3,6 +3,8 @@
 
 One see-through picture sequence fixed on screen down the whole page: between stops tied to sections it moves, grows and plays its film with the scroll. Optional entrance and steam. Needs Animation Engine 1.6.22+. One per page. For a film inside one section use `image_sequence`.
 
+**A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/travelling-picture/`). On a site without it, install it first: `describe_element` says so. Sites that used it before Animation Engine 1.6.24 keep it.
+
 ## Build rules
 - Place it anywhere in the page; it takes no room and its layer moves into the page's content. Give every section it reacts to a `css_id`.
 - Stops go in page order. Between two stops the film runs evenly and the place and size ease. Same `x y size` on two stops = it waits there while the film plays.

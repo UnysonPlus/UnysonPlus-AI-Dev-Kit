@@ -56,6 +56,7 @@ Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-temp
 - **Tokens** stand in for whatever differs per site: `{{upk:media:photo.jpg}}`, `{{upk:att:photo.jpg}}` (its id),
   `{{upk:page:about}}`, `{{upk:home}}`, `{{upk:form:x}}`, `{{upk:snippet:x}}`, `{{upk:menu:x}}`. A digit (`{{upk1:…}}`) =
   the slashes around it were JSON-escaped. Writing a package by hand: use the same tokens.
+- **Elements that are downloads (1.1.16+):** `inspect()` reads every part of the package for tags the site lacks (`missing_elements()`, so older packages work) and returns `elements`; the import step `elements` installs them before any page is added, and only warns when one fails. The exporter notes the extension such an element needs in `requires.extensions`.
 - **Import only adds.** Pages / posts / forms / snippets / menus / photos are new posts (meta `_fw_starter_site` = import
   id); only Theme Settings are replaced, key by key, and only when `look` / `header` is chosen. `fresh` also publishes,
   sets the front page, menu places and Theme Builder layouts.

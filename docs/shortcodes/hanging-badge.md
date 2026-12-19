@@ -3,6 +3,8 @@
 
 `hanging_badge`: a two-sided pass on a printed strap; drops in, swings on scroll, can be pulled and thrown, turns over (tap, button, throw, optionally by scroll). `hanging_passes`: a printed strap across the page with small cards clipped to it, each a pendulum. Needs Animation Engine 1.6.17+.
 
+**A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/hanging-badge/`). On a site without it, install it first: `describe_element` says so. Sites that used it before Animation Engine 1.6.24 keep it.
+
 ## Build rules
 - Badge: one per page, in the empty half of the opening. Leave `height` at `0` so it fills its box; the box must be full width (in a column-direction flexbox, `align-self: start` shrinks it to nothing).
 - Badge beside scrolling text: column `position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column`, two 100svh screens of text beside it, `scroll_turn: "yes"`.
