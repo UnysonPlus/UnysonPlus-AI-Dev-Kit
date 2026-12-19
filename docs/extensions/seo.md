@@ -223,6 +223,11 @@ in 2023, Bing followed — discovery is via robots.txt and Search Console) and
 `<priority>` / `<changefreq>` (ignored by Google for years; emitting them invites
 tuning that cannot have an effect).
 
+The built-in providers are registered by `fw_seo_register_builtin_sitemap_providers()`
+(`includes/sitemap-providers.php`), which `FW_SEO_Sitemap::boot()` calls at request time. Keep it there: files in an
+extension's `includes/` load before `init`, so registering at file scope only ever saw WordPress's own post types and
+taxonomies, and custom ones got no sitemap.
+
 Rewrite rules flush once, gated on `FW_SEO_Sitemap::REWRITE_VERSION` stored in the
 `fw_seo_rewrite_version` option — bump the constant if the rules change.
 

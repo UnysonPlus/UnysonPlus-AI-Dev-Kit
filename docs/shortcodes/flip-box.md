@@ -25,7 +25,7 @@ A two-sided 3D card that flips on hover or click. Front: icon + title + text (or
 | `design_settings` | multi-picker (popover) | `{skin:'solid'}` | `{skin:'solid'\|'elevated'\|'minimal'\|'outline'\|'gradient'\|'glass'\|'dark'\|'neumorph'}` | The look of the two faces. Legacy scalar `design` is read as a fallback. |
 | `flip_direction` | popover image-picker | `'left'` | `left` `right` `up` `down` `diagonal` (3D flips) `fade` `zoom` `slide-up` `slide-down` `slide-left` `slide-right` (2D reveals) | How the back is revealed. |
 | `trigger` | select | `'hover'` | `hover` `click` `both` | What flips the card. Click is best for touch. |
-| `parallax_depth` | switch | `'no'` | `'yes'` \| `'no'` | Floats content forward in 3D (layered depth). |
+| `parallax_depth` | switch | `'no'` | `'yes'` \| `'no'` | Floats content forward in 3D (layered depth). Called `parallax` before shortcodes 1.16.72 (still read); that key now belongs only to the Animation Engine's own effect. |
 | `flip_speed` | slider | `600` | int 150–1500 (step 50) | Flip / reveal duration (ms). |
 | `flip_easing` | select | `'smooth'` | `smooth` `ease` `ease-in-out` `spring` `linear` | Flip easing. |
 | `height` | slider | `300` | int 160–560 (step 10) | Card height (px). |

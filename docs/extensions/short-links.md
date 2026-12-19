@@ -69,7 +69,7 @@ Branded short URLs on the site's own domain (`yoursite.com/deal` → any URL) wi
   - The links list is a WP_List_Table: All / Enabled / Disabled / Trash views, search, sort, a copy button.
   - Row actions: Edit & stats / Test / Duplicate / Reset clicks / Trash, plus Restore / Delete permanently in the Trash view.
   - Bulk actions: enable, disable, nofollow on/off, tracking on/off, reset, trash, restore, delete.
-  - The add/edit form generates slugs and checks availability live (REST). If the title is left empty it is fetched from the destination page's `<title>`.
+  - The add/edit form generates slugs and checks availability live (REST). The Destination URL is a text box that grows to show the whole address (since 1.0.4). If the title is left empty it is fetched from the destination page's `<title>`.
   - Per-link stats: totals, then top referrers / countries / devices / browsers, then a paginated click log.
   - Quick Add: an admin-bar "+ New → Short Link" item and a dashboard widget.
 - **Settings** (`settings-options.php`, defaults mirrored in `FW_Short_Links_Service::settings()`):

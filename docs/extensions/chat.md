@@ -3,7 +3,7 @@
 
 A floating chat / contact button rendered site-wide, plus (1.0.6) an on-site **live chat** with an inbox in
 wp-admin. **Active by default:** no (not in the core-only plugin zip — download + activate it under
-Unyson+ → Extensions). Version: 1.0.10.
+Unyson+ → Extensions). Version: 1.0.12.
 
 Public docs: https://docs.unysonplus.com/extensions/chat
 
@@ -93,5 +93,8 @@ Public docs: https://docs.unysonplus.com/extensions/chat
   ≤ 5 new conversations/hour (transients `fw_chat_rl_*`), 2,000 characters, plain text.
 - **System messages** ("Left an email address…") are shown in the inbox only, never to the visitor.
 - A reply is **emailed to the visitor** only when they left an email and have not polled for 60 s.
+- **Cloudflare Email Obfuscation is kept off the widget (1.0.12):** `render()` wraps the button and window in
+  `<!--email_off-->` … `<!--/email_off-->`. The email channel's address is already scrambled (`antispambot()`); without the
+  markers Cloudflare scrambled it again and added its decoder script to every page's `<head>`, blocking the first paint.
 - Visitor requests send no cookies (`credentials: 'omit'`), so cached pages are fine and nothing depends on
   a nonce.

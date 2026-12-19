@@ -63,7 +63,7 @@ keep their values.
 | `direction` | responsive image-picker | `{base:'row',…}` | `row` `column` | Main axis (flex). Row = side-by-side; Column = stacked. |
 | `gap` | responsive short-select | `{base:'',…}` | gap scale slug \| `''` | Spacing between children (site gap presets, not `--bs-gutter`). **Applies to flex AND grid.** |
 | `row_gap` / `col_gap` | responsive short-select | `{base:'',…}` | gap scale slug | Per-axis gap overrides. |
-| `gap_custom` | responsive unit-input | `{base:{value:'',unit:'px'},…}` | units `px rem em % vw` | **Custom Gap** — an exact length the spacing scale lacks; overrides `gap` (the per-axis `row_gap`/`col_gap` presets still win on their axis). Scoped rule on the box's `fx-*` class. |
+| `gap_custom` | responsive unit-input | `{base:{value:'',unit:'px'},…}` | units `px rem em % vw` | **Custom Gap** — an exact length the spacing scale lacks; overrides `gap` (the per-axis `row_gap`/`col_gap` presets still win on their axis). Since shortcodes 1.16.74 `row_gap`, `col_gap` and `gap_custom` also apply beside a `gap` preset, and a column gap sets `--fw-parent-gap` on the children, so their fraction widths still add up to one row. Scoped rule on the box's `fx-*` class. |
 | `justify_content` | responsive image-picker | `{base:'',…}` | `''` `start` `center` `end` `between` `around` `evenly` | Distribution on the main axis (flex/grid). |
 | `align_items` | responsive image-picker | `{base:'',…}` | `''` `start` `center` `end` `stretch` `baseline` | Cross-axis alignment (flex/grid). |
 | `wrap` | responsive switch | `{base:'yes',…}` | `yes` \| `no` | Allow children to wrap (flex rows only). |

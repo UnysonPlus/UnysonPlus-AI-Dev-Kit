@@ -386,8 +386,8 @@
       "src": [
         "{plugin}/framework/extensions/ai-assistant/manifest.php"
       ],
-      "hash": "2722ccdcf1954f13d7159ba61c3884fa",
-      "synced": "2026-12-13"
+      "hash": "8b5156d82adedd1db25b919eeef8fa7e",
+      "synced": "2026-12-18"
     },
     "extensions/animated-icons.md": {
       "kind": "extension",
@@ -411,8 +411,8 @@
         "{plugin}/framework/extensions/asset-optimizer/manifest.php",
         "{plugin}/framework/extensions/asset-optimizer/settings-options.php"
       ],
-      "hash": "3db2633de932995e536393427d3591be",
-      "synced": "2026-12-17"
+      "hash": "1fdbe45b31ba5df991738cdf592e16f3",
+      "synced": "2026-12-18"
     },
     "extensions/blog.md": {
       "kind": "extension",
@@ -454,8 +454,8 @@
         "{plugin}/framework/extensions/chat/manifest.php",
         "{plugin}/framework/extensions/chat/settings-options.php"
       ],
-      "hash": "25837aba9f693738a12b78fe1c46dc4c",
-      "synced": "2026-12-13"
+      "hash": "b4012208d2cc32a330fb1e7984994db0",
+      "synced": "2026-12-18"
     },
     "extensions/crm.md": {
       "kind": "extension",
@@ -516,8 +516,8 @@
       "src": [
         "{plugin}/framework/extensions/live-editor/manifest.php"
       ],
-      "hash": "cf9fc747df65250fe4c270f077870d98",
-      "synced": "2026-12-13"
+      "hash": "c66509a967f618afde77db78b66c1216",
+      "synced": "2026-12-18"
     },
     "extensions/mailer.md": {
       "kind": "extension",
@@ -597,8 +597,8 @@
         "{plugin}/framework/extensions/seo/manifest.php",
         "{plugin}/framework/extensions/seo/settings-options.php"
       ],
-      "hash": "c22595a1b289a47229ac6bd6d45e42a9",
-      "synced": "2026-12-14"
+      "hash": "629c4d418a4d506ef69360f99f8f73df",
+      "synced": "2026-12-18"
     },
     "extensions/shop.md": {
       "kind": "extension",
@@ -614,8 +614,8 @@
         "{plugin}/framework/extensions/short-links/manifest.php",
         "{plugin}/framework/extensions/short-links/settings-options.php"
       ],
-      "hash": "852bb0c710e038cfa905dccd62cf1122",
-      "synced": "2026-12-13"
+      "hash": "300de1082b1cd1bc5846132c1a00d9cc",
+      "synced": "2026-12-18"
     },
     "extensions/shortcodes.md": {
       "kind": "extension",
@@ -623,8 +623,8 @@
         "{plugin}/framework/extensions/shortcodes/manifest.php",
         "{plugin}/framework/extensions/shortcodes/settings-options.php"
       ],
-      "hash": "85b9fb965fec4088aba6c51e2dd5d755",
-      "synced": "2026-12-13"
+      "hash": "c2b828cbb85646673b3f7384ed138b61",
+      "synced": "2026-12-18"
     },
     "extensions/sidebars.md": {
       "kind": "extension",
@@ -658,16 +658,16 @@
       "src": [
         "{plugin}/framework/extensions/snippets/manifest.php"
       ],
-      "hash": "b87038f542c96960f375dd1fb1328b46",
-      "synced": "2026-12-13"
+      "hash": "1f106c498a42a6824a5619b631113b41",
+      "synced": "2026-12-18"
     },
     "extensions/template-library.md": {
       "kind": "extension",
       "src": [
         "{plugin}/framework/extensions/template-library/manifest.php"
       ],
-      "hash": "7d1e8576a7ac9f16605d7b5e3978fa91",
-      "synced": "2026-12-14"
+      "hash": "8b443bdad83b2db6e2af072703d5a075",
+      "synced": "2026-12-18"
     },
     "extensions/theme-builder.md": {
       "kind": "extension",
@@ -1510,8 +1510,8 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/gallery-3d/config.php",
         "{plugin}/framework/extensions/animation-engine/shortcodes/gallery-3d/options.php"
       ],
-      "hash": "acda446e2655962c3a64212b378eb5b0",
-      "synced": "2026-12-14"
+      "hash": "7aba2d3ab31603a98a4a368d7d9b146a",
+      "synced": "2026-12-18"
     },
     "shortcodes/gallery.md": {
       "kind": "shortcode",
@@ -2379,8 +2379,8 @@
         "{plugin}/framework/extensions/shortcodes/includes/theme-settings/miscellaneous-reset.php",
         "{plugin}/framework/extensions/shortcodes/includes/theme-settings/miscellaneous-scripts.php"
       ],
-      "hash": "5a3895a1e1a897f32e4c75f46716a4d2",
-      "synced": "2026-12-13"
+      "hash": "7f122d1e215df0d839a84ba3c3340721",
+      "synced": "2026-12-18"
     },
     "theme-settings/pages.md": {
       "kind": "theme-settings",
@@ -2534,6 +2534,27 @@
       ],
       "hash": "583b1e304beda33ac94c6747761b4e62",
       "synced": "2026-12-18"
+    },
+    "cinematic-3d.md": {
+      "kind": "unknown",
+      "src": [],
+      "hash": null,
+      "synced": "2026-12-18",
+      "note": "UNRESOLVED — no source found"
+    },
+    "extensions/builder-sync.md": {
+      "kind": "extension",
+      "src": [],
+      "hash": null,
+      "synced": "2026-12-18",
+      "note": "UNRESOLVED — no source found"
+    },
+    "logo.md": {
+      "kind": "unknown",
+      "src": [],
+      "hash": null,
+      "synced": "2026-12-18",
+      "note": "UNRESOLVED — no source found"
     }
   }
 }
