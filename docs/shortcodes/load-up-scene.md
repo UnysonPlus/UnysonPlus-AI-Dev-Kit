@@ -15,6 +15,7 @@ A 3D driveway as the page's backdrop: visitors click or throw things into a trai
 - `{total}`, `{things}`, `{last thing}`, `{load}` anywhere in the page's text become live values.
 - Links to `#load-all` / `#load-none` take everything / put it all back.
 - CSS classes `upw-when-picked` / `upw-when-empty` show an element only after / before the first pick.
+- Page builder previews and Live Editor (1.0.1+): tokens display as their first-view words (`data-loadup-word` spans, on screen only; saved text keeps the braces). Live Editor only: `upw-when-picked` items are faint, and the fallback buttons are hidden.
 
 ## Atts
 | key | type | default | value shape / choices | what it does |
