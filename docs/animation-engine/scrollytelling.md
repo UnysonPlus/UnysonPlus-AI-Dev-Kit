@@ -127,3 +127,11 @@ Directional styles prepend `"direction": "auto"`.
 - Pure CSS sticky + IntersectionObserver (+ one rAF loop for stage/scrub); honours "reduce motion"
   (panel: media shows statically above each step; stage: scenes flow as a normal stack) and loads
   only on pages that use it.
+
+## The Stage is set up before the first paint (1.6.25)
+
+`includes/scrollytelling-render.php` appends an inline script (`static/js/stage-early.min.js`, about 2.8 KB) right after every Stage host, through the `do_shortcode_tag` filter. It does the layout part of `setupStage()` at once: builds the `.upw-story-stage` wrapper for a Flexbox host, adds `upw-story--stage`, the scene classes and `is-active` on the first beat, and sets the variables and the host height. `rowOf()` in the core reuses a wrapper that is already there. Reason: re-parenting the scenes after the first paint gave the first scene's headline or picture a second, later Largest Contentful Paint.
+
+- Keep `stage-early.js` in step with the core when the item test (`DECOR`), the persist test or the reduced-motion / phone conditions change.
+- It does not run in wp-admin, AJAX, REST or feeds. Filter `upw_scrollytelling_early_stage` (bool) turns it off.
+- Do not move a Stage's scenes with a script of your own after load: the same late paint comes back.
