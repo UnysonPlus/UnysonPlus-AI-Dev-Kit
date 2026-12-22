@@ -386,8 +386,8 @@
       "src": [
         "{plugin}/framework/extensions/ai-assistant/manifest.php"
       ],
-      "hash": "5811f28103e76df0f142acb9e02fae2d",
-      "synced": "2026-12-19"
+      "hash": "9aee6d348c8704e6cc40bd23d8df1ab2",
+      "synced": "2026-12-21"
     },
     "extensions/animated-icons.md": {
       "kind": "extension",
