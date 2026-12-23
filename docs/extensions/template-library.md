@@ -79,6 +79,18 @@ Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-temp
   array that stay home; `extension` goes into `requires.extensions` (so the screen offers to turn it on). Only records
   something exported points at are exported. A form built on a page stores its fields as JSON text (`atts.form.json`):
   the exporter decodes it when it names one of those settings. `FW_Template_Library_Package::record_types()` lists them.
+- **Data parts (1.1.18+):** an extension's own data that is not one post per id (a whole shop) travels in `data.json` as
+  `{ "<part>": <data> }`, registered with the filter `fw_starter_site_parts`: `$parts['shop'] = [ 'extension' => 'shop',
+  'label' => …, 'export' => callable( $ctx ), 'import' => callable( $data, $ctx ), 'describe' => callable( $data ),
+  'terms' => [ '<shortcode>' => [ '<att>' => '<taxonomy>' ] ] ]`. Export runs only when pages are exported; `$ctx['page']( $id )`
+  gives a page's key (or ''), `$ctx['need']( $slug )` adds an extension to `requires.extensions`; media URLs in the data
+  are bundled and tokenised like the pages'. `terms` turns those element attributes' term ids into
+  `{{upk:term:<taxonomy>.<slug>}}` tokens (resolved by slug on import; a slug not on the site → `''`). Import is step
+  `data` (after `create`, before `content`); it gets the resolved data and `$ctx['page_id']( $key )`, `$ctx['status']`,
+  and returns `[ 'posts' => ids, 'terms' => ids, 'options' => [ name => value before ], 'warnings' => [] ]`; undo deletes
+  the posts and terms and restores each option only if it still holds what the import left. A part whose extension is
+  off (or unregistered) is skipped with a note. `FW_Template_Library_Package::data_parts()` lists them. The one part so
+  far is the Shop's (`FW_Shop_Starter_Site`, see `shop.md`).
 - **Hooks:** filter `fw_starter_site_post_types` (post types exported as sample posts; default `post`, `fw-portfolio`);
   action `fw_starter_site_imported` ( $record ).
 - **Adding an option that stores an id** (a page, form, menu, snippet) on an element? Teach `clean()` / `element()` in the

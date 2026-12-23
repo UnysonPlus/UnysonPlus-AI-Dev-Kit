@@ -118,6 +118,15 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   `{ format: 'unysonplus-shop', version, settings, categories, products }`; `csv_rows()` (one row per variant;
   columns `COLUMNS`); `from_csv( $rows )`; `import( $package, $dry )` → `{ created, updated, variants, categories,
   settings, errors[] }`. A product is recognised by its handle (slug), so an import is safe to run twice.
+- **Starter Sites** (1.0.5, `FW_Shop_Starter_Site`): the `shop` part of `fw_starter_site_parts` (see
+  `template-library.md`). Export = the Shop file minus `order_email` / `enquiry_email` / `low_stock_email`, with the
+  Cart / Checkout ids as page keys, each product's `order` = its place in the shop sort (copies are all new, so "newest
+  first" would reverse them), `selling` (→ needs `payments`) and the delivery zones; only when the site has products.
+  Import renames a product whose handle is taken here (`-2`, `-3`…; add-on stock links follow), because `import()`
+  would update it and a Starter Site only adds; keeps the site's own settings when it already has products; saves zones
+  only when there are none; `start_selling()` when the template sold (with a "set up Payments" warning). The
+  `shop_products` element's `categories` travel as `{{upk:term:fw_product_cat.<slug>}}`. Undo removes the new products
+  and categories and restores `fw_ext_shop` / `fw_ext_shop_shipping`.
 - **Admin:** menu **Shop** (`fw-shop`): Products, Categories, Tags, **Stock** (`fw-shop-stock`; type `+5`, `-2`
   or a count, with a reason; a history per variant), **Enquiries** (`fw-shop-enquiries`), **Import / Export**
   (`fw-shop-import-export`), **Settings** (`fw-shop-settings`; the selling switch), and once selling **Orders**

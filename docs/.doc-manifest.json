@@ -605,7 +605,7 @@
       "src": [
         "{plugin}/framework/extensions/shop/manifest.php"
       ],
-      "hash": "ad43a4335a8285cb81de960327ca4a86",
+      "hash": "d2e5128ba5e1856e446ce1db042174cb",
       "synced": "2026-12-23"
     },
     "extensions/short-links.md": {
@@ -666,8 +666,8 @@
       "src": [
         "{plugin}/framework/extensions/template-library/manifest.php"
       ],
-      "hash": "dad7242452485adfe6ab010db8c3635b",
-      "synced": "2026-12-19"
+      "hash": "9bbb7d08872408839e85cf4d2a9663ef",
+      "synced": "2026-12-23"
     },
     "extensions/theme-builder.md": {
       "kind": "extension",
