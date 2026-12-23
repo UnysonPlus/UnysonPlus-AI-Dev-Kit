@@ -45,7 +45,7 @@ Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-temp
 | `ai-abilities.php` | `starter_site_export`, `starter_site_import` (url → look → job + confirm), `starter_site_undo` |
 
 - **Package = data only.** `manifest.json` (`_unysonplus_package: 1`, `format`, title, version, `requires.extensions`) +
-  `pages / posts / look / theme-builder / menus / forms / snippets / media .json` (any may be missing) + a flat `media/`.
+  `pages / posts / look / theme-builder / menus / forms / snippets / records / media .json` (any may be missing) + a flat `media/`.
   Any other entry (a .php, a sub-folder, `..`) refuses the whole file. Read entry by entry, never unpacked.
 - **Frame zips travel (1.1.15+):** the Image Sequence's `frames_source/zip/file` and `phone_frames` go into `media/` as
   they are, when `FW_Template_Library_Package::frames_error()` finds only pictures inside (webp / jpg / png / avif, by name and
@@ -54,7 +54,8 @@ Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-temp
 - **Left-out files are reported:** the export result's `warnings` names every file that stays behind because of its type
   (a PDF, any other .zip), is missing or is too large. Read them before publishing a package.
 - **Tokens** stand in for whatever differs per site: `{{upk:media:photo.jpg}}`, `{{upk:att:photo.jpg}}` (its id),
-  `{{upk:page:about}}`, `{{upk:home}}`, `{{upk:form:x}}`, `{{upk:snippet:x}}`, `{{upk:menu:x}}`. A digit (`{{upk1:…}}`) =
+  `{{upk:page:about}}`, `{{upk:home}}`, `{{upk:form:x}}`, `{{upk:snippet:x}}`, `{{upk:menu:x}}`, `{{upk:rec:<post type>.<key>}}`
+  (a record, below; also used as an array KEY, which `walk()` resolves). A digit (`{{upk1:…}}`) =
   the slashes around it were JSON-escaped. Writing a package by hand: use the same tokens.
 - **Elements that are downloads (1.1.16+):** `inspect()` reads every part of the package for tags the site lacks (`missing_elements()`, so older packages work) and returns `elements`; the import step `elements` installs them before any page is added, and only warns when one fails. The exporter notes the extension such an element needs in `requires.extensions`.
 - **Import only adds.** Pages / posts / forms / snippets / menus / photos are new posts (meta `_fw_starter_site` = import
@@ -69,10 +70,20 @@ Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-temp
 - **Not in a package:** `unysonplus_settings_io_exclude_keys` (analytics, scripts, performance, 404, maintenance), form
   recipients and `action_*` integrations, a child theme's CSS/files, uploaded fonts, Kinetic Scene / Lottie / Rive files.
   So a kit's styling belongs in Theme Settings and presets, not in a child theme.
+- **Records (1.1.17+):** posts of another extension's type that pages or forms point at by id travel in `records.json`
+  (`{ type, key, title, slug, content?, excerpt?, order?, meta }`) and are created first on import (step `create`), so
+  the forms and pages resolve to the new ids; undo removes them. An extension registers its type with the filter
+  `fw_starter_site_records`: `$types['fw_bookable'] = [ 'extension' => 'bookings', 'meta' => [ '_fw_bookable' ],
+  'private' => [ 'notify_email', 'ical_import' ], 'ids' => [ 'bookable' ], 'keyed' => [ 'choose' ], 'sanitize' => callable ]`.
+  `ids` = settings holding one id; `keyed` = settings keyed by ids (`{ "17": true }`); `private` = keys inside the meta
+  array that stay home; `extension` goes into `requires.extensions` (so the screen offers to turn it on). Only records
+  something exported points at are exported. A form built on a page stores its fields as JSON text (`atts.form.json`):
+  the exporter decodes it when it names one of those settings. `FW_Template_Library_Package::record_types()` lists them.
 - **Hooks:** filter `fw_starter_site_post_types` (post types exported as sample posts; default `post`, `fw-portfolio`);
   action `fw_starter_site_imported` ( $record ).
 - **Adding an option that stores an id** (a page, form, menu, snippet) on an element? Teach `clean()` / `element()` in the
-  exporter about it, or it will point at the wrong thing on the new site.
+  exporter about it, or it will point at the wrong thing on the new site. An id of your extension's own post type:
+  register it with `fw_starter_site_records` instead.
 
 ## Notes / gotchas
 

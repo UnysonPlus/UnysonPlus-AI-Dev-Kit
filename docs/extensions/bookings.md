@@ -27,6 +27,9 @@ without Forms the bookables, admin and REST availability still work.
   default, idle without the field; option `action_bookings_reserve_emails`), answer tags `{booking_ref}`,
   `{booking_item}`, `{booking_when}`, `{booking_nights}`, `{booking_guests}`, `{booking_total}`, `{booking_deposit}`,
   `{booking_extras}`, starters `bookings_stay` and `bookings_appointment`.
+- **Starter Sites (since 1.0.6):** registers `fw_bookable` with Template Library's `fw_starter_site_records`, so a
+  Starter Site carries the bookables its booking fields offer (`_fw_bookable` without `notify_email` / `ical_import`),
+  re-points `bookable` / `choose` at the new ids and lists `bookings` in `requires.extensions`. Bookings rows never travel.
 - **Sync (since 1.0.1):** setting `ical_import` (one URL per line), `FW_Bookings_ICal::sync( $id )`, `export_url( $id )`
   (`?fw-bookings-ical=<id>-<token>`); imported events take every unit.
 - **Guest page (since 1.0.1):** `FW_Bookings_Manage::url( $booking )` (`?fw_booking_ref=&t=`), settings `guest_cancel`,
