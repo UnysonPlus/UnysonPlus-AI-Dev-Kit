@@ -37,5 +37,5 @@ Small turning things from one sheet (beans, petals, crisps): a wall of them burs
 ```
 
 ## Notes
-- Reduced motion: no burst, a few still pieces. The burst plays only when the page opens at its top and starts together with a Travelling Picture. Without a burst the sheet loads after the page.
+- Reduced motion: no burst, a few still pieces. The burst plays only when the page opens at its top and starts together with a Travelling Picture. Without a burst the sheet loads after the page. From 1.0.1 the burst wall is drawn by a worker on its own canvas (OffscreenCanvas) where the browser allows it, else on the page as before.
 - Clicks pass through; hidden from screen readers. Live Editor: still.
