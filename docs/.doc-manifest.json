@@ -246,8 +246,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/scrollytelling/includes/scrollytelling-settings.php"
       ],
-      "hash": "3ea3dcd014a55270fadb41625f43ac45",
-      "synced": "2026-12-18"
+      "hash": "2af0b2b4aa64458cb2b0ae107bf2eeb5",
+      "synced": "2026-12-23"
     },
     "animation-engine/smooth-scroll.md": {
       "kind": "ae-module",
