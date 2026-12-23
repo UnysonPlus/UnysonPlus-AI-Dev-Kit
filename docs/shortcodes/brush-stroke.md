@@ -39,6 +39,7 @@ A brush travels along a path and leaves bristle ink behind it: a circle round th
 ```
 
 ## Notes
+- Also takes the shared **Advanced** tab (`css_class`, `css_id`, `css_style`, position…) on its own outer tag (since its 1.0.1 / first release).
 - Reduced motion: the finished stroke at once, no brush. No JavaScript: the words without ink. Live Editor: painted at load.
 - The ink is a canvas behind the words (never over them), fitted to the words' text box, and redrawn when fonts load or the size changes.
 - Its own bristle renderer, not the Painted module's paint engine (much lighter, ~11 KB minified).

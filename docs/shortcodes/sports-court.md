@@ -34,3 +34,6 @@ A padel / tennis / pickleball / five-a-side court in CSS 3D, to scale, seen from
 
 ## Classes set by the script
 `sc-court-host` and `is-court-camera` / `is-court-landed` on the section; `sc-court-ballmark` (+ `--plain` for five-a-side) on the landing target, with `--court-ball` inline.
+
+## Notes
+- Also takes the shared **Advanced** tab (`css_class`, `css_id`, `css_style`, position…) on its own outer tag (since 1.0.1).

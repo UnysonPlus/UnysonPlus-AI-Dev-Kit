@@ -39,6 +39,7 @@ A picture with a round or square window that follows the pointer and shows a sec
 ```
 
 ## Notes
+- Also takes the shared **Advanced** tab (`css_class`, `css_id`, `css_style`, position…) on its own outer tag (since its 1.0.1 / first release).
 - Two `<img>` in one box; the top one is masked by a CSS gradient at `--xr-x` / `--xr-y` (set by the script). No canvas, no WebGL.
 - Arrow keys move the window (stage is focusable); `touch-action: pan-y` keeps vertical scrolling on phones.
 - Runs only while on screen. In the builder preview the window stands still where it waits.

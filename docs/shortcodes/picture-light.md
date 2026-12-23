@@ -41,5 +41,6 @@ A photo with moving light drawn over it: water light (pool caustics) or sun rays
 ```
 
 ## Notes
+- Also takes the shared **Advanced** tab (`css_class`, `css_id`, `css_style`, position…) on its own outer tag (since its 1.0.1 / first release).
 - One small WebGL canvas per element, drawn only on screen (set up within 400 px of it). Reduced motion or `speed` 0: one still frame. No WebGL / JS: the plain picture.
 - The picture itself is never read (no CORS issue with a CDN); only a `mask` picture is, so it must be on the same site.

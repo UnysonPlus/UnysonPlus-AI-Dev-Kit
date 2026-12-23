@@ -13,14 +13,14 @@ in Theme Settings → Animations → Effects.
 
 ## Effects / styles
 
-28 `mode` keys (transition between media states):
+30 `mode` keys (transition between media states):
 `crossfade` · `slide` · `zoom` · `clip_wipe` · `blur` · `ken_burns` · `parallax` · `pixelate` ·
 `push` · `cover` · `curtain` · `split` · `flip` · `cube` · `tilt` · `iris` · `barn` · `blinds` ·
 `dissolve` · `glitch` · `flash` · `duotone` · `zoom_blur` · `page_turn` · `scan` · `color_shift` ·
-`frame_sequence` · `horizontal_track` · `liquid`.
+`frame_sequence` · `horizontal_track` · `liquid` · `mist` (1.6.33+).
 
 **Directional styles** (`slide` · `push` · `cover` · `clip_wipe` · `curtain`) add a `direction`
-sub-option; all others use the shared group only.
+sub-option; `mist` adds its own fields (below); all others use the shared group only.
 
 ## Value shape
 
@@ -79,9 +79,17 @@ Directional styles prepend `"direction": "auto"`.
 | `progress` | select | `'dots'` | `dots` / `bar` / `menu` (**Stage only**, 1.6.9+: the scene names with a progress line; on a Panel it falls back to `dots`) / `none`. |
 | `scene_names` | textarea | `''` | **`progress:menu` only** — one name per line, in scene order. An empty line uses the scene's first heading, then "Scene N". |
 | `menu_colour` | rgba-color-picker | `''` | **`progress:menu` only** — colour of the current name and the progress line. Empty = the text colour. |
+| `menu_phone_all` | switch | `'no'` | **`progress:menu` only** (1.6.33+) — `yes` keeps every name on phones (a row of buttons; long names wrap) instead of only the current one. |
 | `direction` | select | `'auto'` | Directional styles only: `auto` / `up` / `down` / `left` / `right`. |
+| `mist_pictures` | multi-upload | `[]` | **`mist` only** — one picture per scene/step, in order, shown "cover" behind the Stage scenes (or over a Panel's media). Empty = each scene's / layer's first `<img>` at the largest size its srcset offers. |
+| `mist_pictures_phone` | multi-upload | `[]` | **`mist` only** — the same list for ≤ 767 px (with its own point). |
+| `mist_x` / `mist_y` | slider | `50` / `50` (0–100) | **`mist` only** — where the cloud starts, in % of the picture (kept on that spot of the picture at every size). |
+| `mist_x_phone` / `mist_y_phone` | slider | `50` / `50` | **`mist` only** — the point on the phone pictures. |
+| `mist_colour` | rgba-color-picker | `''` | **`mist` only** — cloud colour; empty = warm white. |
+| `mist_duration` | slider | `1.7` (0.6–3) | **`mist` only** — seconds; time-based, started when the scene changes (not scrubbed). |
 
 ## Notes
+- **Mist (1.6.33+):** `data-story-mist` (base64 JSON `{pics, phone, x, y, px, py, colour, dur}`); `static/js/effects/mist.js` draws a WebGL layer `.upw-story-backdrop.upw-story-mist` (a still `<img>` + canvas) behind the scenes; the Stage gets `upw-story--has-backdrop` (light text). Pictures load within 250% of the viewport. No WebGL / a CORS-tainted picture / a lost context → a plain swap. Reduced motion → the core's new `FX[style].onPlain(section, scenes)` hook gives each plain scene its picture (`upw-story--mist-plain`, full-width centred scenes). Example: `"scrollytelling":{"mode":"mist","mist":{"layout":"stage","progress":"menu","scene_names":"Salt\nFig\nCedar","menu_phone_all":"yes","mist_pictures":[{"attachment_id":"12","url":"…"},…],"mist_x":50,"mist_y":18}}`.
 
 - **Panel layout:** build the Section with **two columns**: one stacks N media layers, the other
   holds N step blocks. Media layers map to steps by index (step 1 → media 1, …).
