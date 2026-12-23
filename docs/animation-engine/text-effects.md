@@ -9,11 +9,11 @@ ACTIVE**.
 
 ## Effects / styles
 
-40 `effect` keys, grouped in the picker:
+41 `effect` keys, grouped in the picker:
 - **Reveal:** `blur` · `mask` · `split_reveal` · `slide` · `skew` · `fill_sweep` · `image_mask` ·
   `outline_fill` · `strikebox` · `marker`
 - **Motion:** `bounce` · `float` · `wave` · `jitter` · `letter_jump` · `scale` · `breathing` ·
-  `kinetic` · `magnetic`
+  `kinetic` · `magnetic` · `elastic` (1.6.32+)
 - **Decode & Type:** `scramble` · `random` · `matrix` · `typewriter` · `splitflap` · `countup` ·
   `rotating_words`
 - **Color & Glow:** `chromatic` · `color_wave` · `gradient_flow` · `neon` · `rainbow` · `shimmer` ·
@@ -68,6 +68,7 @@ ACTIVE**.
 | `magnetic` | `strength` 0.4 |
 | `image_mask` | `image` (upload) |
 | `kinetic` | `intensity` 4 |
+| `elastic` | `drive` `pointer` (`pointer` / `scroll`; touch screens always use `scroll`), `stretch` 0.5 (0.1–1), `bounce` 0.5 (0–1). Letters are springs: pointer = the letters within ~2.4× the font size stretch towards it; scroll = the scroll speed stretches them vertically, each letter a little later (a wave). Runs only in view and while moving; reduced motion = plain text. |
 
 ## Notes
 
