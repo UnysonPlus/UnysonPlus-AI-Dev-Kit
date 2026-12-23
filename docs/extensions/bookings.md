@@ -27,6 +27,10 @@ without Forms the bookables, admin and REST availability still work.
   default, idle without the field; option `action_bookings_reserve_emails`), answer tags `{booking_ref}`,
   `{booking_item}`, `{booking_when}`, `{booking_nights}`, `{booking_guests}`, `{booking_total}`, `{booking_deposit}`,
   `{booking_extras}`, starters `bookings_stay` and `bookings_appointment`.
+- **Styling (`static/css/booking.css`, since 1.0.7):** custom properties on `.fw-bk`: `--fw-bk-accent` (default
+  `var(--fw-color-primary, var(--color-primary, #2f74e6))`, so the theme's Primary), `--fw-bk-accent-ink` (white, or
+  black on a light accent where the browser supports OKLCH relative colour), `--fw-bk-accent-soft`, `--fw-bk-soft`,
+  `--fw-bk-line`, `--fw-bk-muted`, `--fw-bk-taken`. Override them on `.fw-bk` instead of restyling the parts.
 - **Starter Sites (since 1.0.6):** registers `fw_bookable` with Template Library's `fw_starter_site_records`, so a
   Starter Site carries the bookables its booking fields offer (`_fw_bookable` without `notify_email` / `ical_import`),
   re-points `bookable` / `choose` at the new ids and lists `bookings` in `requires.extensions`. Bookings rows never travel.

@@ -98,8 +98,21 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   page), `admin_url( $id )`.
 - **Emails** (`FW_Shop_Emails`, through `wp_mail`): how_to_pay, receipt, shipped, cancelled, refunded to the
   buyer; new_order to the shop once per order. Filter `unysonplus_shop_email( $mail|false, $type, $order )`.
-- **REST** `fw-shop/v1` (403 in catalog mode): `GET cart`, `POST cart/add|cart/set|cart/coupon`,
-  `POST checkout/quote`, `POST checkout`. Answers carry the pages' own HTML (`FW_Shop_Pages`). Logged-in browsers
+- **Add-ons** (`FW_Shop_Addons`, Shop 1.0.4+; editor tab **Add-ons**): groups of extras sold with a product as ONE
+  cart line. Meta `addons` = `[ { key, name, min, max (0 = no limit; = min for "exactly N"), free (picks included,
+  the dearest ones), repeat 0|1 (a choice picked more than once, e.g. a box of 6), choices: [ { key, label, price,
+  image_id, variant_id (stock drawn from that variant, e.g. the single bun), off ("Not today") } ] } ]`; write it
+  with `FW_Shop_Products::save( $id, [ 'addons' => $groups ] )` (cleaned; keys kept or made). Picks =
+  `{ group: { choice: n } }`. `FW_Shop_Cart::add( $vid, $qty, $picks )`, `quote( $vid, $picks, $qty )` →
+  `{ price, total, addons }`, `FW_Shop_Addons::price( $product, $picks, $qty )` (the only pricing; WP_Error for
+  sold out / not today / rule not met). Cart line key = `vid` or `vid~fingerprint`; lines and order items carry
+  `addons { text, picks: [ { group, label, qty, price, variant_id } ] }` (column `order_items.addons`, DB v3).
+  Holds and stock use `FW_Shop_Addons::stock_needs( $items )`. The product page picker is rendered inside the Add
+  to cart form (`FW_Shop_Addons::picker()`); it fires `fw-shop-addons-full` and sets `is-full` on a filled group.
+  Carried by the Shop JSON (stock links as `{ product handle, sku, attrs }`), not the CSV.
+- **REST** `fw-shop/v1` (403 in catalog mode): `GET cart`, `POST cart/add` (`variant, qty, addons`),
+  `POST cart/price` (same body; the line's price, adds nothing), `POST cart/set` (`line` key or `variant`, `qty`),
+  `POST cart/coupon`, `POST checkout/quote`, `POST checkout`. Answers carry the pages' own HTML (`FW_Shop_Pages`). Logged-in browsers
   send `X-WP-Nonce` from `admin-ajax.php?action=fw_shop_nonce`.
 - **Import / Export** (`FW_Shop_Import_Export`; Shop → Import / Export): `export()` → the Shop file
   `{ format: 'unysonplus-shop', version, settings, categories, products }`; `csv_rows()` (one row per variant;
