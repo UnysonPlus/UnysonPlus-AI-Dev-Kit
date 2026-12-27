@@ -1,7 +1,7 @@
 # The outline: a video from a few lines
 
 The format for an AI in a chat (ChatGPT, Gemini, Claude or any other) with no tools: a small JSON object that Kinetic Scenes
-(Studio 0.2.16) designs, animates and opens by itself. For full control over every layer, write
+(Studio 0.2.20) designs, animates and opens by itself. For full control over every layer, write
 [the whole scene file](scene-format.md) instead.
 
 ```text
@@ -42,6 +42,9 @@ MAKE IT GOOD:
 - One idea per beat. Vary the kinds: never more than two headline beats in a row.
 - Numbers the person gives you are stronger shown than said: compare them with a chart, let the one that matters count up, and tell a history or a process as a timeline. Use each where it fits, not for decoration.
 - Use only facts the person gave you. Never invent numbers (a chart of made-up values is a false claim), reviews, prices, addresses or picture addresses.
+
+BEFORE YOU WRITE:
+- Check the request says the shape (vertical for Reels, Shorts and TikTok; wide for YouTube; square) and the length. If it leaves one out, ask only about that, in one short message with two or three suggested answers each ("Vertical for Reels, or wide for YouTube?"), at most three questions, then wait. Ask nothing the request already says. If the person says to go ahead, choose "9x16" and about 30 seconds, and say so.
 
 HOW TO ANSWER:
 - Give the whole outline as one JSON code block, or as a .json file if you can make files: straight quotes, no comments, nothing left out.

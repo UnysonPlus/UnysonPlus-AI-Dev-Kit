@@ -8,7 +8,7 @@ description: Make motion-graphics scenes for Unyson+ Kinetic Scenes (animated we
 Kinetic Scenes (https://kinetic-scenes.unysonplus.com/) plays **scene files**: JSON data with a stage, layers and
 clips (presets placed on a timeline). You write data, never code, so whatever you make lands in the Studio as
 ordinary layers and clips the person can keep editing. This skill is generated from the Studio's own code
-(version 0.2.16), so the presets, settings and rules here are exactly what the player understands.
+(version 0.2.20), so the presets, settings and rules here are exactly what the player understands.
 
 ## Read first
 
@@ -50,17 +50,26 @@ which connects Claude Code, Codex (ChatGPT's coding agent) or Cursor to the tool
 0. **In a workspace project, read its notes first** (`notes.md`: the plan, what was decided, what is left; MCP
    `project_notes`, or `kinetic-scenes notes "<project>"`), and add a line when something is decided or done, so the
    person and the next session can carry on.
-1. **Plan before building.** Write a storyboard: the hook in the first two seconds, the highlights in order, the
+1. **Ask before guessing.** When a request for a new video leaves out the shape (9:16 for Reels, Shorts and TikTok,
+   16:9 for YouTube, 1:1, or a web animation), the length, or whether it has a voice-over, ask about only those, in one
+   short message with suggested answers, at most three questions, and offer two or three styles that fit the subject
+   (`scene_guide` topic `styles`). Ask nothing the request already says; when the person says "you choose", choose
+   and say what you chose.
+2. **Plan before building.** Write a storyboard: the hook in the first two seconds, the highlights in order, the
    ending (a call to action), each act's length, what appears one by one, the transitions and the sound. For an
    explainer, write the narration first, split into segments that each name what the screen shows. Agree it
    with the person before building when you can.
-2. **Build the layers, then the clips.** Lay out each act (a top-level group per act), then time the entrances,
+3. **Build the layers, then the clips.** Lay out each act (a top-level group per act), then time the entrances,
    holds and exits. One new thing at a time; the picture lands just before the words that describe it.
    For numbers that change over time (sales by month, users by year), don't draw the chart by hand: the kit's
    `scene_line_chart` (Studio: Tools › Line chart from numbers) adds one that draws itself, a dot riding the tip,
    each value popping up as the line reaches it, the view following the tip when there are more points than fit.
    Its reply gives the moment the line reaches each point: pin the voice-over or a sound to those.
-3. **Check it, then review every settled frame.** Validate the file (the Studio's Check scene, or the AI Dev Kit's
+   For a logo, animate the logo itself instead of fading it: the `logo-reveal` clip on its image layer (`style`
+   draw: an SVG's outline draws and fills; letters: its letters rise; wipe, circle, pop: any logo). A logo animation
+   on its own (an intro, an end card, a website preloader) is one call: the kit's `logo_animation` (logo file in,
+   project + Lottie file out). Draw and letters need the SVG; a PNG gets wipe or pop.
+4. **Check it, then review every settled frame.** Validate the file (the Studio's Check scene, or the AI Dev Kit's
    `kinetic-scenes check scene.json`), then render the frames (`kinetic-scenes stills scene.json`): one frame of
    every part at the moment it has fully landed (everything in, nothing leaving yet), each measured for layout.
    Fix every layout problem it reports (words on words, a tick far from its words, uneven or off-centre lists, words
@@ -90,7 +99,7 @@ which connects Claude Code, Codex (ChatGPT's coding agent) or Cursor to the tool
    - Panels: words have room inside a panel and never touch or cross its edge; captions sit clear of panels.
    - Balance: nothing crowds one side while the other is empty; the frame isn't cramped or cluttered.
    - Reading: nothing cut off; text big enough, up long enough and with enough contrast to read.
-4. **Hand it over for preview, not as a video.** Put the scene where the person can play it in the Studio (with the
+5. **Hand it over for preview, not as a video.** Put the scene where the person can play it in the Studio (with the
    AI Dev Kit: a workspace project, `project_save` / `kinetic-scenes project`, and give them its link), with a
    one-line summary of what you made and anything they should decide. **Do not render the video until they ask for
    it.** The Studio plays the scene exactly as the render will look; a render takes minutes and is wasted if the
@@ -103,7 +112,7 @@ which connects Claude Code, Codex (ChatGPT's coding agent) or Cursor to the tool
    recorded speech, `footage_cleanup`.
    When a scene is made from photos only (no footage), read `scene_guide` topic `cutouts` and cut the subject out of the
    photos with `image_cutout`, so they move as layers (lift, depth, a camera push) instead of reading as a slideshow.
-5. **Time to the voice with word pins.** With a voice-over, pin what belongs to a spoken word (`at` / `until` on a
+6. **Time to the voice with word pins.** With a voice-over, pin what belongs to a spoken word (`at` / `until` on a
    layer, `at` on a clip: { `audio`, `text` }) instead of typing its seconds, and keep the voice clip's `script` and
    `voiceId`. Then a better take, a reworded line, a spreadsheet row's own narration ({{placeholders}} in the script)
    or a translation (`scene_translate` / `kinetic-scenes translate "<project>" --to es`) re-times the scene by itself.
