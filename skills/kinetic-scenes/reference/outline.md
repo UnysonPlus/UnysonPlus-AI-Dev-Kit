@@ -1,7 +1,7 @@
 # The outline: a video from a few lines
 
 The format for an AI in a chat (ChatGPT, Gemini, Claude or any other) with no tools: a small JSON object that Kinetic Scenes
-(Studio 0.2.20) designs, animates and opens by itself. For full control over every layer, write
+(Studio 0.2.21) designs, animates and opens by itself. For full control over every layer, write
 [the whole scene file](scene-format.md) instead.
 
 ```text
