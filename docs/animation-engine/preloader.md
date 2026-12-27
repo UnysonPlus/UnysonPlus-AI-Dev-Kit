@@ -44,7 +44,11 @@ Theme Settings options (enable lives in the `animation_preloader` multi; the res
 | `preloader_style` | `spinner` | Loader style (multi-picker, key `style`) |
 | **`preloader_bg` COLOR** | `#0b1220` | Background (compact `{predefined,custom}`) |
 | **`preloader_accent` COLOR** | `#2f74e6` | Spinner / bar / dots / counter colour |
-| `preloader_logo` | `[]` | Optional logo (upload); centred for the `logo` style |
+| `preloader_logo` | `[]` | Optional logo (upload); centred for the `logo` style. Accepts jpg/png/webp/gif/svg, and animated: svg (CSS/SMIL; detected by reading the file, a still SVG stays a picture), `json` (Lottie), `riv` (Rive), `mp4`/`webm`. Kind by extension. |
+| `preloader_logo_play` | `once` | `once` (holds the last frame) / `loop`. Lottie, Rive, video |
+| `preloader_logo_wait` | `no` | `yes` = keep the overlay until the animated logo has played once (Lottie `complete`/`loopComplete`, Rive `onStop`/`onLoop`, video `ended`/wrap, SVG after `preloader_logo_length`), capped at max(3 s, `preloader_min`) from start |
+| `preloader_logo_length` | `1.2` | Seconds an animated SVG runs (0.3–3) |
+| `preloader_logo_still` | `[]` | Picture of the final frame: shown at once, and instead of the animation on phones (≤767px), Save-Data/2g and reduced motion (player not loaded). No still on a phone = the header-logo copy |
 | `preloader_min` | `0.4` | Minimum display seconds so it never just flashes (0–4) |
 | `preloader_fade` | `0.5` | Fade-out seconds (0.2–1.5) |
 | `preloader_handoff` | `no` | `yes` = the logo flies to the header logo and lands on it as the screen fades (not with `custom`; skipped under reduced motion or when no visible header logo is found) |
@@ -52,6 +56,10 @@ Theme Settings options (enable lives in the `animation_preloader` multi; the res
 | `preloader_handoff_target` | `''` | CSS selector of the header logo; empty = auto (`header img.site-logo`, `.custom-logo`, `.site-logo__mark`, `.site-title-text`, `.navbar-brand`) |
 
 ## Notes
+
+- **Animated logo.** Markup: `img.upw-pl-logo.upw-pl-logo--anim[data-kind=svg]`, or `span.upw-pl-logo.upw-pl-logo--anim.upw-pl-logo--box[data-kind=video|lottie|rive]` (220×120, `--pl-logo-w`/`--pl-logo-h`) holding `img.upw-pl-still` and the player (`video.upw-pl-player`, Lottie's `svg`, Rive's `canvas`); `.is-playing` hides the still, `.is-still` hides the player. `window.upwPreloaderCfg.logo` = `{kind, loop, wait, len, still, player, wasm}`; the runtime injects only that player (`framework/static/libs/lottie/lottie.min.js` or `rive/rive.js` + `rive.wasm`). The flight moves the live node (not a copy) and lands its drawn rect (aspect from Lottie `animationData`, video `videoWidth/Height`, Rive bounds) on the header logo. The logo-pulse keyframes skip `--anim`. Lighthouse (local, mobile): SVG/video/Lottie = the plain-picture baseline; Rive costs ~25 desktop points.
+- **Lottie uploads** (`includes/lottie-upload.php`): `.json` for `manage_options` users only, and only a real Lottie (`v`, `layers`, `w`, `h`, ≤ 8 MB); other JSON refused.
+- The overlay is `aria-hidden="true"` (was `role=status`), no focus handling.
 
 - **Logo flight (`preloader_handoff`).** With no `preloader_logo`, the runtime puts a styled copy of the header logo (image or text) on the loading screen so there is something to fly. The flying copy is built at the header logo's own box and animated from the loader logo's box back to identity, so it lands pixel-true; uniform scale by height. Public docs: Animation Engine › Preloader › Logo flight into the header.
 
