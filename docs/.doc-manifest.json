@@ -160,8 +160,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/preloader/includes/preloader-settings.php"
       ],
-      "hash": "8903adb5f7edc4775bc887ae492e79f5",
-      "synced": "2026-12-13"
+      "hash": "f9859438fb6babfcdee9c2c4b78590ac",
+      "synced": "2026-12-27"
     },
     "animation-engine/scroll-color-shift.md": {
       "kind": "ae-module",
