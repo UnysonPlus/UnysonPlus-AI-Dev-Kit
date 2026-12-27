@@ -729,6 +729,26 @@ scripts the page works without: visitor counters, analytics, chat, ads, social e
 - **Cost to tell the user:** a visit that ends before the scripts start is not counted by a delayed
   counter. Public docs: `/extensions/asset-optimizer/javascript#delay-scripts`.
 
+## Keeping the first paint whole (automatic; 1.2.19)
+
+`FW_AO_First_Paint::filter()` (`includes/class-fw-ao-first-paint.php`, run from `filter_buffer()`): when a
+parser-blocking script sits in the body before the first `<h1>` (an inline classic script, or a linked one without
+`async` / `defer`), the head gets `<link rel="expect" href="#<h1 id>" blocking="render">` and an `<h1>` without an id
+gets `id="fw-ao-first"`. Why: such a script waits for the stylesheet, the browser can paint the header alone, the
+headline lands a frame or more later, and a lab test then reports a late LCP on some runs only (1.1 s against
+2.6-2.9 s on the same page).
+
+- Skipped: no `<h1>`; the `<h1>` is more than 64 KB into the body (`fw_ao_first_paint_max_bytes`); the page already
+  has a `rel="expect"` link; the headline's id is not a plain token; `id="fw-ao-first"` is already used; editors and
+  excluded addresses.
+- Not counted as blocking: `type` other than JavaScript (JSON-LD, templates), `type="module"`, linked scripts with
+  `async` / `defer`, anything inside a comment, `<noscript>` or `<template>`.
+- Off switch: `add_filter( 'fw_ao_first_paint', '__return_false' )`.
+- When writing an element: an early inline script before the hero headline is fine with this in place; without the
+  Asset Optimizer the two-step paint is back, so prefer putting such a script after the first headline when you can.
+- Tests: `php tests/test-first-paint.php`. Measure only under throttling (1.6 Mbps, 150 ms, 4x CPU): compare the
+  times of `first-contentful-paint` and the last `largest-contentful-paint` entry over 8 or more loads.
+
 ## Notes / gotchas
 
 - **Handle discovery** is done by a one-shot internal homepage fetch; to force a fresh scan (behind a full-page cache, or after a theme/plugin change) use **Re-scan the frontend** on the settings page — `handle_rescan()` drops the known-handle maps, their last-seen stamps, the per-page transients and the cached bundles, then re-crawls. The `?fw_asset_optimizer_discover=1` query arg does NOT trigger a scan: its value must be a single-use token minted by `discover_handles()`, and all it does is set `DONOTCACHEPAGE` for the loopback crawl (ungated, it would be a free cache-buster for any visitor).
