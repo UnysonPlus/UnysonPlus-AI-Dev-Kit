@@ -22,7 +22,7 @@ Hundreds of moving particles on a 2D canvas, reacting to the pointer and the scr
 |---|---|
 | `vortex` | `arms` 1–8 (3) · `inflow` 0–1 (0.5) · `tilt` 0–85 (58) |
 | `halo` | `thickness` 0.05–1 (0.4) · `tilt` 0–85 (62) |
-| `dandelion` | `wind` 0–1 (0.5) |
+| `dandelion` | `wind` 0–1 (0.5); `gust` yes/no (yes): a click or tap (not on a link, button or field) blows the nearby seeds away from the press and they grow back; `gust_strength` 0.2–1 (0.6) = reach and share of seeds. Reduced motion: no gust (AE 1.6.37+) |
 | `filaments` | `strands` 10–120 (50) · `spread` 0.1–1 (0.6) |
 | `storm` | `images` — multi-upload `[{ "attachment_id", "url" }]` · `img_size` 40–320 px (130) · `radius` 0–60 px (10) |
 | `embers` | `direction` `up` `down` `left` `right` (`up`) |

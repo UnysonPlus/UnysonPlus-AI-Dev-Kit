@@ -12,7 +12,7 @@ A 3D driveway as the page's backdrop: visitors click or throw things into a trai
 - Keep the words over the wall readable on `color_wall`: it is behind the page while the 3D loads.
 
 ## Words that follow the visitor
-- `{total}`, `{things}`, `{last thing}`, `{load}` anywhere in the page's text become live values.
+- `{total}`, `{things}`, `{last thing}`, `{load}` anywhere in the page's text become live values. Written as-is: `\{total}` (backslash), inside `code`/`kbd`/`pre`/`samp`, or inside `.no-loadup` (1.0.2+).
 - Links to `#load-all` / `#load-none` take everything / put it all back.
 - CSS classes `upw-when-picked` / `upw-when-empty` show an element only after / before the first pick.
 - Page builder previews and Live Editor (1.0.1+): tokens display as their first-view words (`data-loadup-word` spans, on screen only; saved text keeps the braces). Live Editor only: `upw-when-picked` items are faint, and the fallback buttons are hidden.

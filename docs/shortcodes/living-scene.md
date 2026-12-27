@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # `living_scene` — Living Scene
 
-A photo that comes alive, drawn in one WebGL pass over the real `<img>`: water waves and pointer ripples bend the picture, caustic light moves on the floor, creatures swim (with shadows on the floor), things float on the surface. One engine, many designs; the first design is the **Koi pond** (5 koi with bending spines, 7 lily pads, flee-the-pointer, pebble on click). Needs Animation Engine 1.6.24+.
+A photo that comes alive, drawn in one WebGL pass over the real `<img>`: water waves and pointer ripples bend the picture, caustic light moves on the floor, creatures swim (with shadows on the floor), things float on the surface. One engine, many designs; the first design is the **Koi pond** (5 koi: real koi pictures drawn in slices along bending 24-point spines; 7 lily pads, also pictures, some with a water lily; flee-the-pointer, pebble on click). Needs Animation Engine 1.6.24+.
 
 **A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/living-scene/`). On a site without it, install it first: `describe_element` says so. Public page: `/animation-engine/living-scene`. Plan for the other designs: the AE roadmap, Phase 14.
 
@@ -29,6 +29,7 @@ A photo that comes alive, drawn in one WebGL pass over the real `<img>`: water w
 | `count` | slider | `5` | 1–12 | Phones show ~60%. |
 | `size` / `speed` | slider | `1` / `1` | 0.4–2.5 / 0.2–3 | |
 | `koi_colours` | select | `mixed` | `mixed` `red` `gold` `white` | |
+| `koi_picture` | upload | — | `{ "attachment_id":"12", "url":"…" }` | Your own fish: top-down, head right, transparent. Replaces the koi pictures for every fish. Cross-site URLs need CORS (the layer goes to WebGL). |
 | `depth` / `shadow` | slider | `0.4` / `0.6` | 0–1 | Deeper = paler, shadow further off. |
 | `floaters` | select | `lily_pads` | `lily_pads` `none` | |
 | `floater_count` / `floater_size` | slider | `7` / `1` | 1–16 / 0.4–2.5 | |

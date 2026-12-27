@@ -1789,8 +1789,8 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/particle-effects/config.php",
         "{plugin}/framework/extensions/animation-engine/shortcodes/particle-effects/options.php"
       ],
-      "hash": "1adf2a6fcafdb9d9f33d13f34a8fd573",
-      "synced": "2026-12-14"
+      "hash": "b783eb97c69f6a8c94acc5a66498ae08",
+      "synced": "2026-12-27"
     },
     "shortcodes/paywall-prompt.md": {
       "kind": "shortcode",
