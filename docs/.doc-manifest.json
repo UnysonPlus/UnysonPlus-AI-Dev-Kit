@@ -2241,8 +2241,8 @@
         "{plugin}/framework/extensions/animation-engine/shortcodes/webgl-object/config.php",
         "{plugin}/framework/extensions/animation-engine/shortcodes/webgl-object/options.php"
       ],
-      "hash": "a65c9df0a48339dbaac5795deba7873d",
-      "synced": "2026-12-14"
+      "hash": "0c38e834d0daeb085bca0d9a47a5cf8e",
+      "synced": "2026-12-27"
     },
     "shortcodes/widget-area.md": {
       "kind": "shortcode",
