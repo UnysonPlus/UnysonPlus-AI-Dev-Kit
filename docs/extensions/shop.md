@@ -135,6 +135,11 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   variant, picks}. Assets `static/js/product-form.js` + `static/css/product-form.css`, loaded by the element's
   `static.php` (all shop assets go through `FW_Shop_Render::uri( '/static/…' )`, which serves the `.min` copy unless `SCRIPT_DEBUG`; card images use `wp_get_attachment_image` with `sizes` following the columns). Starter Sites carry its product ids as `{{upk:post:fw_product.<handle>}}` (the shop part declares
   `posts`; a renamed product is mapped through the part's `map`). Full contract: the element's `AGENTS.md`.
+- **Product Builder element** (1.0.7, `shop_product_builder`, `shortcodes/shop-product-builder/`): the same product
+  filled in a drawn container (a bowl, a box, a cup) instead of a card grid: each pick drops into the picture (the first
+  group fills it, others sit round the rim or in the middle), with a lid, a tray of picks, drag and Undo, and a phone bar.
+  Atts: `product`, `fill_group`, `middle_group`, `auto_next`, `container_image`, `heap_size`, `show_lid`, `lid_*`,
+  `accent_color`, `after_add`, `mobile_bar`. Full reference: [shop-product-builder.md](shop-product-builder.md).
 - **Header Cart element** (1.0.6, `FW_Shop_Header_Cart`): `shop_header_cart` through the theme's
   `unysonplus_hf_elements` (header and footer). Settings `cart_icon` (icon, default lucide shopping-bag), `cart_label`
   (text; empty = icon only with a screen-reader "Cart"), `cart_count` (`items` default / `always` / `never`),
