@@ -2356,8 +2356,8 @@
         "{plugin}-theme/framework-customizations/theme/options/header-settings.php",
         "{plugin}-theme/framework-customizations/theme/options/header-topbar.php"
       ],
-      "hash": "92337e3f319c328aec62d2e95a11d362",
-      "synced": "2026-12-13"
+      "hash": "543a148f3f1bcf3683fe48f1580ad491",
+      "synced": "2026-12-27"
     },
     "theme-settings/hover-animations.md": {
       "kind": "theme-settings",
