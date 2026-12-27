@@ -21,7 +21,7 @@ A field of 3D grass drawn in WebGL (instanced blades, one draw call; WebGL2 or W
 | `base_colour` / `tip_colour` | color-picker | `#1f4d1a` / `#9ccc4a` | `#rrggbb` | Root → tip gradient of each blade. |
 | `variety` | slider | `0.5` | 0–1 | Per-blade colour spread. |
 | `sky` | select | `sky` | `sky` `none` | `none` = transparent above the field. |
-| `sky_top` / `sky_bottom` | color-picker | `#7fb8e6` / `#e8f1e0` | `#rrggbb` | Sky gradient; the fog colour is `sky_bottom` (or `tip_colour` when `sky` is `none`). |
+| `sky_top` / `sky_bottom` | color-picker | `#7fb8e6` / `#e8f1e0` | `#rrggbb` | Sky gradient; the far field fades into `sky_bottom`, or out to transparent when `sky` is `none` (1.0.1). |
 | `wind` | slider | `0.5` | 0–1.5 | Lean; 0 = still air. |
 | `wind_speed` | slider | `1` | 0.2–3 | |
 | `pointer` | switch | `yes` | | Part the grass round the pointer. |
