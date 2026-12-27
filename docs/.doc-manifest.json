@@ -605,7 +605,7 @@
       "src": [
         "{plugin}/framework/extensions/shop/manifest.php"
       ],
-      "hash": "d84503fdbee16dca83e7090b2dce2c13",
+      "hash": "cbc288be5e312c6c80999f27c519cf83",
       "synced": "2026-12-27"
     },
     "extensions/short-links.md": {

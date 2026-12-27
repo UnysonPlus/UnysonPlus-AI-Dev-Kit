@@ -12,7 +12,8 @@ A grid of products from the Shop extension: all of them, a category, the feature
 | `count` | short-text | `'6'` | number string, 1–100 | How many to show (per page when `pagination` is on). |
 | `orderby` | select | `'menu'` | `menu` `date` `title` `price` `price-desc` `rand` | Order (`menu` = the owner's own order, then newest). |
 | `pagination` | switch | `'no'` | `'yes'` \| `'no'` | Numbered pages under the grid. |
-| `columns` | select | `'3'` | `1`–`6` | Products in a row on a wide screen (tablets two, phones one). |
+| `columns` | select | `'3'` | `1`–`6` | Products in a row on a wide screen (tablets at most two). |
+| `phone_columns` | select | `'1'` | `1`, `2` | Products in a row on a phone (480px and narrower); never more than `columns`. |
 | `heading_tag` | select | `'h3'` | `h2` `h3` `h4` `h5` `h6` `p` | Tag of each product name: pick by the page outline. |
 | `show_price` | switch | `'yes'` | `'yes'` \| `'no'` | Show the price. The shop's own price setting still applies. |
 | `show_category` | switch | `'no'` | `'yes'` \| `'no'` | Show the first category above the name. |

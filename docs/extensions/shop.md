@@ -56,7 +56,7 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   `POST /wp-json/fw-shop/v1/enquiry` → `{ ok, message }` (public; trap field, 2-second minimum, 5 per 10 minutes).
 - **Settings** (`FW_Shop_Settings`; option `fw_ext_shop`): `currency` (the Payments currency when Payments is
   active), `show_prices` yes|no|members, `button` enquiry|link|none, `button_label`, `button_link`,
-  `enquiry_email`, `enquiry_note`, `weight_unit`, `size_unit`, `per_page`, `columns`, `low_stock`,
+  `enquiry_email`, `enquiry_note`, `weight_unit`, `size_unit`, `per_page`, `columns`, `phone_columns` 1|2, `low_stock`,
   `low_stock_email`, `hold_minutes`, `shop_base`, `product_base`, `category_base`, and for selling `selling` 0|1,
   `cart_page`, `checkout_page`, `guest_checkout` yes|no, `order_email`, `order_prefix` (`S-`), `terms_url`.
   `get()`, `save()`, `selling()`, `money( $amount, $currency? )`, `plain()`, `parse()`.
@@ -120,6 +120,9 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   add-ons gets `button[data-fw-shop-card-add=<variant id>]` (shop.js posts `cart/add` qty 1, updates
   `[data-fw-shop-count]`, fires `fw-shop-cart-added`), the rest a "Choose options" link; nothing when not selling,
   the price is hidden or it is out of stock.
+- **Products in a row on phones** (1.0.8): element att `phone_columns` and setting `phone_columns` (1|2, default 1, capped at
+  `columns`). `FW_Shop_Render::grid_open( $columns, $phone = 1 )` adds `fw-shop-grid--phone-2`, which keeps two columns at
+  480px and narrower (smaller titles, the card button wraps). `grid()` takes `phone_columns` too.
 - **Add-on cut-outs** (1.0.7): each choice may carry `heap_id`, a see-through cut-out for elements that draw picks
   onto the product (the Product Builder); 0 = none, fall back to `image_id`. Edited in the product's Add-ons table
   ("Cut-out (optional)"), carried by the Shop JSON / Starter Sites as `heap` (an address).
