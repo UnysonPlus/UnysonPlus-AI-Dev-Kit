@@ -115,6 +115,14 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   "choose at least" check and adds `receipt: [ { label, qty, price_html } ]`), `cart/add` answers with `line` (the key), `POST cart/set` (`line` key or `variant`, `qty`),
   `POST cart/coupon`, `POST checkout/quote`, `POST checkout`. The checkout script calls `checkout/quote` on change of any `[data-fw-shop-requote]` field and, debounced 600 ms, on input (the postcode); a submit while the address is unpriced or a quote is in flight waits for it and, when the choices or summary HTML changed, shows `fwShop.requoted` instead of placing (the server still refuses a stale `shipping_method`). Answers carry the pages' own HTML (`FW_Shop_Pages`). Logged-in browsers
   send `X-WP-Nonce` from `admin-ajax.php?action=fw_shop_nonce`.
+- **Products element: Add to cart on cards** (1.0.7): `add_button` (`yes`/`no`, default `no`), `add_label`, `options_label`.
+  `FW_Shop_Render::card( $p, [ 'add_button' => true ] )` / `card_button( $p )`: a product with no options and no
+  add-ons gets `button[data-fw-shop-card-add=<variant id>]` (shop.js posts `cart/add` qty 1, updates
+  `[data-fw-shop-count]`, fires `fw-shop-cart-added`), the rest a "Choose options" link; nothing when not selling,
+  the price is hidden or it is out of stock.
+- **Add-on cut-outs** (1.0.7): each choice may carry `heap_id`, a see-through cut-out for elements that draw picks
+  onto the product (the Product Builder); 0 = none, fall back to `image_id`. Edited in the product's Add-ons table
+  ("Cut-out (optional)"), carried by the Shop JSON / Starter Sites as `heap` (an address).
 - **Product Form element** (1.0.6, `shop_product_form`, `shortcodes/shop-product-form/`): a product's order form on
   any page, "fill a box". Atts: `products` (array of `fw_product` ids in tab order, up to 8; several = size tabs),
   `start` (`first`/`last`), `tab_label` (`size` = the first fixed group's max / `title`), `show_excerpt`,
