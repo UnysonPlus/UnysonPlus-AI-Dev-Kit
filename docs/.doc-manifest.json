@@ -215,8 +215,8 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/scroll-reveal/includes/scroll-reveal-settings.php"
       ],
-      "hash": "3e3371367913cbd04585101ee66ce304",
-      "synced": "2026-12-13"
+      "hash": "e8229f9b695b9ab85c52c3c158bf3485",
+      "synced": "2026-12-23"
     },
     "animation-engine/scroll-text-highlight.md": {
       "kind": "ae-module",
@@ -246,7 +246,7 @@
       "src": [
         "{plugin}/framework/extensions/animation-engine/modules/scrollytelling/includes/scrollytelling-settings.php"
       ],
-      "hash": "2af0b2b4aa64458cb2b0ae107bf2eeb5",
+      "hash": "1002ae8c68f8d798974820c27f39d4f4",
       "synced": "2026-12-23"
     },
     "animation-engine/smooth-scroll.md": {

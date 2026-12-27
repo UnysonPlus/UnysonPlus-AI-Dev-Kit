@@ -19,7 +19,8 @@ reveal).
 
 Edge reveals (1.5.81), each with its own group: `scan` (dissolving-pixel band behind a glowing line) ·
 `cloud` (billowing cloud edge) · `soft` (feathered wipe). Pointer: `pointer` (only a circle around the
-pointer shows the element). 26 `mode` keys in all.
+pointer shows the element). `pixel_wipe` (1.6.35: a wave of squares covers the element, then clears off it;
+any element, Sections and Flexboxes too). 27 `mode` keys in all.
 
 ## Value shape
 
@@ -73,6 +74,11 @@ A clip wipe takes `"play": "scroll"` too (not `blinds` / `bars`): `{ "mode": "ir
 | `speed` (ms) | slider | `80` (40–300) | `pixelate` | Step speed. |
 | `block` | slider | `24` (8–80) | `dissolve` | Block size px. |
 | `speed` (ms) | slider | `40` (10–120) | `dissolve` | Batch delay. |
+| `size` | slider | `28` (8–120) | `pixel_wipe` | Square size px. |
+| `colour` | rgba-color-picker | `''` | `pixel_wipe` | Square colour; empty = the element's text colour. |
+| `direction` | select | `'left'` | `pixel_wipe` | Where the wave STARTS: `left` (left to right) · `right` · `up` (bottom to top) · `down` (top to bottom). |
+| `ragged` | slider | `50` (0–100) | `pixel_wipe` | 0 = straight front; higher = scattered. |
+| `duration` | slider | `1.2` (0.3–4) | `pixel_wipe` | Seconds for cover + clear; the element appears half way. |
 | `play` | select | `'view'` | wipes (not blinds/bars), scan/cloud/soft | `'view'` = once on scroll-in; `'scroll'` = scrubbed: open when the element's top reaches ~40% of the screen, closes on scroll back. Duration/delay/easing/replay are then ignored. |
 | `direction` | select | scan `down`, cloud `up`, soft `right` | scan/cloud/soft | `up` / `down` / `left` / `right`: the way the edge travels. |
 | `duration` | slider | 1.2 / 1.4 / 0.9 (0.3–3) | scan/cloud/soft | Seconds. |
@@ -123,3 +129,4 @@ A clip wipe takes `"play": "scroll"` too (not `blinds` / `bars`): `{ "mode": "ir
 - **Pointer** (`.sc-pointer-reveal`, `data-pr-*`): one document `pointermove` listener for all of them,
   a radial-gradient mask per element. Keeps working under reduced motion (visitor-driven). Decorative use
   only; never on text a reader needs.
+- **Pixel Wipe (1.6.35):** class `sc-pxw-reveal` + `data-pxw-size/-colour/-dir/-rag/-dur/-replay`; `static/js/effects/pixel_wipe.js` adds `is-pxw-on` (only then are the children hidden, so no script = nothing hidden), draws the squares on a `.sc-pxw-canvas` over the element and adds `is-pxw-shown` at half time; in view at 15%. Reduced motion → `is-pxw-fade` (a plain fade). Example: `"scroll_reveal":{"mode":"pixel_wipe","pixel_wipe":{"size":28,"direction":"left","ragged":50,"duration":1.2,"colour":"#14181f"}}`. Scrollytelling has the same change between scenes (`pixel_wipe` style).

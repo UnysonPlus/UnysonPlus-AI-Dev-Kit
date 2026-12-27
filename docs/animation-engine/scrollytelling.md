@@ -17,10 +17,10 @@ in Theme Settings → Animations → Effects.
 `crossfade` · `slide` · `zoom` · `clip_wipe` · `blur` · `ken_burns` · `parallax` · `pixelate` ·
 `push` · `cover` · `curtain` · `split` · `flip` · `cube` · `tilt` · `iris` · `barn` · `blinds` ·
 `dissolve` · `glitch` · `flash` · `duotone` · `zoom_blur` · `page_turn` · `scan` · `color_shift` ·
-`frame_sequence` · `horizontal_track` · `liquid` · `mist` (1.6.33+).
+`frame_sequence` · `horizontal_track` · `liquid` · `mist` (1.6.33+) · `pixel_wipe` (1.6.35+).
 
-**Directional styles** (`slide` · `push` · `cover` · `clip_wipe` · `curtain`) add a `direction`
-sub-option; `mist` adds its own fields (below); all others use the shared group only.
+**Directional styles** (`slide` · `push` · `cover` · `clip_wipe` · `curtain` · `pixel_wipe`) add a `direction`
+sub-option; `mist` and `pixel_wipe` add their own fields (below); all others use the shared group only.
 
 ## Value shape
 
@@ -87,9 +87,13 @@ Directional styles prepend `"direction": "auto"`.
 | `mist_x_phone` / `mist_y_phone` | slider | `50` / `50` | **`mist` only** — the point on the phone pictures. |
 | `mist_colour` | rgba-color-picker | `''` | **`mist` only** — cloud colour; empty = warm white. |
 | `mist_duration` | slider | `1.7` (0.6–3) | **`mist` only** — seconds; time-based, started when the scene changes (not scrubbed). |
+| `pxw_size` | slider | `32` (8–120) | **`pixel_wipe` only** — square size px. |
+| `pxw_colour` | rgba-color-picker | `''` | **`pixel_wipe` only** — empty = the text colour. |
+| `pxw_ragged` | slider | `50` (0–100) | **`pixel_wipe` only** — how scattered the wave front is. |
 
 ## Notes
 - **Drawing over the film (1.6.34+):** a Stage with an image-sequence or image backdrop sets `section.__storyFilm = {wrap, canvas|img, fit, count, restFrom, index, size:[w,h], atEnd, hold, repaint()}` (`restFrom` = first of the trailing copies of the last picture: same URL in the list, or identical files in a phone zip, found by md5 server-side → `cfg.phoneRest`; `atEnd` = index ≥ restFrom) and dispatches `upw:story-frame` `{index, count, atEnd}` on the section when a different picture is drawn. Put overlay canvases in `wrap` (they ride Backdrop Motion). `hold = true` keeps the film on its last picture while scrolling back; set it false and call `repaint()`. Used by [`hold_spray`](../shortcodes/hold-spray.md).
+- **Pixel Wipe (1.6.35+):** `data-story-pxw-size/-rag/-colour` + `data-story-dir` (the way the wave travels; default `right` = from the left edge). `static/js/effects/pixel_wipe.js` (`onActivate`) lays a `.upw-story-pxw` canvas over the layers' container, holds the old scene visible and the new one hidden (inline `!important`) while the squares cover, swaps at half time, then clears. Duration = 2 × `transition`. No wipe for the first scene, for a stacked layer (position not absolute/fixed: a Media Panel on phones) or under reduced motion. Example: `"scrollytelling":{"mode":"pixel_wipe","pixel_wipe":{"layout":"stage","pxw_size":24,"pxw_ragged":80,"pxw_colour":"#00B295","direction":"up","transition":0.7}}`.
 - **Mist (1.6.33+):** `data-story-mist` (base64 JSON `{pics, phone, x, y, px, py, colour, dur}`); `static/js/effects/mist.js` draws a WebGL layer `.upw-story-backdrop.upw-story-mist` (a still `<img>` + canvas) behind the scenes; the Stage gets `upw-story--has-backdrop` (light text). Pictures load within 250% of the viewport. No WebGL / a CORS-tainted picture / a lost context → a plain swap. Reduced motion → the core's new `FX[style].onPlain(section, scenes)` hook gives each plain scene its picture (`upw-story--mist-plain`, full-width centred scenes). Example: `"scrollytelling":{"mode":"mist","mist":{"layout":"stage","progress":"menu","scene_names":"Salt\nFig\nCedar","menu_phone_all":"yes","mist_pictures":[{"attachment_id":"12","url":"…"},…],"mist_x":50,"mist_y":18}}`.
 
 - **Panel layout:** build the Section with **two columns**: one stacks N media layers, the other
