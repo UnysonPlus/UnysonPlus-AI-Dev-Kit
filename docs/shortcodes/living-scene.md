@@ -54,6 +54,7 @@ A photo that comes alive, drawn in one WebGL pass over the real `<img>`: a surfa
 - The `<img class="sc-living__img">` is the picture first (LCP, SEO, no-JS, no WebGL, reduced motion, context loss). The canvases fade in over it (`.is-living-live`); `.is-living-still` = staying on the picture.
 - Layer modules load on demand from the element's `static/js/`: `ls-koi.js`, `ls-pads.js`, `ls-fall.js` (registered with `window.upwLiving.define(name, factory)`; a factory returns `{ update(dt), draw(ctx), shadow(ctx), resize() }`, or for a creature drawn in WebGL `drawGL(gl, isShadow)`, which renders into the scene's body / shadow targets that the water then bends). A scene starts when it is within 300 px of the screen, pauses off screen and when the tab is hidden.
 - `window.upwLivingScan(ctx)` starts scenes added later (AJAX, builder preview).
+- Page speed (1.0.3): boot waits for `load` + `requestIdleCallback` (timeout 2.5 s); the main picture is fetched as a Blob and decoded with `createImageBitmap` (`imageOrientation:'flipY'`, capped at 1280 px wide on low quality / 2560 on high) because a bitmap or upload from an `<img>` decodes on the main thread (~400 ms on a throttled phone). Koi photos are `img.decode()`d first; one texture per photo per WebGL context, at most one built per 50 ms; the pad shades bake one per task. Low quality (Auto on phones / weak devices) starts at `scaleDown 0.75` and draws every other frame (30 fps). Measured on a koi-pond hero: mobile TBT with the scene = TBT with it blocked (~100 ms).
 
 ## Ready-to-use example
 ```json
