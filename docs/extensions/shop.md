@@ -120,6 +120,13 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   add-ons gets `button[data-fw-shop-card-add=<variant id>]` (shop.js posts `cart/add` qty 1, updates
   `[data-fw-shop-count]`, fires `fw-shop-cart-added`), the rest a "Choose options" link; nothing when not selling,
   the price is hidden or it is out of stock.
+- **Refunds from the order** (1.0.9): `FW_Shop_Refunds::make( $order_id, { items: { item_id: qty }, shipping: bool|amount,
+  amount: null|float, restock, reason, online } )` → true|WP_Error; `suggest()` (item share after discount + delivery +
+  added tax, capped at `left()`), `shipping_left()`, `refunded_qty()`, `restocked_qty()`. Money through
+  `FW_Payments::refund( charge, amount, { online, note } )`; no charge → `applied()` directly. Meta `refunds[]`
+  { at, by, amount, items, shipping, restock, reason, how online|recorded } and `restocked` { item_id: qty };
+  `give_back_stock()` skips restocked qty. `FW_Shop_Refunds::$current` is set during `unysonplus_shop_order_refund`
+  (the email adds "For:" and "Reason:"). Admin: Refund panel on the order screen, `do=refund`.
 - **Products in a row on phones** (1.0.8): element att `phone_columns` and setting `phone_columns` (1|2, default 1, capped at
   `columns`). `FW_Shop_Render::grid_open( $columns, $phone = 1 )` adds `fw-shop-grid--phone-2`, which keeps two columns at
   480px and narrower (smaller titles, the card button wraps). `grid()` takes `phone_columns` too.
