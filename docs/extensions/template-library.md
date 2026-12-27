@@ -85,9 +85,12 @@ Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-temp
   'terms' => [ '<shortcode>' => [ '<att>' => '<taxonomy>' ] ] ]`. Export runs only when pages are exported; `$ctx['page']( $id )`
   gives a page's key (or ''), `$ctx['need']( $slug )` adds an extension to `requires.extensions`; media URLs in the data
   are bundled and tokenised like the pages'. `terms` turns those element attributes' term ids into
-  `{{upk:term:<taxonomy>.<slug>}}` tokens (resolved by slug on import; a slug not on the site → `''`). Import is step
+  `{{upk:term:<taxonomy>.<slug>}}` tokens (resolved by slug on import; a slug not on the site → `''`). `posts` (1.1.19+,
+  `[ '<shortcode>' => [ '<att>' => '<post type>' ] ]`) does the same for post ids: `{{upk:post:<type>.<slug>}}`,
+  resolved through the `map` the part's import returns (`[ '<type>.<slug in the file>' => new id ]`, so a renamed post
+  still matches), else by slug on the site. Import is step
   `data` (after `create`, before `content`); it gets the resolved data and `$ctx['page_id']( $key )`, `$ctx['status']`,
-  and returns `[ 'posts' => ids, 'terms' => ids, 'options' => [ name => value before ], 'warnings' => [] ]`; undo deletes
+  and returns `[ 'posts' => ids, 'terms' => ids, 'options' => [ name => value before ], 'warnings' => [], 'map' => [] ]`; undo deletes
   the posts and terms and restores each option only if it still holds what the import left. A part whose extension is
   off (or unregistered) is skipped with a note. `FW_Template_Library_Package::data_parts()` lists them. The one part so
   far is the Shop's (`FW_Shop_Starter_Site`, see `shop.md`).

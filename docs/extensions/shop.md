@@ -111,9 +111,32 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   to cart form (`FW_Shop_Addons::picker()`); it fires `fw-shop-addons-full` and sets `is-full` on a filled group.
   Carried by the Shop JSON (stock links as `{ product handle, sku, attrs }`), not the CSV.
 - **REST** `fw-shop/v1` (403 in catalog mode): `GET cart`, `POST cart/add` (`variant, qty, addons`),
-  `POST cart/price` (same body; the line's price, adds nothing), `POST cart/set` (`line` key or `variant`, `qty`),
-  `POST cart/coupon`, `POST checkout/quote`, `POST checkout`. Answers carry the pages' own HTML (`FW_Shop_Pages`). Logged-in browsers
+  `POST cart/price` (same body; the line's price, adds nothing; `partial: 1` prices unfinished picks without the
+  "choose at least" check and adds `receipt: [ { label, qty, price_html } ]`), `cart/add` answers with `line` (the key), `POST cart/set` (`line` key or `variant`, `qty`),
+  `POST cart/coupon`, `POST checkout/quote`, `POST checkout`. The checkout script calls `checkout/quote` on change of any `[data-fw-shop-requote]` field and, debounced 600 ms, on input (the postcode); a submit while the address is unpriced or a quote is in flight waits for it and, when the choices or summary HTML changed, shows `fwShop.requoted` instead of placing (the server still refuses a stale `shipping_method`). Answers carry the pages' own HTML (`FW_Shop_Pages`). Logged-in browsers
   send `X-WP-Nonce` from `admin-ajax.php?action=fw_shop_nonce`.
+- **Product Form element** (1.0.6, `shop_product_form`, `shortcodes/shop-product-form/`): a product's order form on
+  any page, "fill a box". Atts: `products` (array of `fw_product` ids in tab order, up to 8; several = size tabs),
+  `start` (`first`/`last`), `tab_label` (`size` = the first fixed group's max / `title`), `show_excerpt`,
+  `heading_tag`, `button_label`, `reset_label` (empty = no button), `after_add` (`open` = open the header Shop Cart
+  when its icon is visible / `message`), `columns` (2-6), `show_box`, `lid_label`, `lid_sublabel`, `box_color`,
+  `band_color`, `show_receipt`, `receipt_title`. Each add-on group renders as photo cards with -/+ steppers; the
+  receipt is drawn and summed from the cards at once (`data-price`, group `data-free`, wrapper `data-money`), then the server's `cart/price` with `partial` replaces the sum; `FW_Shop_Render::assets()` registers `fw-shop` with `fw:ext:asset-optimizer:protected_classes` so the purge keeps the JS-only rules (mini cart lines, box states); the box view uses the first
+  repeatable group with a fixed max (1-24). Sells the default variant, qty 1. Events (bubbling):
+  `fw-shop-addons-change` {group, count, max, picks}, `fw-shop-addons-full`, `fw-shop-cart-added` {line, count,
+  variant, picks}. Assets `static/js/product-form.js` + `static/css/product-form.css`, loaded by the element's
+  `static.php` (all shop assets go through `FW_Shop_Render::uri( '/static/…' )`, which serves the `.min` copy unless `SCRIPT_DEBUG`; card images use `wp_get_attachment_image` with `sizes` following the columns). Starter Sites carry its product ids as `{{upk:post:fw_product.<handle>}}` (the shop part declares
+  `posts`; a renamed product is mapped through the part's `map`). Full contract: the element's `AGENTS.md`.
+- **Header Cart element** (1.0.6, `FW_Shop_Header_Cart`): `shop_header_cart` through the theme's
+  `unysonplus_hf_elements` (header and footer). Settings `cart_icon` (icon, default lucide shopping-bag), `cart_label`
+  (text; empty = icon only with a screen-reader "Cart"), `cart_count` (`items` default / `always` / `never`),
+  `cart_open` (`panel` default / `link`), `cart_title`. Renders `.fw-shop-hcart` > `a.fw-shop-hcart__btn` (href = the
+  cart page, `aria-expanded`) + `.fw-shop-hcart__count[data-fw-shop-count][data-n]` + `.fw-shop-hcart__panel[hidden]`
+  > `.fw-shop-mini[data-fw-shop-mini]`. The panel is `FW_Shop_Pages::mini_cart_inner()` from `GET cart?mini=1`
+  (and `cart/set` with `mini` → `{ mini }`), so page caches are safe. Script: `setCount()` writes every count and
+  fires `fw-shop-cart-changed` on `document`; an open panel re-reads. Nothing renders unless selling. CSS exempts it
+  from the theme's narrow-header shrink (`overflow: hidden` + ellipsis clipped the icon to 3px); phone panel is
+  fixed under the header row (`--fw-shop-hcart-top`).
 - **Import / Export** (`FW_Shop_Import_Export`; Shop → Import / Export): `export()` → the Shop file
   `{ format: 'unysonplus-shop', version, settings, categories, products }`; `csv_rows()` (one row per variant;
   columns `COLUMNS`); `from_csv( $rows )`; `import( $package, $dry )` → `{ created, updated, variants, categories,
@@ -121,12 +144,13 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
 - **Starter Sites** (1.0.5, `FW_Shop_Starter_Site`): the `shop` part of `fw_starter_site_parts` (see
   `template-library.md`). Export = the Shop file minus `order_email` / `enquiry_email` / `low_stock_email`, with the
   Cart / Checkout ids as page keys, each product's `order` = its place in the shop sort (copies are all new, so "newest
-  first" would reverse them), `selling` (→ needs `payments`) and the delivery zones; only when the site has products.
+  first" would reverse them), `selling` (→ needs `payments`), the delivery zones and `payments` (`fw_ext_payments` currency + the offline method's
+  label / instructions when on; no keys); only when the site has products.
   Import renames a product whose handle is taken here (`-2`, `-3`…; add-on stock links follow), because `import()`
   would update it and a Starter Site only adds; keeps the site's own settings when it already has products; saves zones
-  only when there are none; `start_selling()` when the template sold (with a "set up Payments" warning). The
+  only when there are none; on a site with no products sets the currency, and the offline method when no method is on; `start_selling()` when the template sold (with a "set up Payments" warning). The
   `shop_products` element's `categories` travel as `{{upk:term:fw_product_cat.<slug>}}`. Undo removes the new products
-  and categories and restores `fw_ext_shop` / `fw_ext_shop_shipping`.
+  and categories and restores `fw_ext_shop` / `fw_ext_shop_shipping` / `fw_ext_payments`.
 - **Admin:** menu **Shop** (`fw-shop`): Products, Categories, Tags, **Stock** (`fw-shop-stock`; type `+5`, `-2`
   or a count, with a reason; a history per variant), **Enquiries** (`fw-shop-enquiries`), **Import / Export**
   (`fw-shop-import-export`), **Settings** (`fw-shop-settings`; the selling switch), and once selling **Orders**
@@ -159,7 +183,15 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
 2. Turn on at least one provider in Payments (`offline` = bank transfer needs no account). Currency, coupons, tax
    and invoices are set in Payments, not here.
 3. Delivery: `FW_Shop_Shipping::save( [ … ] )`, or leave empty for free delivery everywhere.
-4. Put `[shop_cart_link]` in the header (or a menu link to `FW_Shop_Cart::url()`).
+4. Put the **Shop Cart** header element in the header (1.0.6+): in `header_main` (or `header_topbar`), add
+   `[ 'element_type' => [ 'element' => 'shop_header_cart', 'shop_header_cart' => [ 'cart_icon' =>
+   FW_Shop_Header_Cart::default_icon(), 'cart_label' => '', 'cart_count' => 'items', 'cart_open' => 'panel',
+   'cart_title' => '' ] ] ]` to the right column, after the menu. Elsewhere (a menu, a sidebar) use
+   `[shop_cart_link]` (or a menu link to `FW_Shop_Cart::url()`). Don't use the WooCommerce `mini_cart` element for
+   the Shop: it reads WooCommerce's cart.
+5. To sell a build-a-box product from the home page (or any page), add the **Product Form** element with the
+   size products in tab order: `[ 'type' => 'simple', 'shortcode' => 'shop_product_form', 'atts' => [ 'products' =>
+   [ '34', '36', '38' ], 'start' => 'last', 'lid_label' => 'Shop name' ] ]`.
 
 ## Notes / gotchas
 
