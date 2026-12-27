@@ -120,6 +120,7 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   add-ons gets `button[data-fw-shop-card-add=<variant id>]` (shop.js posts `cart/add` qty 1, updates
   `[data-fw-shop-count]`, fires `fw-shop-cart-added`), the rest a "Choose options" link; nothing when not selling,
   the price is hidden or it is out of stock.
+- **Product Form box** (1.0.10): the items in the box stand `--fw-shop-pf-lift` (default `12px`, set on `.fw-shop-pf__box`) above the floor via the `translate` property, and settle to the floor when `.is-closed`; the landing squash animates `scale` only, so a theme may change the item's resting `transform`. Do not add a second lift in a theme (it would replace this one).
 - **Refunds from the order** (1.0.9): `FW_Shop_Refunds::make( $order_id, { items: { item_id: qty }, shipping: bool|amount,
   amount: null|float, restock, reason, online } )` → true|WP_Error; `suggest()` (item share after discount + delivery +
   added tax, capped at `left()`), `shipping_left()`, `refunded_qty()`, `restocked_qty()`. Money through
