@@ -21,6 +21,11 @@ inside `.upw-preloader`); the CSS is injected via `wp_add_inline_style`; the JS 
 `preloader_min` / `preloader_fade`); custom JS may call **`window.upwPreloaderDone()`** to finish
 early. Admin-only (raw code); reproduces art-directed loaders the built-in styles can't.
 
+**End signal (1.6.43+):** at the moment the overlay gets `is-done`, `preloader.js` sets
+`window.upwPreloaderEnded = true` and dispatches `upw:preloader-done` on `document`. Entrance elements wait for it
+(Light Sweep does: no `.upw-preloader` → start at once; else the event, or a MutationObserver on `.is-done` for older
+engines, with a 10 s fallback).
+
 ## Value shape
 
 Theme Settings options (enable lives in the `animation_preloader` multi; the rest are sibling options):
