@@ -9,6 +9,8 @@ studio-workspace.mjs` (kit side, routes in `serve.mjs` under `/studio/workspace`
 ```
 <workspace>/                     KINETIC_WORKSPACE, else the folder chosen in File › Projects › Change…,
                                  else Documents/Kinetic Scenes (the real Documents: Windows lets it move drives)
+                                 The Studio, the CLI and the MCP tools all use the same folder; on Windows the
+                                 Documents location is read from the registry (instant), PowerShell only as a fallback
   <project>/
     scene.json                   the scene; media referred to as "media/…" (relative to the project)
     notes.md                     the plan, what was decided, what is left (the person's and the agent's)
