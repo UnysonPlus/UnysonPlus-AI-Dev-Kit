@@ -39,7 +39,7 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   `sync( $product_id, $rows, $reason )` (makes the rows EXACTLY these), `key( $attrs )`, `label()`.
 - **Stock** (`FW_Shop_Stock`; tables `fw_shop_stock_log`, `fw_shop_holds`): `change( $variant_id, $delta, $reason,
   $note, $ref )`, `set( $variant_id, $qty, $reason, $note )`, `available()`, `status()`, `can_buy( $variant, $qty )`,
-  `hold( $variant_id, $qty, $token, $minutes? )` / `commit( $token, $ref )` / `release( $token )`, `held()`,
+  `hold( $variant_id, $qty, $token, $minutes? )` / `commit( $token, $ref )` / `release( $token )`, `held()`, `prime_held( $ids )`,
   `history( $args )`, `reasons()` (first, restock, adjust, damaged, returned, sale, refund, import, pos). The ONLY
   place a stock number changes. One email when a variant reaches its low level.
 - **Digital files** (`FW_Shop_Files`; table `fw_shop_downloads`): uploads kept in `uploads/unysonplus/shop-files/`
@@ -120,6 +120,23 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   add-ons gets `button[data-fw-shop-card-add=<variant id>]` (shop.js posts `cart/add` qty 1, updates
   `[data-fw-shop-count]`, fires `fw-shop-cart-added`), the rest a "Choose options" link; nothing when not selling,
   the price is hidden or it is out of stock.
+- **Seats** (1.0.11, `FW_Shop_Seats`; product meta key `seats`; public page `/extensions/shop/seats`): a product
+  sold seat by seat, one product per performance. Settings `{ on, layout (text), bands [{ key, name, price, color }],
+  stage, limit, standing { name, count, price }, prefix, built }`. Layout: one row per line, `A 1-14` / `14-1` /
+  `1-6,9-14`, then `band Name [numbers]`, `gap 7`, `offset 1`, `restricted`, `wheelchair`, `companion`, `house`
+  (enabled 0, never sold); `section Name` (labels become "Name A7"), `space`. `parse( $text, $bands )` →
+  `{ sections, seats, errors }`; `plan( $id )`; `generate( $id, $confirm )` makes one variant per seat (option
+  "Seat", stock 1 when new, existing keep stock) + one standing variant (count delta from `built.standing`), sets
+  `manage_stock` 1 / `backorders` no; refuses with `WP_Error fw_shop_seats_sold` (data = labels) to delete sold
+  seats unless `$confirm`; `copy( $from, $to )`; `map( $id )` → `{ bands, sections [{ name, rows [{ name, offset,
+  seats [{ id, label, n, x, band, kind seat|wheelchair|companion, restricted, state free|taken|house, price }] }] }],
+  standing, free, total, limit, stage }` (taken = stock − holds ≤ 0; never buyer data); `add( $id, $seat_ids,
+  $standing )` → `{ ok, added, taken, message }` within `limit`. REST `GET seats?product=ID` (public, no-store, + 
+  `in_cart`, `selling`), `POST seats/add` (`product, seats[], standing`). No cart holds (checkout holds only); the
+  limit is enforced on add and as a cart notice (filter `unysonplus_shop_cart`) that blocks checkout; no low-stock
+  mail for seated products. Admin box "Seating plan"; a seated product (or one with > 200 variants) is saved
+  without touching its variants. `FW_Shop_Stock::prime_held( $ids )` reads holds for many variants in one query
+  (used by `FW_Shop_Products::get()`). JSON import/export carry `seats`; CSV does not.
 - **Product Form box** (1.0.10): the items in the box stand `--fw-shop-pf-lift` (default `12px`, set on `.fw-shop-pf__box`) above the floor via the `translate` property, and settle to the floor when `.is-closed`; the landing squash animates `scale` only, so a theme may change the item's resting `transform`. Do not add a second lift in a theme (it would replace this one).
 - **Refunds from the order** (1.0.9): `FW_Shop_Refunds::make( $order_id, { items: { item_id: qty }, shipping: bool|amount,
   amount: null|float, restock, reason, online } )` → true|WP_Error; `suggest()` (item share after discount + delivery +
