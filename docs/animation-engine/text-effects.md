@@ -77,4 +77,9 @@ ACTIVE**.
 - Multi-select `trigger` (reveal family, scramble, typewriter, countup, splitflap, matrix) accepts
   several of `view`/`load`/`click`/`hover`; single-select `trigger` (marker, strikebox, outline_fill,
   width_sweep, fill_sweep, color_wave, vf_weight) is one of `view`/`hover`.
+- The split (`wrapPieces` / `wrapLines` in `text-effects-core.js`, used by the reveal family, `matrix` and `splitflap`)
+  splits each text node in place, so inline markup (`<em>`, `<strong>`, `<a>`, `<br>`) is kept (AE 1.6.42+; before, it
+  flattened to `textContent`). `lines` measures each word's rendered top and wraps them in `.upw-text-line`; an inline
+  element that runs across a break is split into a shallow copy per line (its `id` stays on the first). Pieces inherit
+  a link's underline. `scramble` and `typewriter` still work on plain text.
 - `gradient_flow` *is* "the gradient" effect — there is no separate `gradient`.

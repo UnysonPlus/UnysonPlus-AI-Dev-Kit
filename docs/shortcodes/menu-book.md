@@ -43,6 +43,7 @@ Shop products as an open menu book. The product categories are tabs (a real ARIA
 ## Notes
 - Also takes the shared **Advanced** tab (`css_class`, `css_id`, `css_style`, position…) on its own outer tag.
 - Markup: `.sc-mbk > .sc-mbk__tabs[role=tablist] > button.sc-mbk__tab[role=tab][aria-controls]` + `.sc-mbk__book > .sc-mbk__page--l (.sc-mbk__panel[role=tabpanel] > title, p description, ul > li.sc-mbk__item[data-line] > .sc-mbk__name (a.sc-mbk__link > b, span text, span.sc-mbk__stamp) + .sc-mbk__gp (weight, em price) + button.sc-mbk__add[data-variant] | a.sc-mbk__choose; p.sc-mbk__result[role=status]) + i.sc-mbk__spine + .sc-mbk__page--r[aria-hidden] (figure > img.sc-mbk__photo + figcaption.sc-mbk__caption) + .sc-mbk__leaf`. The name link carries a class so the theme's `a:not([class])` underline rule does not reach it.
+- The stamp sits in `.sc-mbk__name`, at the top-right of the name's row (1.0.1+), so it never covers the description, the weight, the price or the button.
 - CSS variables on `.sc-mbk`: `--mbk-paper`, `--mbk-ink`, `--mbk-accent`, `--mbk-tab`.
 - Events after an add: `fw-shop-cart-added` (bubbles) and `fw-shop-cart-changed` on document; every `[data-fw-shop-count]` gets the count. A refused add shows its message in `.sc-mbk__result.is-error`.
 - Without JavaScript every panel is shown one under the other and the tabs and leaf are hidden. Re-init after AJAX: `window.upwMenuBookInit(scope)` (also runs on `fw:shortcode:render`).
