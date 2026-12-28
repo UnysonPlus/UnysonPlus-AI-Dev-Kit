@@ -12,7 +12,7 @@ Shop products as buttons beside an enamel kitchen scale (an inline SVG). Each ta
 - Prices are not worked out in the page beyond a display sum of the buttons' prices; the cart prices the lines when they are added.
 - While the shop is not selling online (`FW_Shop_Settings::selling()` false) the Add button is not printed; the scale still weighs.
 - Put `[shop_cart_link]` or the header Shop Cart in the header: `after_add: stay` bumps it and opens it when it can be seen.
-- One per section; it takes the section's width (buttons left, scale right; stacked at 760 px and below).
+- One per section; it takes the width it is given. From 820 px wide (the element's own width, a container query) the buttons sit left, lined up with the scale's body, and the scale right; narrower, they stack (buttons, then the scale), so it also works in a narrow column. The scale shrinks to 280 px at a 760 px screen.
 
 ## Atts
 | key | type | default | value shape / choices | what it does |
