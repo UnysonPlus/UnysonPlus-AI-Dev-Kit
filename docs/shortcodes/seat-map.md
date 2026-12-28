@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# `seat_map` — Seat Map
+
+A seating plan to book on. Draws a Shop performance's plan (`FW_Shop_Seats::map()`) as an SVG: the stage on top, each section with its rows (row letters both sides), aisles from the plan's gaps, seats as chairs or dots in their price band's colour. Taken (sold or held at checkout) = grey, house seats = pale grey, wheelchair / companion / restricted-view marks, picked = `--seats-pick` with a tick, already in this cart = faded pick colour. Click / tap / keyboard picks; **Best available** finds N free seats together; standing places get a − / + counter; **Add to cart** posts the pick to `fw-shop/v1/seats/add`. The plan re-reads `fw-shop/v1/seats` every `refresh` s (and on tab return) and drops picks someone else bought. With `source: category` a date picker swaps performances. Needs Animation Engine 1.6.24+ and the Shop 1.0.11+.
+
+**A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/seat-map/`). On a site without it, install it first: `describe_element` says so. Without the Shop 1.0.11 it renders nothing (an editor notice says so). Products without a seating plan are skipped; none left = nothing renders.
+
+## Build rules
+- **Seats first, in the Shop:** each performance is an `fw_product` whose **Seating plan** (`_fw_shop` meta `seats`: bands, layout lines, standing, limit, prefix) has been made into variants ("Make seats"). See [the Shop doc](../extensions/shop.md) → Seats and the public page `/extensions/shop/seats`. The element never makes seats.
+- A run of dates: one product per date (Copy to another performance), all in one `fw_product_cat`, then `source: category` + `categories`. Order them with the products' menu order (`orderby: menu`).
+- Normal-width section; the plan scales to the column (seats capped ~32 px wide, min ~24 px: a wide room scrolls sideways on phones, opening centred).
+- Keep `button_style` on a Theme Settings button preset.
+- Selling off (`FW_Shop_Settings::selling()` false) → the button is a "See it" link to the performance; price hidden by Catalog Mode → no prices, no total.
+
+## Atts
+| key | type | default | value shape / choices | what it does |
+|---|---|---|---|---|
+| `source` | select | `one` | `one` `category` | One performance, or a category's performances with a picker. |
+| `products` | multi-select | `[]` | one `fw_product` id (limit 1) | For `one`. |
+| `categories` | multi-select | `[]` | `fw_product_cat` term ids | For `category` (max 60 products, seated only). |
+| `orderby` | select | `menu` | `menu` (menu_order, then oldest) `title` `date` (newest) | Picker order. |
+| `picker_label` | text | `''` | | Words before the dates; empty = none (group `aria-label` "Choose a performance"). |
+| `heading` / `heading_tag` | text / select | `''` / `h2` | `h2` `h3` `p` | Empty heading = the performance's title (swaps with the picker). |
+| `shape` | select | `chair` | `chair` `round` | Seat drawing. |
+| `numbers` | switch | `no` | | Seat numbers on the seats (always in the tooltip / aria-label). |
+| `legend` | switch | `yes` | | Price key (bands + prices) + Taken + Your pick. |
+| `best` | switch | `yes` | | "Find me N seats together" form (`max` = the seat limit or 10). |
+| `no_orphan` | switch | `yes` | | Best available skips a run that leaves one free seat at its side. |
+| `refresh` | slider | `20` | 10–120 s | Taken-seat re-read interval. |
+| `panel_bg` | color | `''` | | Set → `.sc-seats--boxed` (rounded box). |
+| `text_colour` / `picked` / `taken` / `stage_colour` | color | `''` | | `--seats-ink` / `--seats-pick` (fallback `var(--color-primary)`) / `--seats-taken` (#c9ced6) / `--seats-stage` (#1c1e22). |
+| `button_style` | select | `''` | `btn-<slug>` | No style → `.sc-seats__add--plain` (round, pick colour). |
+| `button_label` | text | `''` | | Empty = "Add to cart". |
+| + the shared Advanced tab | | | | |
+
+## Behaviour
+- Server prints the shell (head + `aria-live` free count, picker `a[data-show]` links, key, empty `[data-plan]` with a `<noscript>` list of performance links, tooltip, bar) and the first performance's map in `data-seats` (shows, map, api, ajax, cart, selling, editor, shape, numbers, best, orphan, refresh, heading, money sample, strings `t`). The plan draws from it at once, then one REST read for the live state + `in_cart`.
+- Seats: `<g role="button" aria-pressed aria-disabled>` with a roving `tabindex` (one Tab stop). ←→ along the row, ↑↓ to the nearest x in the next row, Home/End, Enter/Space toggles; tooltip on hover / focus (label, band, price, flags, state).
+- Seat limit counts picks + standing + seats already in the cart; the server and the cart (`unysonplus_shop_cart` notice) enforce it too. **No cart holds:** seats are held only at checkout, so the refresh can take a picked or carted seat away (message "Seat X was just taken…").
+- Best available: runs of free `kind: seat` seats with consecutive `x` (an aisle breaks a run); score = |row − 35 % depth| × 1.2 + |centre − room middle| × 0.35 + 4 per restricted seat; lowest wins.
+- Total: sum of the seats' prices (sale price when a sale runs), formatted from a band's own price text (decimals / separators / symbol position). The cart prices them again.
+- Requests are ticketed: only the newest answer applies, so a refresh for a performance just left never redraws it.
+- Events: document `fw-shop-cart-changed` `{count}`; root `fw-shop-cart-added` (bubbles) `{line:'', count, variant}`. Counts `[data-fw-shop-count]` get text + `data-n`.
+- Editor / Live Editor (`fw_is_editor_context()`): `is-seats-still`, drawn from the inline map, no requests, no picking. Reduced motion: no transitions / animations. Re-boots on `fw-live-editor:render`.
+- Classes: `.sc-seats__head` `__title` `__count` `__shows` `__show` `__key` `__plan` `__svg` `__stage` `__sec` `__rowname` `__seat` (`.is-taken` `.is-house` `.is-mine` `.is-picked` `.is-fresh`) `__tip` `__bar` `__best` `__find` `__standing` `__step` `__sum` `__picked` `__total` `__go` `__clear` `__add` `__note`.
+
+Public page: https://docs.unysonplus.com/animation-engine/seat-map
