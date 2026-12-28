@@ -31,7 +31,7 @@ A wall of Shop product pictures (a grid of links, one per product, with name + p
 | `dim` | switch | `yes` | | Others at `brightness(.62)` on hover (hover devices). |
 | `overlay` / `overlay_logo` / `overlay_tag` | text / upload / select | `''` / — / `h1` | `h1` `h2` `p` | Centred mark; visually hidden ≤ 860 px (still read). |
 | `hint` | text | `''` | | Small line at the bottom. |
-| `stage_x` / `stage_y` | slider | `33` / `50` | 20–80 / 30–70 % | Picture centre up close (desktop). |
+| `stage_x` / `stage_y` | slider | `33` / `50` | 20–80 / 30–70 % | Picture centre up close (desktop). Past 50 the panel moves to the left; the picture grows (up to 1.3×) to reach both screen edges. |
 | `stage_zoom` / `phone_zoom` | slider | `106` / `80` | 90–160 / 60–140 % | Of a cover box of the stage (desktop) / of the top 62 % (phone, centred at 50 % / 29 %). |
 | `kind` | select | `category` | `category` `none` | Small line above the name. |
 | `name_tag` | select | `h2` | `h2` `h3` `p` | |
