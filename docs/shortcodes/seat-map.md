@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # `seat_map` — Seat Map
 
-A seating plan to book on. Draws a Shop performance's plan (`FW_Shop_Seats::map()`) as an SVG: the stage on top, each section with its rows (row letters both sides), aisles from the plan's gaps, seats as chairs or dots in their price band's colour. Taken (sold or held at checkout) = grey, house seats = pale grey, wheelchair / companion / restricted-view marks, picked = `--seats-pick` with a tick, already in this cart = faded pick colour. Click / tap / keyboard picks; **Best available** finds N free seats together; standing places get a − / + counter; **Add to cart** posts the pick to `fw-shop/v1/seats/add`. The plan re-reads `fw-shop/v1/seats` every `refresh` s (and on tab return) and drops picks someone else bought. With `source: category` a date picker swaps performances. Needs Animation Engine 1.6.24+ and the Shop 1.0.11+.
+A seating plan to book on. Draws a Shop performance's plan (`FW_Shop_Seats::map()`) as an SVG: the stage on top, each section with its rows (row letters both sides), aisles from the plan's gaps, seats as chairs or dots in their price band's colour. Taken (sold or held at checkout) = grey, house seats = pale grey, wheelchair / companion / restricted-view marks, picked = `--seats-pick` with a tick, already in this cart = faded pick colour. Click / tap / keyboard picks; **Best available** finds N free seats together; standing places get a − / + counter; **Add to cart** posts the pick to `fw-shop/v1/seats/add`. The plan re-reads `fw-shop/v1/seats` every `refresh` s (and on tab return) and drops picks someone else bought. With `source: category` a date picker swaps performances. **Since 1.0.1 a 3D room sits above the plan** (`room: yes` default): raked, curved stalls, further sections as balconies, a stage with an arch, parting curtains and a backdrop, the seats as ONE InstancedMesh in band colours; a click picks through the plan and flies the camera to the seat's eye height. Needs Animation Engine 1.6.24+ and the Shop 1.0.11+.
 
 **A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/seat-map/`). On a site without it, install it first: `describe_element` says so. Without the Shop 1.0.11 it renders nothing (an editor notice says so). Products without a seating plan are skipped; none left = nothing renders.
 
@@ -28,6 +28,14 @@ A seating plan to book on. Draws a Shop performance's plan (`FW_Shop_Seats::map(
 | `no_orphan` | switch | `yes` | | Best available skips a run that leaves one free seat at its side. |
 | `refresh` | slider | `20` | 10–120 s | Taken-seat re-read interval. |
 | `panel_bg` | color | `''` | | Set → `.sc-seats--boxed` (rounded box). |
+| `room` | switch | `yes` | | The 3D room above the plan. |
+| `room_phone` | select | `tap` | `tap` `show` `none` | ≤ 760 px: a "See the room in 3D" button / as desktop / no room. |
+| `room_height` | slider | `62` | 40–90 % of the viewport | Min 380 px, max 860 px. |
+| `room_curve` | slider | `60` | 0–100 | Rows' circle radius 44 m (0 = straight) down to 10 m. |
+| `room_backdrop` | upload (image) | — | `{attachment_id,url}` | Stage picture, cover-fitted; empty = a canvas evening sky. |
+| `room_curtains` | switch | `yes` | | Part 2.4 s after load (open at once under reduced motion). |
+| `room_fly` | switch | `yes` | | Fly on a pick from the room, the plan or Best seats. |
+| `room_wall` / `room_curtain` / `room_trim` | color | `''` | | #24161b / #7a0f1a / #c9a24a. |
 | `text_colour` / `picked` / `taken` / `stage_colour` | color | `''` | | `--seats-ink` / `--seats-pick` (fallback `var(--color-primary)`) / `--seats-taken` (#c9ced6) / `--seats-stage` (#1c1e22). |
 | `button_style` | select | `''` | `btn-<slug>` | No style → `.sc-seats__add--plain` (round, pick colour). |
 | `button_label` | text | `''` | | Empty = "Add to cart". |
@@ -41,7 +49,8 @@ A seating plan to book on. Draws a Shop performance's plan (`FW_Shop_Seats::map(
 - Total: sum of the seats' prices (sale price when a sale runs), formatted from a band's own price text (decimals / separators / symbol position). The cart prices them again.
 - Requests are ticketed: only the newest answer applies, so a refresh for a performance just left never redraws it.
 - Events: document `fw-shop-cart-changed` `{count}`; root `fw-shop-cart-added` (bubbles) `{line:'', count, variant}`. Counts `[data-fw-shop-count]` get text + `data-n`.
+- **3D room:** `seat-map.js` loads `seat-map-3d.js` (`window.UPWSeats3D`) when the room is within 300 px of the viewport (phones: on the button), which loads `static/js/vendor/seat-three.min.js` (three.js r186 subset + RoomEnvironment → `window.UPW_SEATS_THREE`, ~590 KB; URL filter `fw_shortcode_seat_map_three_src`) with a fetch-progress bar; `renderer.compileAsync` before the canvas fades in; renders on demand only (dirty flag, tweens), paused off-screen. Free seats glow via a per-instance `aGlow` emissive term (`onBeforeCompile`, `vColor.rgb`). The plan owns the selection: the room calls `onPick(id)` → `toggle()`, and `paint()` → `room.sync()` (rAF-batched); `draw()` → `room.setMap()`. Raycast on the InstancedMesh; drag = limited look-around (yaw ±0.6, pitch ±0.25). Overview: a cutaway from high behind the room (walls/ceiling face inwards); portrait: closer and higher. No WebGL / `room_phone: none` on a phone → the room hides. Canvas `role=img` with a label; the plan stays the accessible path.
 - Editor / Live Editor (`fw_is_editor_context()`): `is-seats-still`, drawn from the inline map, no requests, no picking. Reduced motion: no transitions / animations. Re-boots on `fw-live-editor:render`.
-- Classes: `.sc-seats__head` `__title` `__count` `__shows` `__show` `__key` `__plan` `__svg` `__stage` `__sec` `__rowname` `__seat` (`.is-taken` `.is-house` `.is-mine` `.is-picked` `.is-fresh`) `__tip` `__bar` `__best` `__find` `__standing` `__step` `__sum` `__picked` `__total` `__go` `__clear` `__add` `__note`.
+- Classes: `.sc-seats__head` `__title` `__count` `__shows` `__show` `__key` `__plan` `__svg` `__stage` `__sec` `__rowname` `__seat` (`.is-taken` `.is-house` `.is-mine` `.is-picked` `.is-fresh`) `__tip` `__bar` `__best` `__find` `__standing` `__step` `__sum` `__picked` `__total` `__go` `__clear` `__add` `__note`; room: `.sc-seats__room` (`.is-loading` `.is-ready` `.is-failed` `.is-seat-view` `.is-room-closed`) `__room-stage` `__canvas` `__room-load` `__room-tip` `__room-bar` `__room-view` `__room-back` `__room-open` `__room-fail`.
 
 Public page: https://docs.unysonplus.com/animation-engine/seat-map
