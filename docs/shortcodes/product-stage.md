@@ -57,6 +57,7 @@ A first screen for a product line: one big cut-out product in the middle, a radi
 ## Behaviour
 - Server prints the first product whole (LCP image, copy, word, glow vars); every product's data in `data-pst` (JSON). An inline script adds `is-pst-js` (and `is-pst-still` under reduced motion).
 - Garnish placement uses the picture's **drawn** rect (object-fit contain): unit `u = max(h, 0.75w)`; slots clamp away from the picks and the copy (free side) and above a picks row underneath.
+- Garnish avoidance (1.0.2+): each piece's box (plus 10 px + depth × 22 px for bob/drift) is tested against the picks' and the copy's layout boxes (offset-based, so the entrance's rise does not skew it); a hit moves to the nearest clear spot on the stage (≤ max(3 × width, 260 px) away), else the piece is skipped.
 - Swap: 420 ms out (`is-pst-out`, `is-leave`, garnish `is-off`), fill, wait for the new image (≤ 600 ms), enter; busy 500 ms. Keyboard: tablist, arrows/Home/End.
 - Shop: `fw_shop_nonce` (admin-ajax) → POST `fw-shop/v1/cart/add` `{variant, qty:1}`; updates every `[data-fw-shop-count]`, fires `fw-shop-cart-changed` (document) and `fw-shop-cart-added` (bubbling, `{line,count,variant}`); the picture flies to the first visible cart count (WAAPI); a polite status line gets the Shop's message.
 - Reduced motion (engine setting respected): instant swap, no bob/drift/marquee/auto/fly. Editor / Live Editor / no JS: first product, still.
