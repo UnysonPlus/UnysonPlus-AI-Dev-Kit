@@ -11,6 +11,8 @@ A short list of recent releases (version, date, tag New / Improved / Fixed / Sec
 - The arrival uses transforms only (JS sets `--rnf-shift` = second entry's offsetTop − first's), so there is no layout shift. Classes: `is-js` (armed), `is-in` (played). Runs once (IntersectionObserver, threshold .5). Needs `slide: yes` and 2+ entries.
 - Reduced motion (AE setting respected) or no IntersectionObserver → no `is-js`, list shown at rest; pulse off.
 - Card links: whole card is the link; hover shows " →" after the title.
+- Card and "all" link colours use doubled selectors (`.sc-rnf.sc-rnf a.sc-rnf__card.sc-rnf__card`, 0,4,1) so theme link rules such as `.entry-content a:not(.btn):not(:is(.posts *))` don't turn cards link-blue (fixed in 1.0.1).
+- `text` set → `.sc-rnf--text`: tag colours are mixed 62% tag / 38% text so they stay readable on dark bands.
 
 ## Options
 | id | type | default | choices | notes |
