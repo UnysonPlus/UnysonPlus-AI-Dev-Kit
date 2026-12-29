@@ -20,7 +20,7 @@ A seating plan to book on. Draws a Shop performance's plan (`FW_Shop_Seats::map(
 | `categories` | multi-select | `[]` | `fw_product_cat` term ids | For `category` (max 60 products, seated only). |
 | `orderby` | select | `menu` | `menu` (menu_order, then oldest) `title` `date` (newest) | Picker order. |
 | `picker_label` | text | `''` | | Words before the dates; empty = none (group `aria-label` "Choose a performance"). |
-| `heading` / `heading_tag` | text / select | `''` / `h2` | `h2` `h3` `p` | Empty heading = the performance's title (swaps with the picker). |
+| `heading` / `heading_tag` | text / select | `''` / `h2` | `h2` `h3` `p` | Empty heading = the show's name from `FW_Shop_Seats::names()` (Shop 1.0.15+: the seats `show` field, else the single shared category), else the performance's title; it stays when the picker switches. Picker buttons use `names()['label']` (the short label, else the title). Seat Map 1.0.4+. |
 | `shape` | select | `chair` | `chair` `round` | Seat drawing. |
 | `numbers` | switch | `no` | | Seat numbers on the seats (always in the tooltip / aria-label). |
 | `legend` | switch | `yes` | | Price key (bands + prices) + Taken + Your pick. |
