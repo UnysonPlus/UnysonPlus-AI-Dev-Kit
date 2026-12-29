@@ -52,6 +52,8 @@ empty string — never to their own literal text.
 |---|---|
 | Site | `sitename` `sitedesc` `sep` `permalink` `currentdate` `currenttime` `currentday` `currentmonth` `currentyear` |
 | Post | `title` `excerpt` `excerpt_only` `post_content` `date` `modified` `id` `parent_title` `post_type_singular` `post_type_plural` `primary_category` `post_categories` `post_tags` |
+
+On a post type archive, `post_type_plural` and `archive_title` pass the label through WordPress's `post_type_archive_title` filter (SEO 2.0.77), so a plugin's own archive heading (the Shop's `shop_title`) is the title too.
 | Term | `term_title` `term_description` `taxonomy_title` |
 | Archive | `archive_title` `archive_date` |
 | Author | `author_name` `author_bio` `author_id` |
