@@ -130,6 +130,16 @@ them if you ever store it by hand:
 
 The JSON shape matches a real builder-saved page exactly.
 
+**The classic editor box on a builder page (Page Builder 1.7.33+).** With the builder on, the edit screen
+no longer prints the whole page as shortcode text into the hidden `#content` box (it was 1.2 MB on a
+30-section page): between `edit_form_after_title` and `edit_form_after_editor` the post's content is
+swapped for `<!-- md5(builder json) -->` (only when it is over 20 KB) and put back afterwards, so metaboxes
+below still read the real content. Nothing read that box: switching to the WordPress editor empties it
+(`editor_integration.js` → `fixOnFirstShowOrHide`), and saving with the builder on rewrites
+`post_content` from the builder JSON (`_action_fw_post_options_update`). A builder save also normalises
+the JSON: empty `_items` are dropped, missing defaults are filled in, and atts that are not options are
+removed (e.g. a `loading` att on `media_image`, whose real setting is `fetchpriority: "high"`).
+
 **Modern (Div-first)** — a `flexbox` node per band / cell (`html_tag` + `display` in `atts`; children
 sit directly in `_items`, no column wrapper):
 `[ {type:'flexbox', atts:{html_tag:'section',display:'block'}, _items:[ {type:'flexbox', atts:{display:'grid',grid_columns:'2'}, _items:[ {type:'flexbox', _items:[ {type:'simple', shortcode:'…', atts:{…}} ]} ]} ]} ]`
