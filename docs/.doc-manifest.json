@@ -988,8 +988,8 @@
       "src": [
         "{plugin}/framework/includes/option-types/multi-picker/class-fw-option-type-multi-picker.php"
       ],
-      "hash": "a47f3ec8ab0b3fbda88ed56397caaeae",
-      "synced": "2026-12-13"
+      "hash": "7ef848861ea8a562032040acbe48b222",
+      "synced": "2026-12-29"
     },
     "option-types/multi-select.md": {
       "kind": "option-type",
