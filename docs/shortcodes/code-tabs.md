@@ -27,7 +27,7 @@ A code window with a tab per language (or per set-up step) where the code types 
 | `copied` | text | `Copied` | | Message after copying. |
 | `aria` | text | `''` | | Tab row name for screen readers. |
 | `theme` | select | `dark` | `dark` `light` | |
-| `chrome` | select | `dots` | `dots` `plain` `none` | Title bar (none = tabs on top, no file name). |
+| `chrome` | select | `dots` | `dots` `plain` `none` | Title bar (none = tabs on top, no file name). 1.0.1+: `none` with one tab adds `.sc-ctb--bare`: no bar, the copy button absolute top-right, the name visually hidden. |
 | `numbers` | switch | `no` | | Line numbers. |
 | `caret` | switch | `yes` | | Keep the caret blinking once typed. |
 | `font_size` | slider | `14` | 11–22 px | |

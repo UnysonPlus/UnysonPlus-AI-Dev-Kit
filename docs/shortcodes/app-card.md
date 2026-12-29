@@ -40,7 +40,7 @@ A feature card for app / SaaS pages whose picture is a small working piece of th
 | `log_show` | slider | `4` | 2–8 | Lines on screen; newest outlined. |
 | `log_every` | slider | `1.8` | 0.6–6 s | Between lines. |
 | `look` | select | `light` | `light` `dark` `plain` | Card style (`plain` = no card). |
-| `pic_h` | slider | `170` | 110–320 px | Picture panel min height. |
+| `pic_h` | slider | `170` | 110–320 px | Picture panel min height; the `switch` picture is exactly this tall (1.0.1+: `.sc-apc__pic:has(> .sc-apc__sw)` fixed height, rows `flex: 1 1 38px`, 22–38 px). `grid` needs ~150 px, `log` ~180 px. The A/B number is `clamp(18px, 11.5cqi, 34px)` of the panel (`container-type: inline-size`). |
 | `radius` | slider | `16` | 0–32 px | Card corners (panel 6 px less). |
 | `accent` | color | `''` | | Empty = `--color-primary`. |
 | `card_bg` / `card_text` | color | `''` | | Override the look's colours. |

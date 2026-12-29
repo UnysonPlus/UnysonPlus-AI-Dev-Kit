@@ -27,7 +27,7 @@ A wall of Shop product pictures (a grid of links, one per product, with name + p
 | `gap` | slider | `3` | 0–24 px | Seams. |
 | `seam_colour` | color | `#050506` | | Seams + stage background. |
 | `focus` | text | `''` | `50% 60%` | `object-position` of the tiles. |
-| `tags` | select | `always` | `always` `hover` `none` | `hover` shows always on `hover:none` devices. A tag colliding with the mark or hint gets `is-under` (shown on its tile's hover/focus). |
+| `tags` | select | `always` | `always` `hover` `none` | 1.0.3+: the tag spans the tile's foot with its own dark gradient + text-shadow, so it reads on light pictures and fades with the tag. `hover` shows always on `hover:none` devices. A tag colliding with the mark or hint gets `is-under` (shown on its tile's hover/focus). |
 | `dim` | switch | `yes` | | Others at `brightness(.62)` on hover (hover devices). |
 | `overlay` / `overlay_logo` / `overlay_tag` | text / upload / select | `''` / — / `h1` | `h1` `h2` `p` | Centred mark; visually hidden ≤ 860 px (still read). |
 | `hint` | text | `''` | | Small line at the bottom. |
