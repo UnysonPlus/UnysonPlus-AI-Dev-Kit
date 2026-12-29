@@ -433,7 +433,9 @@ AVIF is **27.6× WebP's encode cost**. `FW_AO_Webp` converts up to `MAX_PER_REQU
 <picture><source type="image/avif" srcset="…" sizes="…"><img …></picture>
 ```
 
-The regex alternates `<picture>…</picture>|<img …>` so a block the author wrote is consumed whole and left alone. A srcset where **any** candidate lacks a twin returns the tag untouched rather than offering a partial width set.
+The regex alternates `<picture>…</picture>|<img …>` so a block the author wrote is consumed whole and left alone. **Partial sets (1.2.21):** `avif_srcset()` (shared by `wrap_img()` and `picture_sources()`) leaves out a candidate that has no twin and offers the rest, as long as the **largest** candidate (highest `w` or `x`) has one; otherwise it returns false and the tag is untouched. The browser chooses from the AVIF source alone, so a missing middle width costs only the next larger AVIF, while a missing largest width would stretch a smaller picture on a wide screen. Before 1.2.21 any missing twin dropped AVIF for the whole image, which happened whenever one width's AVIF came out no smaller than its WebP (a `.noavif` tie). Checks: `tests/test-avif.php`.
+
+**Queue fixes (1.2.21):** a `.noavif` marker older than the source file or than the last quality change is removed and the file is tried again (before, lowering `avif_quality` never retried a marked file); `convert_attachment()` reports through `&$complete` whether it finished, and `run_queue()` keeps an unfinished attachment at the front of the queue / does not move the library cursor past it (before, an attachment with more files than one pass could encode was dropped half done); `run_queue()` returns `checked`, and `wp fw-ao avif` stops only when a pass checked nothing.
 
 **Why not the `Accept` header.** Deciding server-side from `Accept: image/avif` would let the URL swap stay, but it produces **different HTML for different browsers** — which a page cache or CDN in front of the site will happily serve to the wrong one. `<picture>` is identical for everyone and so stays cacheable. Measured cost of the buffer pass: **+17 ms** per render (1,291 → 1,308 ms median of 5).
 
