@@ -7,7 +7,7 @@ A line, area, bar (side by side or stacked) or donut chart typed in as a small t
 
 ## Build rules
 - `data`: one row a line, `label | n | n | n`; up to 3 series (named in `series`, comma-separated) and 24 rows. Decimals are kept as written; `4,200` is read as 4200; negatives become 0 (no negative axis). `donut` uses the first number of each row, one slice a row.
-- Keep labels short (a month, a word): bar labels are cut with "…", and with more than 8 rows every second label hides on phones.
+- Keep labels short (a month, a word): bar labels are cut with "…", and with more than 8 rows every second bar label hides on phones. Line / area labels are measured by the script (1.0.1+): it shows every 1st / 2nd / 3rd… label so none overlap (`is-fit` + `is-skip`). The screen-reader table sits in a clipped `.sc-chart__sr` wrapper (1.0.0 clipped the table itself, which grew to its contents and widened the page).
 - The scale is 0 to the next round number above the highest value (stacked: the highest sum), in at most 5 steps (steps of 1, 2, 2.5, 5 × 10ⁿ). Don't fake a zoomed axis with it.
 - The view renders the **finished** chart; the script resets it at once and draws it on view (30% visible). No JS, the page builder, the Live Editor and reduced motion show the finished chart.
 - Screen readers get `alt` (or the title) as the caption of a visually hidden table of all values; the drawing is `aria-hidden`. Write `alt` as the takeaway, not a description of the shapes.
@@ -27,7 +27,8 @@ A line, area, bar (side by side or stacked) or donut chart typed in as a small t
 | `center_value` | text | `''` | empty = total, `-` = none | Donut: the number in the middle (shown when `hole` ≥ 40). |
 | `center_words` | text | `in total` | | Donut: under that number. |
 | `height` | slider | `300` | 160–600 px | Drawing height; a donut is this wide too (max 100%). |
-| `color_1` / `color_2` / `color_3` | color | site accent / `#8da2bb` / `#e9a23b` | | Series colours; donut slices cycle them, lighter each round. |
+| `color_1` / `color_2` / `color_3` | color | site accent / `#8da2bb` / `#e9a23b` | | Series colours. |
+| `color_4` / `color_5` | color | `#8b7fd6` / `#d9798a` | | Donut only (1.0.1+): slices 4 and 5. Slices cycle the five colours, lighter each round. |
 | `text` | color | `''` | | Labels, key, title, note; set = beats theme heading colours. |
 | `smooth` | switch | `yes` | | Line/area: monotone curves (no overshoot). |
 | `dots` | switch | `yes` | | Line/area: a dot on each point. |
