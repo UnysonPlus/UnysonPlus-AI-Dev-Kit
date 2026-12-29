@@ -24,6 +24,7 @@ A full-width bookcase of Shop products: one shelf per `fw_product_cat` term (bra
 | `look` | select | `painted` | `painted` `walnut` `black` | Cabinet. |
 | `labels` | switch | `yes` | | Brass shelf labels. |
 | `lights` | switch | `yes` | | Three picture lights. |
+| `radius` | slider | `14` | 0–40 px | Bookcase corner rounding (the case clips to it; its shadow stays). 0 for a case that runs to the screen edges. |
 | `across` | slider | `12` | 5–18 | Books filling the width. |
 | `angle_min` / `angle_max` | slider | `36` / `46` | 10–60° | Per-book turn range. |
 | `spine` | color | `''` | | Fallback spine colour (empty = dark green). |
