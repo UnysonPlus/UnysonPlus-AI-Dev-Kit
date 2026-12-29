@@ -490,8 +490,8 @@
         "{plugin}/framework/extensions/forms/config.php",
         "{plugin}/framework/extensions/forms/settings-options.php"
       ],
-      "hash": "c3ea3b7b6166deba404fef12b6cd7cfb",
-      "synced": "2026-12-17"
+      "hash": "1a39883826a12e659ef365623c8c367a",
+      "synced": "2026-12-29"
     },
     "extensions/headless-wordpress.md": {
       "kind": "extension",
@@ -667,7 +667,7 @@
         "{plugin}/framework/extensions/template-library/manifest.php"
       ],
       "hash": "07bddc65f28e9787a21e4dbd6893a705",
-      "synced": "2026-12-25"
+      "synced": "2026-12-29"
     },
     "extensions/theme-builder.md": {
       "kind": "extension",

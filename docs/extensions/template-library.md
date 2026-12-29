@@ -92,8 +92,9 @@ Template Library → **Starter Sites: Import / Export** (`admin.php?page=fw-temp
   `data` (after `create`, before `content`); it gets the resolved data and `$ctx['page_id']( $key )`, `$ctx['status']`,
   and returns `[ 'posts' => ids, 'terms' => ids, 'options' => [ name => value before ], 'warnings' => [], 'map' => [] ]`; undo deletes
   the posts and terms and restores each option only if it still holds what the import left. A part whose extension is
-  off (or unregistered) is skipped with a note. `FW_Template_Library_Package::data_parts()` lists them. The one part so
-  far is the Shop's (`FW_Shop_Starter_Site`, see `shop.md`).
+  off (or unregistered) is skipped with a note. `FW_Template_Library_Package::data_parts()` lists them. Parts so far: the
+  Shop's (`FW_Shop_Starter_Site`, see `shop.md`) and Forms' `forms` part (`FW_Forms_Starter_Site`, Forms 2.1.3+: the form
+  currency, see `forms.md`).
 - **Hooks:** filter `fw_starter_site_post_types` (post types exported as sample posts; default `post`, `fw-portfolio`);
   action `fw_starter_site_imported` ( $record ).
 - **Adding an option that stores an id** (a page, form, menu, snippet) on an element? Teach `clean()` / `element()` in the
