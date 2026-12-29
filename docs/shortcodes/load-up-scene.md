@@ -9,6 +9,7 @@ A 3D driveway as the page's backdrop: visitors click or throw things into a trai
 - Place it anywhere in the page; it takes no room. It follows sections by **CSS ID**, in this order: `grab_section` (one screen, top of the page), `climb_section`, `drive_section`, ordinary sections **with** a background, `end_section`.
 - The four followed sections have **no background of their own** and hold their content in **one Flexbox**. Don't set their height: the `*_length` options do.
 - An empty ID leaves that part out.
+- Room at the top of a followed part comes from its **section padding** (moved onto the content that stays on screen while the 3D runs, 1.0.6). Don't add padding to the inner Flexbox for the header; if the Flexbox has its own padding, that wins.
 - Keep the words over the wall readable on `color_wall`: it is behind the page while the 3D loads.
 
 ## Words that follow the visitor

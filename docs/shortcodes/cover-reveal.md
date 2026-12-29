@@ -24,7 +24,7 @@ A product under a cover with a pulsing ring button ("Click to lift the cover"). 
 | `caption_color` / `em_color` / `button_color` | color | `#141416` / `#7a1f24` / `#ffffff` | | |
 | `lift` | select | `up` | `up` `left` `fade` | How the cover goes. |
 | `ratio` | select | `photo` | `photo` `16/9` `3/2` `4/3` `1/1` `4/5` `fill` | Box shape. |
-| `min_height` | slider | `300` | 160–800 px | |
+| `min_height` | slider | `300` | 160–800 px | Not used up to 600 px wide (the ratio wins there), 1.0.1. |
 | `radius` | slider | `0` | 0–40 px | |
 | `bg` | color | `#cfcfcd` | | While loading. |
 

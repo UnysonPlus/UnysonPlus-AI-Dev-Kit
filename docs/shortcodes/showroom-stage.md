@@ -28,7 +28,7 @@ A first screen for anything shown in a room (cars, boats, furniture, bikes, pian
 | `title_tag` | select | `h1` | `h1` `h2` `p` | |
 | `title_size` | slider | `88` | 32–140 px | Max size; `clamp(…, 5.6vw, size)`. |
 | `top` | slider | `118` | 24–260 px | Space above the heading (clear an overlay header). |
-| `text_color` / `em_color` | color | `#ffffff` / `#f1d7c6` | | |
+| `text_color` / `em_color` | color | `#ffffff` / `#f1d7c6` | | Beat theme heading / paragraph / link colours (1.0.2). |
 | `shade` | slider | `60` | 0–100 | Top/bottom shade strength (60 = the default gradient). |
 | `opening` | select | `settle` | `none` `settle` `doors` | |
 | `brand` | text | `SHOWROOM` | | Doors: loader word, split across the two doors. |
