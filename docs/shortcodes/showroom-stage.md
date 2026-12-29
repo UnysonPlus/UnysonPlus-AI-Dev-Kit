@@ -31,6 +31,7 @@ A first screen for anything shown in a room (cars, boats, furniture, bikes, pian
 | `text_color` / `em_color` | color | `#ffffff` / `#f1d7c6` | | Beat theme heading / paragraph / link colours (1.0.2). |
 | `shade` | slider | `60` | 0–100 | Top/bottom shade strength (60 = the default gradient). |
 | `opening` | select | `settle` | `none` `settle` `doors` | |
+| `speed` | select | `normal` | `normal` `quick` | 1.0.5+. `quick` = `sc-shst--quick` + `sc-shst__veil--quick`: doors .75 s, glass fade .7 s, copy by ~1 s, veil removed at 900 ms (1650 normal). Use `quick` on a page tuned for PageSpeed. |
 | `brand` | text | `SHOWROOM` | | Doors: loader word, split across the two doors. |
 | `loader_bg` / `loader_ink` / `door_tint` | color | `#e7ddcd` / `#141416` / `#1e2428` | | Doors only. |
 | `height` | slider | `100` | 50–100 % of the screen | `svh`. |
