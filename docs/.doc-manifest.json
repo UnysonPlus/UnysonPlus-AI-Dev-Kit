@@ -623,8 +623,8 @@
         "{plugin}/framework/extensions/shortcodes/manifest.php",
         "{plugin}/framework/extensions/shortcodes/settings-options.php"
       ],
-      "hash": "9d8b95650ca3131f819a428584de4791",
-      "synced": "2026-12-19"
+      "hash": "a6ce842fba83841421b9dfa1798859d9",
+      "synced": "2026-12-29"
     },
     "extensions/sidebars.md": {
       "kind": "extension",
@@ -642,7 +642,7 @@
         "{plugin}/framework/extensions/site-converter/manifest.php"
       ],
       "hash": "77db46153a80e8617db8ec857ffd5009",
-      "synced": "2026-12-13"
+      "synced": "2026-12-29"
     },
     "extensions/site-migration.md": {
       "kind": "extension",
@@ -2383,8 +2383,8 @@
         "{plugin}/framework/extensions/shortcodes/includes/theme-settings/miscellaneous-reset.php",
         "{plugin}/framework/extensions/shortcodes/includes/theme-settings/miscellaneous-scripts.php"
       ],
-      "hash": "7f122d1e215df0d839a84ba3c3340721",
-      "synced": "2026-12-18"
+      "hash": "af37a49146551477ab91946329bba254",
+      "synced": "2026-12-29"
     },
     "theme-settings/pages.md": {
       "kind": "theme-settings",
