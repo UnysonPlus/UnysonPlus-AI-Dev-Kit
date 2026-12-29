@@ -3,6 +3,8 @@
 
 Shop products as buttons beside an enamel kitchen scale (an inline SVG). Each tap drops the product's featured image onto the plate (the dishes heap in rows), the scale thuds, the needle swings on a damped spring (about 4% overshoot) to the new total and the grams and price count up. One button adds the whole pile to the cart (Shop REST `fw-shop/v1/cart/add`, one call per variant with its quantity). Needs Animation Engine 1.6.24+ and Shop 1.0.8+.
 
+Since 1.0.4 the cart goes through the Shop's `window.fwShopCart` (Shop 1.0.16+; see `docs/extensions/shop.md`): no helper → the failed text.
+
 **A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/weigh-scale/`). On a site without it, install it first: `describe_element` says so. Public doc: `/animation-engine/weigh-scale`.
 
 ## Build rules

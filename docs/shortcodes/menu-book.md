@@ -3,6 +3,8 @@
 
 Shop products as an open menu book. The product categories are tabs (a real ARIA tab list); choosing one turns the page (a CSS 3D leaf, .8 s). The left page lists the category's products (name, short description, weight in grams, price, a **+** button); the right page shows the featured image of the line pointed at (mouse) or focused, captioned "Name · 412 g of it". **+** adds qty 1 through Shop REST `fw-shop/v1/cart/add` and stamps the line "ADDED" ("ADDED ×2" on a second add). Needs Animation Engine 1.6.24+ and Shop 1.0.8+.
 
+Since 1.0.4 the cart goes through the Shop's `window.fwShopCart` (Shop 1.0.16+; see `docs/extensions/shop.md`): no Shop helper → `+` goes to the line's link.
+
 **A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/menu-book/`). On a site without it, install it first: `describe_element` says so. Public doc: `/animation-engine/menu-book`.
 
 ## Build rules

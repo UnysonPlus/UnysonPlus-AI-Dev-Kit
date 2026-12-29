@@ -3,6 +3,8 @@
 
 A first screen for a product line: one big cut-out product in the middle, a radial glow in its colour, a huge faint word sliding behind it (marquee), up to eight garnish cut-outs floating round it, and a pick per product. A pick swaps together: the product (tips out left, swings in from the right), the glow colour, the word, the copy (overline, name + italic second line, text, price, button; blur-fade) and the garnish (flies out radially, the new set flies in staggered; bobs; drifts with the pointer by depth). Auto-advance with a progress bar until the first user pick. Works with the Shop (cart/add + fly to the header cart). Needs Animation Engine 1.6.24+; the Shop is optional.
 
+Since 1.0.3 the cart goes through the Shop's `window.fwShopCart` (Shop 1.0.16+; see `docs/extensions/shop.md`): no helper → the button follows its product link.
+
 **A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/product-stage/`). On a site without it, install it first: `describe_element` says so.
 
 ## Build rules

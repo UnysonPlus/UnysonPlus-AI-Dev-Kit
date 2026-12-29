@@ -3,6 +3,8 @@
 
 A full-width bookcase of Shop products: one shelf per `fw_product_cat` term (brass label), one book per product, each a small CSS 3D book turned `angle_min`–`angle_max` degrees so cover and spine show (hover/focus turns it face out and lifts it 8 px). `+` adds the default variant through `fw-shop/v1/cart/add` (as Product Wall; updates `[data-fw-shop-count]`, fires `fw-shop-cart-changed` / `fw-shop-cart-added`) while the book slides toward the reader, opens to its first line (cover with a back face = endpaper + bookplate), closes and drops onto the pile: one fixed tray per page stacking a spine per book, with count, total and the cart link. Needs Animation Engine 1.6.24+ and Shop 1.0.1+.
 
+Since 1.0.3 the cart goes through the Shop's `window.fwShopCart` (Shop 1.0.16+; see `docs/extensions/shop.md`): no helper → `+` goes to the book's link.
+
 **A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/book-shelf/`). On a site without it, install it first: `describe_element` says so. Public doc: `/animation-engine/book-shelf`.
 
 ## Build rules

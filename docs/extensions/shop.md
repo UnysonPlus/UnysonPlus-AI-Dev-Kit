@@ -181,6 +181,16 @@ WooCommerce active, Shop's addresses default to `catalog` / `catalog-item` / `ca
   fires `fw-shop-cart-changed` on `document`; an open panel re-reads. Nothing renders unless selling. CSS exempts it
   from the theme's narrow-header shrink (`overflow: hidden` + ellipsis clipped the icon to 3px); phone panel is
   fixed under the header row (`--fw-shop-hcart-top`).
+- **`window.fwShopCart`** (shop.js, Shop 1.0.16+; the one cart every selling element uses): `add(lines, opts)` →
+  Promise (never rejects) of the last `cart/add` answer + `results[]`; `lines` = variant id | `{variant, qty, addons…}` |
+  array (sequential, stops at the first failure; `ok` only if all went in). On ok: `setCount`, bubbling
+  `fw-shop-cart-added` from `opts.from` (detail `line`, `count`, `variant` (array when several), `picks`), then
+  `opts.icon`+`opts.from` → `flyIcon`, else `opts.fly` (an img) → `fly(img, opts.flyOpts)` (`max` 220, `part` 1, `x` .5,
+  `turn`, `cut` (see-through: contain, drop-shadow), `cls`), else just `bump()`; `opts.open` → `open()` the header
+  cart after. Also `post(path, body)` (any REST call with the nonce), `count(n)`, `fly`, `flyIcon`, `bump` (class
+  `fw-shop-bump` on the visible count's a/button), `target()`, `open()`, `version: 1`. Reduced motion: no flight.
+  Fly CSS `.fw-shop-fly` (`--icon`, `--cut`), z-index 100100. Elements check `window.fwShopCart` and fall back to
+  the product link (older Shop).
 - **Import / Export** (`FW_Shop_Import_Export`; Shop → Import / Export): `export()` → the Shop file
   `{ format: 'unysonplus-shop', version, settings, categories, products }`; `csv_rows()` (one row per variant;
   columns `COLUMNS`); `from_csv( $rows )`; `import( $package, $dry )` → `{ created, updated, variants, categories,

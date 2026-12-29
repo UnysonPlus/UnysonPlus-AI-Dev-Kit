@@ -3,6 +3,8 @@
 
 A wall of Shop product pictures (a grid of links, one per product, with name + price tags, an optional centred mark and a hint). A click flies the product's big picture from its tile up close: a FLIP of a box in the picture's aspect ratio from the tile's cover rect to a framed spot, while a `clip-path: inset()` on the stage opens from the tile's rect to the full window (1100 ms, `cubic-bezier(.76,0,.24,1)`). Then the panel fades in beside it with kind (first category), name, the Shop's price HTML, the short description, the option buttons/swatches and Add to cart. Arrows / ←→ change product inside the stage (crossfade + panel swap); Back / Esc flies it home and returns the focus to its tile. Cart: `fw-shop/v1/cart/add`, then the picture (or an uploaded icon that rides up) flies to the header cart and the count bumps. Needs Animation Engine 1.6.24+ and the Shop 1.0.1+.
 
+Since 1.0.4 the cart goes through the Shop's `window.fwShopCart` (Shop 1.0.16+; see `docs/extensions/shop.md`): no helper → "See the product" instead of the add button.
+
 **A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/product-wall/`). On a site without it, install it first: `describe_element` says so. Without the Shop it renders nothing (an editor notice says so).
 
 ## Build rules
@@ -53,7 +55,7 @@ A wall of Shop product pictures (a grid of links, one per product, with name + p
 - Server prints the wall (tile `<a href>` with `aria-label` "Name, price. See it up close") and an empty stage shell (`role=dialog aria-modal`, `hidden`); every product's data in `data-pwl` (items: id, name, url, kind, spec, price, options, first, vars [id, attrs, price, out, stock], buy, alt, stage {src, srcset, w, h}). Inline script adds `is-pwl-js` (+ `is-pwl-still` under reduced motion).
 - JS moves the stage to `<body>` (a transformed ancestor would trap `position: fixed`), locks scroll on `<html>` (`sc-pwall-locked`, scrollbar gap padded).
 - Modifier / middle clicks keep the link. Focus trap inside the stage; ←→ ignored inside a radio row; keys handled on the document while open (a disabled busy button drops focus).
-- Events: document `fw-shop-cart-changed` `{count}`; stage `fw-shop-cart-added` (bubbles) `{line, count, variant}`. Counts `[data-fw-shop-count]` get text + `data-n`; the visible cart link gets `is-pwl-bump`.
+- Events: document `fw-shop-cart-changed` `{count}`; stage `fw-shop-cart-added` (bubbles) `{line, count, variant}`. Counts `[data-fw-shop-count]` get text + `data-n`; the visible cart link gets `fw-shop-bump` (from the Shop).
 - Editor / Live Editor: wall only, no stage, no script.
 - Classes: `.sc-pwall__tile` `__tag` `__mark` `__hint` `__stage` `__box` `__shade` `__panel` `__kind` `__name` `__price` `__spec` `__opts` `__choice` `__add` `__see` `__details` `__note` `__nav` `__back` `__count` `__prev` `__next` `__fly`.
 

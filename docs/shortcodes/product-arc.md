@@ -3,6 +3,8 @@
 
 Shop products on a big turning board: the middle one large, the others smaller along an arc to each side. Turned with the arrows, a drag, the arrow keys or a click on a side item. The panel under it shows the middle product's name, short description, option buttons (from its variants), the price for those options and Add to cart (Shop REST `fw-shop/v1/cart/add`); the picture can fly into the header's cart count. Needs Animation Engine 1.6.24+ and Shop 1.0.1+.
 
+Since 1.0.5 the cart goes through the Shop's `window.fwShopCart` (Shop 1.0.16+; see `docs/extensions/shop.md`): no helper → "See the product" instead of the add button.
+
 **A download** (Shortcodes Library, Animation Engine group; source `UnysonPlus-Library/shortcodes/product-arc/`). On a site without it, install it first: `describe_element` says so. The products must exist in Shop › Products.
 
 ## Build rules
