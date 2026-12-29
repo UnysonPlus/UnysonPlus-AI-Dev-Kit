@@ -58,4 +58,12 @@ Plus the shared Styling, Animations and Advanced tabs.
   variant, picks}. It updates every `[data-fw-shop-count]` and fires `fw-shop-cart-changed` on `document`.
   `window.fwShopBuilderScan()` starts builders added later.
 - Reduced motion: nothing flies or bounces; the lid opens and closes without moving.
+- No layout shift (Shop 1.0.18): PHP prints the panel as the script first draws it (the steps with step 1 on, the
+  hint, step 1's dishes, Undo and Add to cart with the base price), kept `visibility: hidden` under
+  `.fw-shop-pb:not(.is-live)` with the `.fw-shop-pb__nojs` link laid over it; the script removes the link and keeps the
+  printed markup (it builds the panel only when `.fw-shop-pb__steps` is missing). The bowl-beside-panel grid no longer
+  waits for `is-live`. The phone bar sits in `.fw-shop-pb__dock`, which keeps the bar's height when the bar turns fixed
+  (no padding toggle). Keep the PHP panel and `init()`'s markup the same when either changes.
+- A library `container_image` gets `srcset` + `sizes="(max-width: 759px) min(92vw, 340px), 560px"` (the bowl's largest
+  drawn sizes), so phones download a small copy.
 - Example: `[shop_product_builder product="39" middle_group="last" lid_label="Your name"]`
