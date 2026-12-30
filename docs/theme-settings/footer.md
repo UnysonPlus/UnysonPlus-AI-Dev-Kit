@@ -34,12 +34,24 @@ The footer is **four stacked bars, top→bottom: Pre-Footer → Main Footer → 
 
 ## Footer Layout (`footer-layout.php`) — overall footer chrome
 
-Top-level leaves plus grouped sections (`group_footer_mode`, `group_footer_colors`, `group_footer_border`, `group_footer_spacing`; group ids are containers only, not stored).
+Top-level leaves plus grouped sections (`group_footer_mode`, `group_footer_entrance`, `group_footer_colors`, `group_footer_border`, `group_footer_spacing`; group ids are containers only, not stored).
 
-### Overlay on Last Section — `footer_overlay_last_section` (`group_footer_mode`)
-- **Type**: `switch` — `yes` / `no`
-- **Default**: `no`
-- **Notes**: When `yes`, the footer is pinned to the bottom of the page's LAST full-height section and **overlaid** on it (adds `footer--overlay` to `#colophon`), instead of rendering as a separate band below the page — removing any blank tail after a pinned last section (cinematic / scroll-story pages). A tiny inline runtime measures the footer height (`--footer-overlay-h`) and only engages (`footer--overlay-on`, which pulls the footer up + sets `z-index`) when the last section is **≥ 70vh tall**; otherwise it stays a normal band. Changes POSITIONING only — the footer background defaults to **transparent** in overlay mode (the scene shows through), so set a `footer_background` scrim + `footer_text_color`/`footer_link_color` for legibility, and make the last section hold (not fade) at its end.
+### Footer Effect — `footer_effect` (`group_footer_mode`, theme 2.6.84)
+- **Type**: `select` — `''` (Normal) · `overlay` · `reveal` · `lift` · `slide`
+- **Default**: `''`
+- **Back-compat**: when `footer_effect` is empty, the old switch `footer_overlay_last_section = yes` still reads as `overlay` (`unysonplus_footer_effect()` in `inc/includes/footer-builder.php`). The Site Converter still writes the old switch; both work.
+- **overlay**: pinned to the bottom of the page's LAST full-height section and overlaid on it (`footer--overlay`; the runtime sets `--footer-overlay-h` and adds `footer--overlay-on` only when that section is ≥ 70vh). Positioning only: set a `footer_background` scrim + text/link colours, and make the last section hold at its end.
+- **reveal**: `footer--fx-reveal`; the footer is `position: sticky; bottom: 0` under the page, so the page scrolls away to uncover it.
+- **lift**: `footer--fx-reveal footer--fx-lift`; Reveal plus the page scales to 0.94 and rounds its bottom corners (40px) with the scroll progress.
+- **slide**: `footer--fx-slide`; the last section sticks (its `top` is set to `100vh − its height`) and dims (`.footer-fx-dim`, up to 45%) while the footer slides over it with 28px top corners and a shadow. Give the footer a Background colour (it falls back to the site background).
+- **Runtime** (`unysonplus_footer_effect_script()`, printed only for reveal / lift / slide): marks the element before `#colophon` (the page content, normally `main.site-content`) as `.footer-fx-stage` + `.footer-fx-stage--{fx}`, adds `footer--fx-on` only when it can work, and writes the progress (0..1) as `--ffx-p` on the stage (lift, slide). **Falls back to Normal** under `prefers-reduced-motion`, and for reveal / lift when the footer is taller than 95% of the window. Reveal / lift paint `--site-bg-color` on a `::before` inset 1px behind the page (a background on the stage itself bled through the rounded, scaled edge as a hairline).
+- Applies to page-builder footers too (it moves `#colophon`, whatever is inside).
+
+### Entrance Animation — `footer_animation` + `footer_animation_settings` (theme 2.6.84)
+- **Type**: the page builder's Entrance card, copied from `sc_get_animation_fields()` (`animation` multi-picker + the `animation_settings` multi) and saved under these footer-only keys, so they never collide with a page's own `animation` keys. On the front end the options file returns light `hidden` stand-ins with the same defaults (the full field set is big and is only built for the settings screen, ajax and REST).
+- **Default**: `{effect:'none'}` / `{}`
+- **Value shape**: exactly an element's: `footer_animation = {effect:'animate__fadeInUp'}`, `footer_animation_settings = {trigger, speed_preset, delay, custom_duration, repeat_count, loop_forever, replay_on_scroll, easing, sequence, sequence_stagger}`.
+- **Renders**: each `.footer-col` of the slot footer goes through `sc_build_wrapper_attr` (`unysonplus_footer_entrance_attr( $index )`), getting `sc-anim-pending` + `data-sc-anim`; column *n* (counted across the whole footer) gets `delay + n × sequence_stagger` as `--animate-delay` / `animation-delay` (stagger 90 ms by default; `sequence:'no'` = all together). Animate.css loads only the chosen effect. A page-builder footer is not touched: its elements carry their own Entrance cards.
 
 ### Background — `footer_background`
 - **Type**: `background-pro` (`disable: ['video']`)
@@ -526,11 +538,13 @@ slots are printed by `template-parts/footer-builder.php` (before / behind-body /
 | `footer_wordmark_font` / `_weight` | select | `heading` / `800` | `heading`·`body` / 300–900 |
 | `footer_wordmark_tracking` | slider −10–30 | `-2` | letter spacing in hundredths of an em |
 | `footer_wordmark_uppercase` / `_italic` | switch | `yes` / `no` | |
-| `footer_wordmark_effect` | multi-picker | `{effect:'none'}` | picker `effect` = `none` · `reveal` (+ extension choices); each choice reveals its own settings |
+| `footer_wordmark_effect` | multi-picker | `{effect:'none'}` | picker `effect` = `none` · `reveal` (+ the Animation Engine's `image_fill` · `marquee` · `parallax` · `sheen` · `ripple` · `split` · `write_on`); each choice reveals its own settings |
+| `footer_wordmark_accent` | multi-picker (2.6.84) | `{motion:'none'}` | picker `motion` = `none` · `peek` · `drop` · `spin`; each reveals `footer_wordmark_accent_image` (upload, images only), `footer_wordmark_accent_x` (slider 0–100, `50`: % across the wordmark), `footer_wordmark_accent_size` (slider 40–400 px, `140`; capped at `22cqi` of the wordmark). Renders `span.footer-wordmark__accent.footer-wordmark__accent--{motion}` > `img` inside the wordmark, on its top edge; the wordmark gets `footer-wordmark--has-accent` and the script adds `.is-in` at 35% in view. Peek clips at the edge so the picture rises from behind the letters. Reduced motion: shown in place |
 | `footer_wordmark_hide` | checkboxes | `[]` | `hide-xs` · `hide-sm` · `hide-md` (own media rules) |
 | `footer_wordmark_link` | text | `''` | optional URL; the link stays `aria-hidden` / `tabindex=-1` |
 
-- **Extension seam** (the Animation Engine adds image fill, marquee, parallax and sheen through it):
+- **Animation Engine effects** (AE 1.6.46, `includes/footer-wordmark-effects.php`, runtime `static/footer-wordmark/footer-wordmark-fx.{css,js}`, loaded only when the chosen effect is one of them). Settings: `image_fill` → `fwm_fill_image` (upload), `fwm_fill_pan` (switch), `fwm_fill_pan_speed` (5–100), `fwm_fill_pan_dir` (`horizontal`·`vertical`·`diagonal`); `marquee` → `fwm_mq_speed` (5–100), `fwm_mq_dir` (`left`·`right`); `parallax` → `fwm_plx_strength` (0–100; the letters trail the scroll and land in place at the page end); `sheen` → `fwm_sheen_color`, `fwm_sheen_size` (40–500 px); `ripple` → `fwm_rip_stagger` (10–200 ms), `fwm_rip_from` (`start`·`center`·`end`); `split` → `fwm_split_dur` (0.4–4 s); `write_on` → `fwm_write_dur` (0.6–8 s; an `.svg` image wordmark is inlined and its shapes stroke-drawn, then filled; text is written as an outline that fills). Before 1.6.46 the include was never loaded and the runtime files did not exist, so the first four effects never appeared.
+- **Extension seam** (the Animation Engine adds its effects through it):
   `unysonplus_footer_wordmark_effects` (effect id → label, added to the picker), `unysonplus_footer_wordmark_effect_options`
   (effect id → its option array, revealed under that choice; saved as `footer_wordmark_effect.<id>`),
   `unysonplus_footer_wordmark_fit` (`( true, $effect, $cfg )` → return false to keep the natural width; prints
