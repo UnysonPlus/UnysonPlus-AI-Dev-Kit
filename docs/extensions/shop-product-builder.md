@@ -29,6 +29,12 @@ https://docs.unysonplus.com/extensions/shop/product-builder
 | `added_label` | text with `%s` (the price) | Added to your cart · %s | The message after adding |
 | `after_add` | `message` · `open` | `message` | `open` also clicks the header Shop Cart when its icon is on screen |
 | `nojs_label` | text | Choose your add-ons | The link to the product page without JS |
+| `arrangement` | `bowl` · `bouquet` | `bowl` | Bouquet: stems in a wrap, seen from the front (below) |
+| `wrap_back` / `wrap_front` | upload | drawn kraft wrap | Bouquet: the whole wrap / only its front fold, both see-through, same size |
+| `wrap_width` / `wrap_open` | 40-100 / 10-90 | 91 / 45 | Bouquet: wrap width %; above `wrap_open` % the stems are free, below it masked by the back picture's alpha |
+| `pivot_x` / `pivot_y` / `stem_length` / `spread` | % / % / % / deg | 51 / 84 / 69 / 44 | Bouquet: the tie point on the 460 x 520 stage, stem height, widest fan |
+| `behind_group` | `last` · `none` | `last` | Bouquet: that group's stems take the back/outer places (greenery) |
+| `start_with` | textarea, "Choice name n" per line | – | Bouquet: stems already in (matched by label, case ignored); not in Undo; re-applied after Add to cart |
 | `container_image` | upload | drawn bowl | The empty container from above, square |
 | `inner_size` | 50-100 | 90 | The floor's width, % of the picture (food is clipped to it) |
 | `inner_shift` | -10-10 | 0 | Moves the floor down (+) or up, % |
@@ -45,7 +51,8 @@ Plus the shared Styling, Animations and Advanced tabs.
 - Prices are never decided in the browser. The button's sum is added up from the JSON for speed; `cart/add`
   `{ variant, qty: 1, addons: { group: { choice: 1 } } }` prices the line on the server, and the message shows
   the server's `total`. A group's `free` picks (the dearest) are left out of the sum, as the server does.
-- Each choice is picked once (no counts; that is the Product Form). A group with max 1 outside the floor swaps.
+- Bowl layout: each choice is picked once. Bouquet layout (`arrangement="bouquet"`): a wrapped bouquet from the front; groups with `repeat` count stems (sent as `{choice: n}`), the `behind_group` (greenery) takes the back places, `start_with` pre-fills it.
+- (Bowl) Each choice is picked once (no counts; that is the Product Form). A group with max 1 outside the floor swaps.
 - Rim places = the sum of the rim groups' max (no limit = all their choices), drawn up to 12. Picks past 12 still
   count and are sent; they are not drawn.
 - A choice's cut-out is the Shop's `heap_id` (Shop 1.0.7); without one the photo lands as a soft dollop. Filter
